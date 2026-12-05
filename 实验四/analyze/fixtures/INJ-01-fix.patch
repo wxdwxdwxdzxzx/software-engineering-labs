@@ -1,0 +1,11 @@
+--- a/src/marketplace/domain.py
++++ b/src/marketplace/domain.py
+@@ -105,7 +105,7 @@
+             raise BusinessError("金额最多保留两位小数")
+         result = int(scaled)
+     except (DecimalException, ValueError, OverflowError) as exc:
+-        raise BusinessError("请输入合法金额") from error
++        raise BusinessError("请输入合法金额") from exc
+     minimum = 0 if allow_zero else 1
+     if not minimum <= result <= 99_999_999:
+         raise BusinessError("金额须大于0且不超过999999.99元" if minimum else "价格范围无效")

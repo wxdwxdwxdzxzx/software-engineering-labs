@@ -1,0 +1,10 @@
+line-length = 100
+target-version = "py312"
+exclude = ["analyze/fixtures", ".local"]
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[lint.per-file-ignores]
+"test/conftest.py" = ["E402"]
+"test/fuzz/*.py" = ["E402"]

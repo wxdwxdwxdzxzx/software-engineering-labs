@@ -1,0 +1,11 @@
+--- a/src/marketplace/delivery.py
++++ b/src/marketplace/delivery.py
+@@ -41,7 +41,7 @@
+     if mode == "面交" and address_id is not None:
+         raise BusinessError("面交无需提交收货地址，请清空地址选择")
+     receiver = snapshot_address(conn, user["id"], address_id) if mode == "邮寄" else "{}"
+-    freight = item["freight_cents"] if mode == "邮寄" and not item["free_shipping"] else 0
++    freight = item["freight_cents"] if mode == "邮寄" and item["free_shipping"] else 0
+     return mode, freight, receiver
+ 
+ 

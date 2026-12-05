@@ -1,0 +1,41 @@
+[
+  {
+    "id": "INJ-01",
+    "origin": "injected",
+    "function": "cents",
+    "File": "src/marketplace/domain.py",
+    "Line": 108,
+    "before": "raise BusinessError(\"请输入合法金额\") from exc",
+    "after": "raise BusinessError(\"请输入合法金额\") from error",
+    "reason": "金额解析异常分支引用未定义变量，将正常业务拒绝变成 NameError。",
+    "trigger": "非数字金额 abc；实际 Atheris 运行另行收集变异输入。",
+    "patch": "INJ-01.patch",
+    "repair": "INJ-01-fix.patch"
+  },
+  {
+    "id": "INJ-02",
+    "origin": "injected",
+    "function": "prepare_order",
+    "File": "src/marketplace/delivery.py",
+    "Line": 44,
+    "before": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and not item[\"free_shipping\"] else 0",
+    "after": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+    "reason": "运费条件反转，非包邮订单被错误计为零运费，订单金额快照不符合商品约定。",
+    "trigger": "88.20 元商品、非包邮、运费 6.80 元，创建邮寄预约。",
+    "patch": "INJ-02.patch",
+    "repair": "INJ-02-fix.patch"
+  },
+  {
+    "id": "INJ-03",
+    "origin": "injected",
+    "function": "Service._expire",
+    "File": "src/marketplace/base.py",
+    "Line": 86,
+    "before": "current[\"deadline\"] <= now:",
+    "after": "current[\"deadline\"] < now:",
+    "reason": "到期比较遗漏等号，恰好满 24 小时的预约未按规则取消。",
+    "trigger": "ManualClock 从创建时刻推进 DAY_MS，调用 expire_reservation。",
+    "patch": "INJ-03.patch",
+    "repair": "INJ-03-fix.patch"
+  }
+]

@@ -1,0 +1,11 @@
+--- a/src/marketplace/base.py
++++ b/src/marketplace/base.py
+@@ -83,7 +83,7 @@
+ 
+     def _expire(self, conn, item, now, only_id=None):
+         current = active_reservation(conn, item["id"])
+-        if current and current["state"] == R.WAITING and current["deadline"] < now:
++        if current and current["state"] == R.WAITING and current["deadline"] <= now:
+             if only_id is not None and current["id"] != only_id:
+                 return False
+             self.change(conn, "SYSTEM", "预约超时取消", item, P.PUBLISHED, now, current, R.TIMEOUT)

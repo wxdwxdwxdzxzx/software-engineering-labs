@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="44" time="9.994" timestamp="2026-12-05T19:10:31.771551+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-01-integer]" time="0.003" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-02-one-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-03-two-decimals]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-04-minimum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-05-maximum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-06-spaces]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-07-scientific]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-08-zero-allowed]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-09-trailing-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-10-length128]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-11-integer-type]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-12-zero-trailing]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-13-exact-long]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-14-negative-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-15-zero-rejected]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-16-negative]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-17-over-limit]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-18-third-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-19-empty]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-20-text]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-21-nan]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-22-infinity]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-23-exponent-overflow]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-24-length129]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-25-none]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-26-bool]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-27-below-minimum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-28-fraction-cent]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-29-tiny]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-30-snan]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-31-list]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+
+    @pytest.mark.parametrize('value,allow_zero', [
+        pytest.param('0', False, id='U-15-zero-rejected'),
+        pytest.param('-1', False, id='U-16-negative'),
+        pytest.param('1000000', False, id='U-17-over-limit'),
+        pytest.param('1.231', False, id='U-18-third-decimal'),
+        pytest.param('', False, id='U-19-empty'),
+        pytest.param('abc', False, id='U-20-text'),
+        pytest.param('NaN', False, id='U-21-nan'),
+        pytest.param('Infinity', False, id='U-22-infinity'),
+        pytest.param('1e999999999999999999999', False, id='U-23-exponent-overflow'),
+        pytest.param('1'*129, False, id='U-24-length129'),
+        pytest.param(None, False, id='U-25-none'),
+        pytest.param(True, False, id='U-26-bool'),
+        pytest.param('0.001', False, id='U-27-below-minimum'),
+        pytest.param('0.001', True, id='U-28-fraction-cent'),
+        pytest.param('1e-999999', False, id='U-29-tiny'),
+        pytest.param('sNaN', True, id='U-30-snan'),
+        pytest.param([], False, id='U-31-list'),
+        pytest.param('1.00000000000000000000000000001', False, id='U-32-BASE01-context-rounding'),
+        pytest.param('1.23000000000000000000000000001', False, id='U-33-BASE01-long-fraction'),
+        pytest.param('0'*128+'1', False, id='U-34-overlong-leading-zero'),
+        pytest.param('-0.01', True, id='U-35-negative-allowed-zero'),
+    ])
+    def test_rejected_amount(value, allow_zero):
+&gt;       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:51: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-33-BASE01-long-fraction]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.23000000000000000000000000001', allow_zero = False
+
+    @pytest.mark.parametrize('value,allow_zero', [
+        pytest.param('0', False, id='U-15-zero-rejected'),
+        pytest.param('-1', False, id='U-16-negative'),
+        pytest.param('1000000', False, id='U-17-over-limit'),
+        pytest.param('1.231', False, id='U-18-third-decimal'),
+        pytest.param('', False, id='U-19-empty'),
+        pytest.param('abc', False, id='U-20-text'),
+        pytest.param('NaN', False, id='U-21-nan'),
+        pytest.param('Infinity', False, id='U-22-infinity'),
+        pytest.param('1e999999999999999999999', False, id='U-23-exponent-overflow'),
+        pytest.param('1'*129, False, id='U-24-length129'),
+        pytest.param(None, False, id='U-25-none'),
+        pytest.param(True, False, id='U-26-bool'),
+        pytest.param('0.001', False, id='U-27-below-minimum'),
+        pytest.param('0.001', True, id='U-28-fraction-cent'),
+        pytest.param('1e-999999', False, id='U-29-tiny'),
+        pytest.param('sNaN', True, id='U-30-snan'),
+        pytest.param([], False, id='U-31-list'),
+        pytest.param('1.00000000000000000000000000001', False, id='U-32-BASE01-context-rounding'),
+        pytest.param('1.23000000000000000000000000001', False, id='U-33-BASE01-long-fraction'),
+        pytest.param('0'*128+'1', False, id='U-34-overlong-leading-zero'),
+        pytest.param('-0.01', True, id='U-35-negative-allowed-zero'),
+    ])
+    def test_rejected_amount(value, allow_zero):
+&gt;       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:51: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-34-overlong-leading-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-35-negative-allowed-zero]" time="0.001" /><testcase classname="test.integration.test_trade" name="test_I01_seven_module_postal_trade" time="1.228" /><testcase classname="test.integration.test_trade" name="test_I02_permissions_idempotency_stale_and_cancellation" time="1.216" /><testcase classname="test.integration.test_trade" name="test_I03_timeout_boundary_keeps_legitimate_cleanup" time="0.940" /><testcase classname="test.integration.test_trade" name="test_I04_failed_business_after_due_cleanup" time="0.936" /><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.813" /><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.792" /><testcase classname="test.integration.test_trade" name="test_I07_audit_failure_rolls_back_shipping" time="0.833" /><testcase classname="test.integration.test_trade" name="test_I08_same_account_buys_sells_and_concurrent_unique" time="0.804" /><testcase classname="test.integration.test_trade" name="test_I09_issue_reject_withdraw_and_region_regression" time="0.925" /></testsuite></testsuites>

@@ -1,0 +1,5 @@
+[MAIN]
+persistent=no
+[REPORTS]
+reports=no
+score=no

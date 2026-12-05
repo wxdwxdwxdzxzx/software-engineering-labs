@@ -1,0 +1,20 @@
+{
+  "command": [
+    "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+    "-m",
+    "bandit",
+    "-r",
+    "src/marketplace",
+    "-c",
+    "E:\\软件工程实验\\_lab4_worktree\\实验四\\analyze\\Bandit\\config\\bandit.yaml",
+    "-f",
+    "json"
+  ],
+  "cwd": "E:\\软件工程实验\\_lab4_worktree\\实验四\\analyze\\fixtures\\injected",
+  "snapshot": "injected",
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "version": "1.9.4",
+  "exit_code": 1,
+  "reports": 17,
+  "scan_path": "src/marketplace"
+}

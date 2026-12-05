@@ -99,8 +99,12 @@ def main():
                 "The discovered input is empty (0 bytes), so no shorter byte string exists.\n",
                 encoding="utf8",
             )
-            minimization = dict(command=[], exit_code=0, log="results/"+version+"-minimize.txt",
-                                note="Already minimal: the discovered input is empty.")
+            minimization = dict(
+                command=[],
+                exit_code=0,
+                log="results/" + version + "-minimize.txt",
+                note="Already minimal: the discovered input is empty.",
+            )
         else:
             produced = discovery / "minimized.bin"
             minimization = execute(

@@ -1,0 +1,49 @@
+拾光二手交易系统：实验四复现说明
+
+Python >=3.12。在本文件所在目录执行：
+  python -m pip install ./project
+  python -m pip install -r project/requirements-test.txt
+  python test/run_checks.py --snapshot fixed
+  python test/run_checks.py --snapshot fixed --unit-only
+
+前一命令运行全部37条金额单元用例和9条集成用例；后一命令单独测量金额函数。
+测试使用 pytest 临时数据库，不读取用户的实际业务数据库。Tkinter 界面不在本次自动测试范围。
+测试夹具在启动时明确选择快照源码路径，并在输出头部显示，防止误测已安装的旧包。
+
+修复证据：
+  python test/verify_repairs.py
+该命令分别运行 baseline、injected 和 fixed；前两个版本出现已知断言失败属于预期证据。
+单独执行 test/run_checks.py --snapshot baseline 或 --snapshot injected 会返回非零退出码，
+不能把这些故意保留的实验副本当作正式可运行版本。正式版本位于 project。
+
+重新分析：
+  python -m pip install -r project/requirements-analysis.txt
+  python analyze/run_analysis.py baseline
+  python analyze/run_analysis.py injected
+  python analyze/run_analysis.py fixed
+Bandit 的告警退出码1和 Pylint 的位编码退出码均单独保存；脚本会拒绝解析或工具执行错误。
+LLM 是当前 Codex 模型的实际源码审查，与实现共享上下文，非独立盲评。
+
+从原始快照重建植入版本：
+  python analyze/rebuild_injected.py --output .local/rebuilt-injected
+输出路径必须尚不存在；脚本重建后核对全部记录哈希。
+
+在 Linux + Python3.12 运行真实模糊实验：
+  python -m pip install atheris==3.1.0
+  chmod +x test/fuzz/fuzz_amount.py
+  python test/fuzz/run_experiment.py
+脚本使用合法种子、覆盖插桩和有界预算。baseline 的原始故障输入由变异产生；injected 的
+空输入由引擎自动检查发现。前者为金额规格断言失败，后者为未捕获 NameError，均非原生信号崩溃。
+回放保存的原始输入不需要 Atheris：
+  python test/fuzz/reproduce.py --target analyze/fixtures/baseline test/fuzz/crash/baseline/minimized.bin
+  python test/fuzz/reproduce.py --target project test/fuzz/crash/baseline/minimized.bin
+前一命令预期失败，后一命令正常业务拒绝并以0退出。对 injected 可使用对应目录的空输入。
+
+CI：原仓库根目录 .github/workflows/ci.yml 才是部署位置。此包顶层及 test/ci 中的同名配置
+是完整副本；仓库里实验目录为“实验四”，所以 workflow 的 working-directory 使用该目录。
+真实 run、commit、job 与各步骤状态见 test/ci/run.json；截图在 test/ci。
+GitHub Actions 的 Linux 原始测试产物另存 test/ci/remote_artifacts，与 Windows 本地记录区分。
+
+project 为修复后源码。未重新生成、也未随附实验三的旧 exe。源码界面运行：
+  python project/run.py --db .local/demo.sqlite
+不要将该演示路径替换为正在使用的真实数据库后运行失败样例。

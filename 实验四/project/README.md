@@ -8,17 +8,11 @@
 
 ## 快速运行
 
-### Windows 可执行程序
-
-解压完整提交包，进入 `code/运行程序/`，双击 `拾光二手交易系统.exe`，无需预先安装 Python。必须保留同目录的 `_internal/` 及其动态库、资源和许可证，不能单独复制 exe。
-
-空库首次启动会显示管理员初始化窗口，填写管理员登录名和密码后进入登录页。普通用户在登录页注册；空库没有预设账号或演示密码。
-
-exe 默认数据库为 `%LOCALAPPDATA%\ShiguangMarket\market.sqlite`。
+本目录是实验四的修复后源码，不随附 Windows exe。测试与复现命令见上层的复现说明.txt。
 
 ### 源码运行
 
-需要 Python 3.12 或更新版本，并安装 Tkinter（Windows 官方 Python 安装程序通常自带）。以下命令均在 `code/` 目录执行：
+需要 Python 3.12 或更新版本，并安装 Tkinter（Windows 官方 Python 安装程序通常自带）。以下命令均在 `project/` 目录执行：
 
 ```powershell
 python -m pip install .
@@ -31,7 +25,7 @@ python run.py
 python run.py --db .local/market.sqlite
 ```
 
-这个命令使用 `code/.local/market.sqlite`，与不带参数的源码启动及 exe 默认位置不同。切换账号时应使用同一数据库；更换路径会打开另一份数据。
+这个命令使用 `project/.local/market.sqlite`，与不带参数的源码启动及 exe 默认位置不同。切换账号时应使用同一数据库；更换路径会打开另一份数据。
 
 ## 账号与权限
 
@@ -59,7 +53,7 @@ python run.py --db .local/market.sqlite --create-admin admin
 ## 源码结构与实现位置
 
 ```text
-code/
+project/
 ├── run.py                    源码启动入口
 ├── src/marketplace/
 │   ├── __main__.py            参数、默认数据路径与首次设置
@@ -76,8 +70,6 @@ code/
 │   ├── ui.py / ui_features.py / ui_delivery.py 页面与操作入口
 │   ├── ui_widgets.py / ui_extras.py / ui_setup.py 通用弹窗、图片及初始化
 │   └── ui_theme.py            全部窗口共用的字体和控件字号
-├── tools/                    风格检查、统计、构建和提交包脚本
-└── 运行程序/                 Windows exe 及完整运行依赖
 ```
 
 `base.py` 提供服务共用的权限与记录操作，`domain.py` 集中业务状态、输入校验及时间处理。界面调用服务，服务校验并通过 `Store` 访问数据库；业务规则不依赖某一个按钮入口。
@@ -86,22 +78,4 @@ code/
 
 账号、商品图片、地址、预约、消息及操作记录存入所选 SQLite 数据库。关闭程序后备份数据库；同时保留自动生成的迁移备份。图片内容保存在数据库中，移动原始上传文件不会影响已保存图片。更新软件时保留原用户数据目录，不覆盖正在使用的数据库。运行日志与数据库同名，扩展名为 `.log`。
 
-源码构建 wheel 和源码分发包：
-
-```powershell
-python -m pip install -r requirements-dev.txt
-python tools/tasks.py lint
-python tools/tasks.py count
-python tools/tasks.py build
-```
-
-构建结果位于 `.local/dist/`，检查输出位于 `.local/checks/`。这些命令不依赖测试目录或测试专用依赖。
-
-在 Windows x64 上重新生成独立 exe：
-
-```powershell
-python -m pip install -r requirements-exe.txt
-python tools/build_windows.py
-```
-
-结果位于 `.local/windows/拾光二手交易系统/`。wheel 是供 Python 安装的包；PyInstaller 生成的是包含 Python 运行时的目录，两者用途不同。分发 exe 时复制整个运行目录，勿删第三方依赖及许可证。
+如需构建 Python 安装包，可安装 build 后在本目录执行 `python -m build`。本实验没有重新生成 Windows 可执行程序。

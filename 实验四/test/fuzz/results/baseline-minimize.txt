@@ -6,11 +6,120 @@ WARNING: Failed to find function "__sanitizer_acquire_crash_state".
 WARNING: Failed to find function "__sanitizer_print_stack_trace".
 WARNING: Failed to find function "__sanitizer_set_death_callback".
 INFO: Running with entropic power schedule (0xFF, 100).
-INFO: Seed: 4028472889
+INFO: Seed: 3739612708
 CRASH_MIN: minimizing crash input: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a' (33 bytes)
 CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a 2>&1
 CRASH_MIN: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a' (33 bytes) caused a crash. Will try to minimize it further
-CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/minimized.bin 2>&1
-sh: 1: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py: Permission denied
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3877188326
+INFO: Starting MinimizeCrashInputInternalStep: 33
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 33 bytes
+
+ === Uncaught Python exception: ===
+AssertionError: accepted fractional cent after rounding
+Traceback (most recent call last):
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 34, in TestOneInput
+    assert Decimal(value) / 100 == Decimal(text), "accepted fractional cent after rounding"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: accepted fractional cent after rounding
+
+==2407== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x2e,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x31,0x31,
+.9999999999999999999999999999911
+artifact_prefix='./'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin
+Base64: Ljk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5MTE=
 *********************************
-No such directory: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/minimized.bin; exiting
+CRASH_MIN: minimizing crash input: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (32 bytes)
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+CRASH_MIN: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (32 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4025302688
+INFO: Starting MinimizeCrashInputInternalStep: 32
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 32 bytes
+
+ === Uncaught Python exception: ===
+AssertionError: accepted fractional cent after rounding
+Traceback (most recent call last):
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 34, in TestOneInput
+    assert Decimal(value) / 100 == Decimal(text), "accepted fractional cent after rounding"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: accepted fractional cent after rounding
+
+==2413== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x2e,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x31,
+.999999999999999999999999999991
+artifact_prefix='./'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin
+Base64: Ljk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5MQ==
+*********************************
+CRASH_MIN: minimizing crash input: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (31 bytes)
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+CRASH_MIN: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (31 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4179710213
+INFO: Starting MinimizeCrashInputInternalStep: 31
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 31 bytes
+
+ === Uncaught Python exception: ===
+AssertionError: accepted fractional cent after rounding
+Traceback (most recent call last):
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 34, in TestOneInput
+    assert Decimal(value) / 100 == Decimal(text), "accepted fractional cent after rounding"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: accepted fractional cent after rounding
+
+==2419== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 EraseBytes-; base unit: 0000000000000000000000000000000000000000
+0x2e,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,
+.99999999999999999999999999999
+artifact_prefix='./'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin
+Base64: Ljk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5
+*********************************
+CRASH_MIN: minimizing crash input: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (30 bytes)
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+CRASH_MIN: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin' (30 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin 2>&1
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 40425565
+INFO: Starting MinimizeCrashInputInternalStep: 30
+INFO: -max_len is not provided; libFuzzer will not generate inputs larger than 30 bytes
+#1048576	pulse  exec/s: 524288 rss: 43Mb
+#2097152	pulse  exec/s: 419430 rss: 43Mb
+#4194304	pulse  exec/s: 381300 rss: 43Mb
+INFO: Done MinimizeCrashInputInternalStep, no crashes found
+CRASH_MIN: failed to minimize beyond /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin (30 bytes), exiting

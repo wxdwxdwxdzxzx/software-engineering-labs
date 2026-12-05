@@ -13,11 +13,11 @@
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py",
         "--target",
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/baseline",
-        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline",
+        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/corpus",
         "-seed=241220020",
         "-max_len=128",
         "-max_total_time=45",
-        "-artifact_prefix=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/",
+        "-artifact_prefix=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/",
         "-timeout=5",
         "-rss_limit_mb=512"
       ],
@@ -30,11 +30,11 @@
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py",
         "--target",
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/injected",
-        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected",
+        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected-7uh295_m/corpus",
         "-seed=241220020",
         "-max_len=128",
         "-max_total_time=45",
-        "-artifact_prefix=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/injected/",
+        "-artifact_prefix=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected-7uh295_m/discovery/",
         "-timeout=5",
         "-rss_limit_mb=512"
       ],
@@ -47,7 +47,7 @@
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py",
         "--target",
         "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/project",
-        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/fixed",
+        "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/fixed-b0wkpjb7",
         "-seed=241220020",
         "-max_len=128",
         "-runs=100000",
@@ -66,7 +66,7 @@
       "sha256": "9e199dda622647732a5eaf1acb32971c202131ec9ab02ab8d2bf0c7ce779f37c",
       "bytes": 33,
       "minimized": "crash/baseline/minimized.bin",
-      "minimized_sha256": "9e199dda622647732a5eaf1acb32971c202131ec9ab02ab8d2bf0c7ce779f37c",
+      "minimized_sha256": "487581efb83c19f7040364437b19bf7d702473ad0fe34b79ff055bad1f14caac",
       "failure_kind": "specification assertion",
       "minimization": {
         "command": [
@@ -76,12 +76,11 @@
           "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/baseline",
           "-minimize_crash=1",
           "-max_total_time=15",
-          "-exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/minimized.bin",
+          "-exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-u6o031fu/discovery/minimized.bin",
           "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a"
         ],
-        "exit_code": 1,
-        "log": "results/baseline-minimize.txt",
-        "note": "Minimizer did not emit a smaller input; original retained."
+        "exit_code": 0,
+        "log": "results/baseline-minimize.txt"
       },
       "replay_before": {
         "command": [
@@ -137,19 +136,10 @@
       "minimized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "failure_kind": "uncaught Python NameError",
       "minimization": {
-        "command": [
-          "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
-          "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py",
-          "--target",
-          "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/injected",
-          "-minimize_crash=1",
-          "-max_total_time=15",
-          "-exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/injected/minimized.bin",
-          "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/injected/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709"
-        ],
-        "exit_code": 1,
+        "command": [],
+        "exit_code": 0,
         "log": "results/injected-minimize.txt",
-        "note": "Minimizer did not emit a smaller input; original retained."
+        "note": "Already minimal: the discovered input is empty."
       },
       "replay_before": {
         "command": [

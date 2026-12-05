@@ -7,7 +7,7 @@ WARNING: Failed to find function "__sanitizer_print_stack_trace".
 WARNING: Failed to find function "__sanitizer_set_death_callback".
 INFO: Running with entropic power schedule (0xFF, 100).
 INFO: Seed: 241220020
-INFO:        4 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/fixed
+INFO:        4 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/fixed-b0wkpjb7
 INFO: seed corpus: files: 4 min: 1b max: 33b total: 70b rss: 43Mb
 #5	INITED cov: 21 ft: 21 corp: 2/34b exec/s: 0 rss: 43Mb
 #7	NEW    cov: 22 ft: 22 corp: 3/37b lim: 33 exec/s: 0 rss: 43Mb L: 3/33 MS: 2 InsertByte-InsertByte-

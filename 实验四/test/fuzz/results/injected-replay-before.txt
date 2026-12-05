@@ -10,8 +10,8 @@ decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
 During handling of the above exception, another exception occurred:
 
 Traceback (most recent call last):
-  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/reproduce.py", line 20, in <module>
-    value = cents(data.decode('latin1'), allow_zero=True)
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/reproduce.py", line 21, in <module>
+    value = cents(data.decode("latin1"), allow_zero=True)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/injected/src/marketplace/domain.py", line 108, in cents
     raise BusinessError("请输入合法金额") from error

@@ -1,8 +1,8 @@
-input_sha256: 9e199dda622647732a5eaf1acb32971c202131ec9ab02ab8d2bf0c7ce779f37c
+input_sha256: 487581efb83c19f7040364437b19bf7d702473ad0fe34b79ff055bad1f14caac
 target: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/baseline/src/marketplace/domain.py
-input: b'.99999999999999999999999999999111'
+input: b'.99999999999999999999999999999'
 Traceback (most recent call last):
-  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/reproduce.py", line 24, in <module>
-    assert Decimal(value)/100 == Decimal(data.decode('latin1')), 'accepted fractional cent after rounding'
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/reproduce.py", line 25, in <module>
+    assert Decimal(value) / 100 == Decimal(data.decode("latin1")), (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: accepted fractional cent after rounding

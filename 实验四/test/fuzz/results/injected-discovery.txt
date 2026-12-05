@@ -2,7 +2,7 @@
  === Uncaught Python exception: ===
 NameError: name 'error' is not defined
 Traceback (most recent call last):
-  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 22, in TestOneInput
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 30, in TestOneInput
     value = cents(text, allow_zero=True)
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/injected/src/marketplace/domain.py", line 108, in cents
@@ -19,11 +19,11 @@ WARNING: Failed to find function "__sanitizer_print_stack_trace".
 WARNING: Failed to find function "__sanitizer_set_death_callback".
 INFO: Running with entropic power schedule (0xFF, 100).
 INFO: Seed: 241220020
-INFO:        3 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected
-==2231== ERROR: libFuzzer: fuzz target exited
+INFO:        3 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected-7uh295_m/corpus
+==2442== ERROR: libFuzzer: fuzz target exited
 SUMMARY: libFuzzer: fuzz target exited
 MS: 0 ; base unit: 0000000000000000000000000000000000000000
 
 
-artifact_prefix='/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/injected/'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/injected/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
+artifact_prefix='/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected-7uh295_m/discovery/'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/injected-7uh295_m/discovery/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709
 Base64: 

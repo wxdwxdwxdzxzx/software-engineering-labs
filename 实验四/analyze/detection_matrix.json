@@ -1,0 +1,50 @@
+{
+  "defects": {
+    "INJ-01": {
+      "Bandit": {
+        "status": "missed",
+        "raw_report": null
+      },
+      "Pylint": {
+        "status": "detected",
+        "raw_report": "Pylint/raw/injected.json:E0602"
+      },
+      "LLM": {
+        "status": "detected",
+        "raw_report": "LLM/raw_injected.txt",
+        "independent": false
+      }
+    },
+    "INJ-02": {
+      "Bandit": {
+        "status": "missed",
+        "raw_report": null
+      },
+      "Pylint": {
+        "status": "missed",
+        "raw_report": null
+      },
+      "LLM": {
+        "status": "detected",
+        "raw_report": "LLM/raw_injected.txt",
+        "independent": false
+      }
+    },
+    "INJ-03": {
+      "Bandit": {
+        "status": "missed",
+        "raw_report": null
+      },
+      "Pylint": {
+        "status": "missed",
+        "raw_report": null
+      },
+      "LLM": {
+        "status": "detected",
+        "raw_report": "LLM/raw_injected.txt",
+        "independent": false
+      }
+    }
+  },
+  "limitation": "LLM 与实现共享上下文且知道实验设计，3/3 仅为本次源码核对结果，不是独立检测率。"
+}

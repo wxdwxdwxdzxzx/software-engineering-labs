@@ -1,0 +1,68 @@
+name: Lab4 Python tests
+# 推送本实验分支或 main 自动测试；也接受 PR 和手动运行。
+on:
+  push:
+    branches: [main, codex/lab4-analysis-20261205]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    name: Unit and seven-module integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      # 安装正式项目与锁定的测试依赖，不安装植入版本。
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install ./project
+          python -m pip install -r project/requirements-test.txt
+      - name: Run all unit and integration tests
+        run: python test/run_checks.py --snapshot fixed
+      - name: Upload JUnit and coverage
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-test-results
+          path: |
+            实验四/test/results/fixed.*
+            实验四/test/coverage/fixed.*
+  fuzz:
+    name: Bounded Atheris experiment and regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install Atheris
+        run: python -m pip install atheris==3.1.0
+      # 预期失败仅由实验脚本收集；fixed 回归遇到异常会使任务失败。
+      - name: Run bounded discovery, replay and fixed regression
+        run: python test/fuzz/run_experiment.py
+      - name: Upload original fuzz inputs and logs
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-fuzz-results
+          path: |
+            实验四/test/fuzz/crash/
+            实验四/test/fuzz/results/

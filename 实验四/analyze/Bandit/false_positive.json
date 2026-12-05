@@ -1,0 +1,77 @@
+{
+  "B-FP-01": {
+    "id": "B-FP-01",
+    "tool": "Bandit",
+    "rule_id": "B608",
+    "origin": "baseline",
+    "defect_id": null,
+    "CWE": "CWE-89",
+    "name": "Possible SQL injection vector through string-based query construction.",
+    "File": "src/marketplace/auth.py",
+    "Line": 110,
+    "At": "f\"SELECT * FROM users WHERE {column}=? AND role=?\", (identity.strip(), role)",
+    "snapshot": "baseline",
+    "reason": "字段 column 只由 admin 布尔分支选择 username/phone；identity 与 role 均通过占位参数绑定。",
+    "why_false_positive": "字段 column 只由 admin 布尔分支选择 username/phone；identity 与 role 均通过占位参数绑定。",
+    "evidence": [
+      "baseline/src/marketplace/auth.py:110",
+      "人工跟踪结构片段来源和参数绑定。"
+    ],
+    "fix_status": "not_applicable",
+    "raw_report": {
+      "path": "raw/baseline.json",
+      "line": 110,
+      "rule": "B608"
+    }
+  },
+  "B-FP-02": {
+    "id": "B-FP-02",
+    "tool": "Bandit",
+    "rule_id": "B608",
+    "origin": "baseline",
+    "defect_id": null,
+    "CWE": "CWE-89",
+    "name": "Possible SQL injection vector through string-based query construction.",
+    "File": "src/marketplace/queries.py",
+    "Line": 196,
+    "At": "f\"SELECT {PUBLIC_PRODUCT},{COVER},u.username AS seller_name FROM products p \"",
+    "snapshot": "baseline",
+    "reason": "where 的每个结构片段来自固定分支；搜索值绑定为参数，排序字段先通过 SEARCH_ORDERS 白名单。",
+    "why_false_positive": "where 的每个结构片段来自固定分支；搜索值绑定为参数，排序字段先通过 SEARCH_ORDERS 白名单。",
+    "evidence": [
+      "baseline/src/marketplace/queries.py:196",
+      "人工跟踪结构片段来源和参数绑定。"
+    ],
+    "fix_status": "not_applicable",
+    "raw_report": {
+      "path": "raw/baseline.json",
+      "line": 196,
+      "rule": "B608"
+    }
+  },
+  "B-FP-03": {
+    "id": "B-FP-03",
+    "tool": "Bandit",
+    "rule_id": "B608",
+    "origin": "baseline",
+    "defect_id": null,
+    "CWE": "CWE-89",
+    "name": "Possible SQL injection vector through string-based query construction.",
+    "File": "src/marketplace/reviews.py",
+    "Line": 107,
+    "At": "\"SELECT r.*,v.content AS review_content FROM review_reports r \"",
+    "snapshot": "baseline",
+    "reason": "clause 只在空串和固定 WHERE r.reporter_id=? 之间选择；用户编号单独绑定。",
+    "why_false_positive": "clause 只在空串和固定 WHERE r.reporter_id=? 之间选择；用户编号单独绑定。",
+    "evidence": [
+      "baseline/src/marketplace/reviews.py:107",
+      "人工跟踪结构片段来源和参数绑定。"
+    ],
+    "fix_status": "not_applicable",
+    "raw_report": {
+      "path": "raw/baseline.json",
+      "line": 107,
+      "rule": "B608"
+    }
+  }
+}

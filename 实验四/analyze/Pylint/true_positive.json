@@ -1,0 +1,23 @@
+{
+  "P-TP-01": {
+    "id": "P-TP-01",
+    "tool": "Pylint",
+    "rule_id": "E0602",
+    "origin": "injected",
+    "defect_id": "INJ-01",
+    "CWE": "CWE-755",
+    "name": "金额解析失败分支引用未定义变量",
+    "File": "src/marketplace/domain.py",
+    "Line": 108,
+    "At": "raise BusinessError(\"请输入合法金额\") from error",
+    "snapshot": "injected",
+    "source_sha256": "69e0ba4215f28324c367f4f88ce69b8efb36ebfa099d5fccc9ed0becae4184f7",
+    "reason": "异常原因引用与 except 绑定名称不一致。",
+    "evidence": [
+      "raw/injected.json: E0602",
+      "test/results/injected.txt: U-20-text",
+      "test/results/fixed.txt: U-20-text"
+    ],
+    "fix_status": "fixed"
+  }
+}

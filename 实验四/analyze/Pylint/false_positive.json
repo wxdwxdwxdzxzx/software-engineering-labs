@@ -1,0 +1,44 @@
+{
+  "P-FP-01": {
+    "id": "P-FP-01",
+    "tool": "Pylint",
+    "rule_id": "E1101",
+    "origin": "baseline",
+    "defect_id": null,
+    "CWE": null,
+    "name": "混入类的 root 成员未被独立类分析识别",
+    "File": "src/marketplace/ui_delivery.py",
+    "Line": 24,
+    "At": "self.root",
+    "snapshot": "baseline",
+    "source_sha256": "fa7785660e6f19ee1c44b6eb713fbe05dba607fb09c24d53a4c8e0d19c9ff198",
+    "reason": "DeliveryViews 作为 App 的基类使用，App.__init__ 在调用窗口方法前设置 self.root。单独分析混入类丢失组合上下文。",
+    "evidence": [
+      "baseline/src/marketplace/ui.py: App 继承 DeliveryViews，并在 __init__ 设置 root。",
+      "raw/baseline.json: ui_delivery.py:24 E1101"
+    ],
+    "fix_status": "not_applicable",
+    "why_false_positive": "DeliveryViews 作为 App 的基类使用，App.__init__ 在调用窗口方法前设置 self.root。单独分析混入类丢失组合上下文。"
+  },
+  "P-FP-02": {
+    "id": "P-FP-02",
+    "tool": "Pylint",
+    "rule_id": "E0203",
+    "origin": "baseline",
+    "defect_id": null,
+    "CWE": null,
+    "name": "轮询 token 在文本顺序中晚于读取位置定义",
+    "File": "src/marketplace/ui.py",
+    "Line": 1423,
+    "At": "future, token = self.poll_future, self.poll_token",
+    "snapshot": "baseline",
+    "source_sha256": "5b1f03c4f233044b89ba4c08b7242fc814ae933330dfa72b61734557fa85b46b",
+    "reason": "读取仅在 poll_future 已存在且完成时发生；建立该 future 的路径先赋值 poll_token 与 poll_epoch，再赋值 poll_future。初始化将 poll_future 设为 None，因此该正常路径没有未初始化读取。",
+    "evidence": [
+      "baseline/src/marketplace/ui.py:1422-1426、1472-1474；初始化 poll_future=None。",
+      "raw/baseline.json:1423 E0203"
+    ],
+    "fix_status": "not_applicable",
+    "why_false_positive": "读取仅在 poll_future 已存在且完成时发生；建立该 future 的路径先赋值 poll_token 与 poll_epoch，再赋值 poll_future。初始化将 poll_future 设为 None，因此该正常路径没有未初始化读取。"
+  }
+}

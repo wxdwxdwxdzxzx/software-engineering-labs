@@ -1,0 +1,13 @@
+{
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "packages": {
+    "pytest": "9.2.0",
+    "coverage": "7.18.0",
+    "pytest-cov": "7.1.0",
+    "bandit": "1.9.4",
+    "pylint": "4.1.5",
+    "Pillow": "13.0.0",
+    "ruff": "0.17.6"
+  }
+}

@@ -1,0 +1,16 @@
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 4028472889
+CRASH_MIN: minimizing crash input: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a' (33 bytes)
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a 2>&1
+CRASH_MIN: '/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a' (33 bytes) caused a crash. Will try to minimize it further
+CRASH_MIN: executing: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py -max_total_time=15 /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a -minimize_crash_internal_step=1 -exact_artifact_path=/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/minimized.bin 2>&1
+sh: 1: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py: Permission denied
+*********************************
+No such directory: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/crash/baseline/minimized.bin; exiting

@@ -1,0 +1,97 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /opt/hostedtoolcache/Python/3.12.16/x64/bin/python
+cachedir: .pytest_cache
+Lab4 explicit target: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/project
+rootdir: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四
+configfile: pytest.ini
+plugins: cov-7.1.0
+collecting ... collected 46 items
+
+test/unit/test_amount.py::test_accepted_amount[U-01-integer] PASSED      [  2%]
+test/unit/test_amount.py::test_accepted_amount[U-02-one-decimal] PASSED  [  4%]
+test/unit/test_amount.py::test_accepted_amount[U-03-two-decimals] PASSED [  6%]
+test/unit/test_amount.py::test_accepted_amount[U-04-minimum] PASSED      [  8%]
+test/unit/test_amount.py::test_accepted_amount[U-05-maximum] PASSED      [ 10%]
+test/unit/test_amount.py::test_accepted_amount[U-06-spaces] PASSED       [ 13%]
+test/unit/test_amount.py::test_accepted_amount[U-07-scientific] PASSED   [ 15%]
+test/unit/test_amount.py::test_accepted_amount[U-08-zero-allowed] PASSED [ 17%]
+test/unit/test_amount.py::test_accepted_amount[U-09-trailing-zero] PASSED [ 19%]
+test/unit/test_amount.py::test_accepted_amount[U-10-length128] PASSED    [ 21%]
+test/unit/test_amount.py::test_accepted_amount[U-11-integer-type] PASSED [ 23%]
+test/unit/test_amount.py::test_accepted_amount[U-12-zero-trailing] PASSED [ 26%]
+test/unit/test_amount.py::test_accepted_amount[U-13-exact-long] PASSED   [ 28%]
+test/unit/test_amount.py::test_accepted_amount[U-14-negative-zero] PASSED [ 30%]
+test/unit/test_amount.py::test_rejected_amount[U-15-zero-rejected] PASSED [ 32%]
+test/unit/test_amount.py::test_rejected_amount[U-16-negative] PASSED     [ 34%]
+test/unit/test_amount.py::test_rejected_amount[U-17-over-limit] PASSED   [ 36%]
+test/unit/test_amount.py::test_rejected_amount[U-18-third-decimal] PASSED [ 39%]
+test/unit/test_amount.py::test_rejected_amount[U-19-empty] PASSED        [ 41%]
+test/unit/test_amount.py::test_rejected_amount[U-20-text] PASSED         [ 43%]
+test/unit/test_amount.py::test_rejected_amount[U-21-nan] PASSED          [ 45%]
+test/unit/test_amount.py::test_rejected_amount[U-22-infinity] PASSED     [ 47%]
+test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow] PASSED [ 50%]
+test/unit/test_amount.py::test_rejected_amount[U-24-length129] PASSED    [ 52%]
+test/unit/test_amount.py::test_rejected_amount[U-25-none] PASSED         [ 54%]
+test/unit/test_amount.py::test_rejected_amount[U-26-bool] PASSED         [ 56%]
+test/unit/test_amount.py::test_rejected_amount[U-27-below-minimum] PASSED [ 58%]
+test/unit/test_amount.py::test_rejected_amount[U-28-fraction-cent] PASSED [ 60%]
+test/unit/test_amount.py::test_rejected_amount[U-29-tiny] PASSED         [ 63%]
+test/unit/test_amount.py::test_rejected_amount[U-30-snan] PASSED         [ 65%]
+test/unit/test_amount.py::test_rejected_amount[U-31-list] PASSED         [ 67%]
+test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding] PASSED [ 69%]
+test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction] PASSED [ 71%]
+test/unit/test_amount.py::test_rejected_amount[U-34-overlong-leading-zero] PASSED [ 73%]
+test/unit/test_amount.py::test_rejected_amount[U-35-negative-allowed-zero] PASSED [ 76%]
+test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision PASSED [ 78%]
+test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision PASSED [ 80%]
+test/integration/test_trade.py::test_I01_seven_module_postal_trade PASSED [ 82%]
+test/integration/test_trade.py::test_I02_permissions_idempotency_stale_and_cancellation PASSED [ 84%]
+test/integration/test_trade.py::test_I03_timeout_boundary_keeps_legitimate_cleanup PASSED [ 86%]
+test/integration/test_trade.py::test_I04_failed_business_after_due_cleanup PASSED [ 89%]
+test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing PASSED [ 91%]
+test/integration/test_trade.py::test_I06_expiry_at_exact_deadline PASSED [ 93%]
+test/integration/test_trade.py::test_I07_audit_failure_rolls_back_shipping PASSED [ 95%]
+test/integration/test_trade.py::test_I08_same_account_buys_sells_and_concurrent_unique PASSED [ 97%]
+test/integration/test_trade.py::test_I09_issue_reject_withdraw_and_region_regression PASSED [100%]
+
+- generated xml file: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/results/fixed.xml -
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                                     Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------------------------
+project/src/marketplace/__init__.py          1      0      0      0   100%
+project/src/marketplace/__main__.py         54     54     16      0     0%
+project/src/marketplace/accounts.py         70     50     14      1    25%
+project/src/marketplace/addresses.py        55     13     16      8    70%
+project/src/marketplace/app.py              38      0      2      0   100%
+project/src/marketplace/auth.py             84     16     18      8    76%
+project/src/marketplace/base.py             88      3     30      4    94%
+project/src/marketplace/bookings.py        119     59     42      8    47%
+project/src/marketplace/contracts.py         2      2      0      0     0%
+project/src/marketplace/db.py              149     31     50     19    75%
+project/src/marketplace/delivery.py        298     89    112     31    66%
+project/src/marketplace/domain.py           97     18     26      6    77%
+project/src/marketplace/handoff.py          72     61     22      0    12%
+project/src/marketplace/media.py            43     10     14      5    70%
+project/src/marketplace/messaging.py        82     37     24      5    49%
+project/src/marketplace/migration4.py       19      0      8      0   100%
+project/src/marketplace/migration5.py       15      0      8      0   100%
+project/src/marketplace/places.py           34     27      6      0    18%
+project/src/marketplace/products.py        183    104     56      9    37%
+project/src/marketplace/queries.py         199     91     70     24    53%
+project/src/marketplace/reports.py          81     69     34      0    10%
+project/src/marketplace/reviews.py          64     30     18      4    51%
+project/src/marketplace/social.py           60     48     14      0    16%
+project/src/marketplace/ui.py              776    776    178      0     0%
+project/src/marketplace/ui_delivery.py     204    204     72      0     0%
+project/src/marketplace/ui_extras.py       160    160     18      0     0%
+project/src/marketplace/ui_features.py     249    249     48      0     0%
+project/src/marketplace/ui_setup.py         61     61      4      0     0%
+project/src/marketplace/ui_theme.py         44     44     12      0     0%
+project/src/marketplace/ui_widgets.py      147    147     30      0     0%
+--------------------------------------------------------------------------
+TOTAL                                     3548   2453    962    132    30%
+Coverage XML written to file test/coverage/fixed.xml
+Coverage JSON written to file test/coverage/fixed.json
+============================== 46 passed in 5.62s ==============================

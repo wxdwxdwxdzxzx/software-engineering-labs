@@ -1,0 +1,86 @@
+{
+  "L-TP-01": {
+    "id": "L-TP-01",
+    "tool": "LLM",
+    "rule_id": "manual-source-review",
+    "origin": "baseline",
+    "defect_id": "BASE-01",
+    "CWE": "CWE-682",
+    "name": "高精度金额被上下文舍入后接受",
+    "File": "src/marketplace/domain.py",
+    "Line": 103,
+    "At": "scaled = amount * 100",
+    "snapshot": "baseline",
+    "source_sha256": "4c3f7020008250b695663f9b5d00fa4644aa5ab0eb0fd10701a971fdfee41aed",
+    "reason": "先执行受上下文精度影响的乘法，再检查是否为整数分，可能丢失非零尾数。",
+    "evidence": [
+      "raw_baseline.txt",
+      "test/results/baseline.txt: U-32/U-33/U-36/U-37",
+      "test/results/fixed.txt"
+    ],
+    "fix_status": "fixed"
+  },
+  "L-TP-02": {
+    "id": "L-TP-02",
+    "tool": "LLM",
+    "rule_id": "manual-source-review",
+    "origin": "injected",
+    "defect_id": "INJ-01",
+    "CWE": "CWE-755",
+    "name": "金额异常分支抛 NameError",
+    "File": "src/marketplace/domain.py",
+    "Line": 108,
+    "At": "raise BusinessError(\"请输入合法金额\") from error",
+    "snapshot": "injected",
+    "source_sha256": "69e0ba4215f28324c367f4f88ce69b8efb36ebfa099d5fccc9ed0becae4184f7",
+    "reason": "异常链引用未定义变量。",
+    "evidence": [
+      "raw_injected.txt",
+      "test/results/injected.txt: U-20-text",
+      "test/results/fixed.txt"
+    ],
+    "fix_status": "fixed"
+  },
+  "L-TP-03": {
+    "id": "L-TP-03",
+    "tool": "LLM",
+    "rule_id": "manual-source-review",
+    "origin": "injected",
+    "defect_id": "INJ-02",
+    "CWE": "CWE-682",
+    "name": "非包邮运费条件反转",
+    "File": "src/marketplace/delivery.py",
+    "Line": 44,
+    "At": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+    "snapshot": "injected",
+    "source_sha256": "91d8752ea584e72afb78962d334024fe4b570fb744b26eb633ce35edd72b1d6c",
+    "reason": "邮寄订单未计入商品所约定的运费。",
+    "evidence": [
+      "raw_injected.txt",
+      "test/results/injected.txt: I05",
+      "test/results/fixed.txt: I05"
+    ],
+    "fix_status": "fixed"
+  },
+  "L-TP-04": {
+    "id": "L-TP-04",
+    "tool": "LLM",
+    "rule_id": "manual-source-review",
+    "origin": "injected",
+    "defect_id": "INJ-03",
+    "CWE": "CWE-193",
+    "name": "预约到期边界遗漏等号",
+    "File": "src/marketplace/base.py",
+    "Line": 86,
+    "At": "current[\"deadline\"] < now:",
+    "snapshot": "injected",
+    "source_sha256": "9c75107191187584a363e6c42f6d4376125cac3633bdfbea86c51b0d5cfe520d",
+    "reason": "恰好24小时时应清理的预约仍被保留。",
+    "evidence": [
+      "raw_injected.txt",
+      "test/results/injected.txt: I06",
+      "test/results/fixed.txt: I06"
+    ],
+    "fix_status": "fixed"
+  }
+}

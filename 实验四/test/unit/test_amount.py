@@ -1,9 +1,9 @@
-"""U-01..U-35: one minimum module, domain.cents, with independent expected values."""
+"""U-01..U-37: one minimum module, domain.cents, with independent expected values."""
 
 from decimal import localcontext
 
 import pytest
-from marketplace.domain import BusinessError, cents
+from marketplace.domain import BusinessError
 
 
 @pytest.mark.parametrize(
@@ -25,8 +25,8 @@ from marketplace.domain import BusinessError, cents
         pytest.param("-0", True, 0, id="U-14-negative-zero"),
     ],
 )
-def test_accepted_amount(value, allow_zero, expected):
-    assert cents(value, allow_zero=allow_zero) == expected
+def test_accepted_amount(value, allow_zero, expected, amount_observer):
+    assert amount_observer(value, allow_zero=allow_zero) == expected
 
 
 @pytest.mark.parametrize(
@@ -55,20 +55,20 @@ def test_accepted_amount(value, allow_zero, expected):
         pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
     ],
 )
-def test_rejected_amount(value, allow_zero):
+def test_rejected_amount(value, allow_zero, amount_observer):
     with pytest.raises(BusinessError):
-        cents(value, allow_zero=allow_zero)
+        amount_observer(value, allow_zero=allow_zero)
 
 
-def test_U36_does_not_inherit_low_ambient_precision():
+def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
     with localcontext() as context:
         context.prec = 6
-        assert cents("999999.99") == 99999999
+        assert amount_observer("999999.99") == 99999999
         assert context.prec == 6
 
 
-def test_U37_long_fraction_rejected_with_low_ambient_precision():
+def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
     with localcontext() as context:
         context.prec = 6
         with pytest.raises(BusinessError):
-            cents("1.00000000000000000000000000001")
+            amount_observer("1.00000000000000000000000000001")

@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_worktree\实验四\analyze\fixtures\injected
-rootdir: E:\软件工程实验\_lab4_worktree\实验四
+Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\analyze\fixtures\injected
+rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 46 items
@@ -74,6 +74,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = '', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CC180>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -101,11 +102,15 @@ value = '', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = '', allow_zero = False
@@ -153,6 +158,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CD300>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -180,11 +186,15 @@ value = 'abc', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'abc', allow_zero = False
@@ -233,6 +243,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'NaN', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CD580>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -260,11 +271,15 @@ value = 'NaN', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'NaN', allow_zero = False
@@ -313,6 +328,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'Infinity', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CD9E0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -340,11 +356,15 @@ value = 'Infinity', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'Infinity', allow_zero = False
@@ -392,6 +412,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = '1e999999999999999999999', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CD300>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -419,11 +440,15 @@ value = '1e999999999999999999999', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = '1e999999999999999999999', allow_zero = False
@@ -471,6 +496,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = None, allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CE520>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -498,11 +524,15 @@ value = None, allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = None, allow_zero = False
@@ -550,6 +580,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = True, allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CE8E0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -577,11 +608,15 @@ value = True, allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = True, allow_zero = False
@@ -630,6 +665,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'sNaN', allow_zero = True
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CF380>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -657,11 +693,15 @@ value = 'sNaN', allow_zero = True
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'sNaN', allow_zero = True
@@ -709,6 +749,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = [], allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D7CD9E0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -736,11 +777,15 @@ value = [], allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = [], allow_zero = False
@@ -772,6 +817,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D8240E0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -799,7 +845,7 @@ value = '1.00000000000000000000000000001', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 >       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
@@ -808,6 +854,7 @@ test\unit\test_amount.py:59: Failed
 _______________ test_rejected_amount[U-33-BASE01-long-fraction] _______________
 
 value = '1.23000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D824180>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -835,7 +882,7 @@ value = '1.23000000000000000000000000001', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 >       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
@@ -843,13 +890,19 @@ E       Failed: DID NOT RAISE BusinessError
 test\unit\test_amount.py:59: Failed
 _______________ test_U36_does_not_inherit_low_ambient_precision _______________
 
-    def test_U36_does_not_inherit_low_ambient_precision():
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D8244A0>
+
+    def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
         with localcontext() as context:
             context.prec = 6
->           assert cents("999999.99") == 99999999
-                   ^^^^^^^^^^^^^^^^^^
+>           assert amount_observer("999999.99") == 99999999
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 test\unit\test_amount.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = '999999.99', allow_zero = False
@@ -882,7 +935,9 @@ E           marketplace.domain.BusinessError: 金额须大于0且不超过999999
 analyze\fixtures\injected\src\marketplace\domain.py:111: BusinessError
 _________ test_U37_long_fraction_rejected_with_low_ambient_precision __________
 
-    def test_U37_long_fraction_rejected_with_low_ambient_precision():
+amount_observer = <function amount_observer.<locals>.observe at 0x0000020F1D824AE0>
+
+    def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
         with localcontext() as context:
             context.prec = 6
 >           with pytest.raises(BusinessError):
@@ -892,7 +947,7 @@ E           Failed: DID NOT RAISE BusinessError
 test\unit\test_amount.py:73: Failed
 _____________________ test_I01_seven_module_postal_trade ______________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000015FED170770>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'Hpn3zcP0OKFYK1w74kxPNscTQLGC710ttEbf7VbrHRY'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000020F1D7E42C0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'QLZDpuXPvWI2mTNrt4nXqaN_P67IV2XBn2Nh6OMxQCs'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I01_seven_module_postal_trade(env):
         e = env
@@ -916,7 +971,7 @@ E       assert (8820 == 8820 and 0 == 680)
 test\integration\test_trade.py:105: AssertionError
 _____________ test_I03_timeout_boundary_keeps_legitimate_cleanup ______________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000015FED298530>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '7I_HcxiymzeqKudyYkuYt6JpdQhExeMBVYnnSODRoOE'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000020F1D9206B0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'E5zkSGdeIJWTEyc26woeKRbWf8LL8jsv5mYUKW_kWDs'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I03_timeout_boundary_keeps_legitimate_cleanup(env):
         e = env
@@ -933,7 +988,7 @@ E       Failed: DID NOT RAISE BusinessError
 test\integration\test_trade.py:200: Failed
 _________________ test_I04_failed_business_after_due_cleanup __________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000015FED213EF0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'ZKfJoFOW0ID6_OF7cdjZJxEB43n2qfheqKQxEsB1Grs'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000020F1D8DB830>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '-9j5rHfGhHjkGw9mM0sLOqGycFWRRDNv7SfSVboYlfA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I04_failed_business_after_due_cleanup(env):
         e = env
@@ -948,7 +1003,7 @@ E       Failed: DID NOT RAISE BusinessError
 test\integration\test_trade.py:221: Failed
 __________________ test_I05_freight_snapshot_matches_listing __________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000015FED298C20>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '9WwhscNvOfVV7nOWB0zBlyWlDNEfixnd-7Kp-7TFGvg'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000020F1D8DA030>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'E0qFijfDkAALxhg_jsq3L6S0AndctCqPJ1KVb2eHqRE'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -962,7 +1017,7 @@ E       assert 0 == 680
 test\integration\test_trade.py:235: AssertionError
 ______________________ test_I06_expiry_at_exact_deadline ______________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000015FED29A960>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '-ZEETEMj9cwz0HlH7JqFiL6NaV3R4w3svEYmDcbbzRA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000020F1D9225A0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'UcC6-PvS1Jocwx1_bli58Vb_KrdyjvLjFEJ8fY-RwNQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -974,12 +1029,12 @@ env = namespace(m=<marketplace.app.Market object at 0x0000015FED29A960>, clock=<
 >       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x0000015FED299340>.expire_reservation
-E        +      where <marketplace.bookings.Bookings object at 0x0000015FED299340> = <marketplace.app.Market object at 0x0000015FED29A960>.bookings
-E        +        where <marketplace.app.Market object at 0x0000015FED29A960> = namespace(m=<marketplace.app.Market object at 0x0000015FED29A960>, clock=<marketplace.domain.ManualClock object at 0x0000015FED29A540>, t={'seller': 'UouuVbp4T5weU_T_4dOePxXRdLjELoGpXRcVH_9cH0w', 'buyer': 'aNKhBf3fwyQ_UzueNNsAG0a1F8bfa-lA25F0EzHEwew', 'outsider': 'c41cYRdgHq0iw4ObkDWLRTBouhb7V9hyAf3XqHHoPLY', 'admin': '-ZEETEMj9cwz0HlH7JqFiL6NaV3R4w3svEYmDcbbzRA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x0000020F1D921190>.expire_reservation
+E        +      where <marketplace.bookings.Bookings object at 0x0000020F1D921190> = <marketplace.app.Market object at 0x0000020F1D9225A0>.bookings
+E        +        where <marketplace.app.Market object at 0x0000020F1D9225A0> = namespace(m=<marketplace.app.Market object at 0x0000020F1D9225A0>, clock=<marketplace.domain.ManualClock object at 0x0000020F1D922120>, t={'seller': 'ICDFLN6mj3eSfLKn1Qi8IMz3iSQK8Cqwe2L3xt-f5f8', 'buyer': 'ABeoTFOA1vE07DcZXtCoqurvY_-iI_96-P_DnGCJqqc', 'outsider': 'yPdHDwAw-x_uoh8x0kfTYGnqZoIs-rKYM6Cc0gb6-vw', 'admin': 'UcC6-PvS1Jocwx1_bli58Vb_KrdyjvLjFEJ8fY-RwNQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
 test\integration\test_trade.py:247: AssertionError
-- generated xml file: E:\软件工程实验\_lab4_worktree\实验四\test\results\injected.xml --
+- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\injected.xml -
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.6-final-0 _______________
 
@@ -1038,4 +1093,4 @@ FAILED test/integration/test_trade.py::test_I03_timeout_boundary_keeps_legitimat
 FAILED test/integration/test_trade.py::test_I04_failed_business_after_due_cleanup
 FAILED test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing
 FAILED test/integration/test_trade.py::test_I06_expiry_at_exact_deadline - As...
-======================= 18 failed, 28 passed in 21.86s ========================
+======================= 18 failed, 28 passed in 10.07s ========================

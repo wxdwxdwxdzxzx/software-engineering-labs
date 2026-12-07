@@ -7926,7 +7926,7 @@
         "endColumn": null,
         "path": "src\\marketplace\\__main__.py",
         "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.delivery -> marketplace.handoff)",
+        "message": "Cyclic import (marketplace.addresses -> marketplace.base -> marketplace.delivery)",
         "message-id": "R0401"
     },
     {
@@ -7939,7 +7939,7 @@
         "endColumn": null,
         "path": "src\\marketplace\\__main__.py",
         "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.base -> marketplace.delivery -> marketplace.handoff)",
+        "message": "Cyclic import (marketplace.delivery -> marketplace.handoff)",
         "message-id": "R0401"
     },
     {
@@ -7965,19 +7965,6 @@
         "endColumn": null,
         "path": "src\\marketplace\\__main__.py",
         "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.addresses -> marketplace.base -> marketplace.delivery)",
-        "message-id": "R0401"
-    },
-    {
-        "type": "refactor",
-        "module": "marketplace.__main__",
-        "obj": "",
-        "line": 1,
-        "column": 0,
-        "endLine": null,
-        "endColumn": null,
-        "path": "src\\marketplace\\__main__.py",
-        "symbol": "cyclic-import",
         "message": "Cyclic import (marketplace.accounts -> marketplace.base)",
         "message-id": "R0401"
     },
@@ -7991,33 +7978,7 @@
         "endColumn": null,
         "path": "src\\marketplace\\__main__.py",
         "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.bookings -> marketplace.handoff -> marketplace.delivery)",
-        "message-id": "R0401"
-    },
-    {
-        "type": "refactor",
-        "module": "marketplace.__main__",
-        "obj": "",
-        "line": 1,
-        "column": 0,
-        "endLine": null,
-        "endColumn": null,
-        "path": "src\\marketplace\\__main__.py",
-        "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.base -> marketplace.delivery -> marketplace.handoff -> marketplace.messaging)",
-        "message-id": "R0401"
-    },
-    {
-        "type": "refactor",
-        "module": "marketplace.__main__",
-        "obj": "",
-        "line": 1,
-        "column": 0,
-        "endLine": null,
-        "endColumn": null,
-        "path": "src\\marketplace\\__main__.py",
-        "symbol": "cyclic-import",
-        "message": "Cyclic import (marketplace.ui -> marketplace.ui_features)",
+        "message": "Cyclic import (marketplace.bookings -> marketplace.delivery)",
         "message-id": "R0401"
     },
     {
@@ -8044,6 +8005,19 @@
         "path": "src\\marketplace\\__main__.py",
         "symbol": "cyclic-import",
         "message": "Cyclic import (marketplace.ui -> marketplace.ui_features -> marketplace.ui_delivery)",
+        "message-id": "R0401"
+    },
+    {
+        "type": "refactor",
+        "module": "marketplace.__main__",
+        "obj": "",
+        "line": 1,
+        "column": 0,
+        "endLine": null,
+        "endColumn": null,
+        "path": "src\\marketplace\\__main__.py",
+        "symbol": "cyclic-import",
+        "message": "Cyclic import (marketplace.ui -> marketplace.ui_features)",
         "message-id": "R0401"
     }
 ]

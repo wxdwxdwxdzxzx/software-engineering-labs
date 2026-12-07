@@ -2,49 +2,52 @@
   "defects": {
     "INJ-01": {
       "Bandit": {
-        "status": "missed",
-        "raw_report": null
+        "status": "missed"
       },
       "Pylint": {
-        "status": "detected",
-        "raw_report": "Pylint/raw/injected.json:E0602"
+        "status": "detected"
       },
       "LLM": {
-        "status": "detected",
-        "raw_report": "LLM/raw_injected.txt",
-        "independent": false
+        "status": "pending",
+        "raw_report": null
+      },
+      "ESBMC": {
+        "status": "not_in_scope",
+        "raw_report": null
       }
     },
     "INJ-02": {
       "Bandit": {
-        "status": "missed",
-        "raw_report": null
+        "status": "missed"
       },
       "Pylint": {
-        "status": "missed",
-        "raw_report": null
+        "status": "missed"
       },
       "LLM": {
+        "status": "pending",
+        "raw_report": null
+      },
+      "ESBMC": {
         "status": "detected",
-        "raw_report": "LLM/raw_injected.txt",
-        "independent": false
+        "raw_report": "ESBMC/runs/revision_20261207/results.json"
       }
     },
     "INJ-03": {
       "Bandit": {
-        "status": "missed",
-        "raw_report": null
+        "status": "missed"
       },
       "Pylint": {
-        "status": "missed",
-        "raw_report": null
+        "status": "missed"
       },
       "LLM": {
+        "status": "pending",
+        "raw_report": null
+      },
+      "ESBMC": {
         "status": "detected",
-        "raw_report": "LLM/raw_injected.txt",
-        "independent": false
+        "raw_report": "ESBMC/runs/revision_20261207/results.json"
       }
     }
   },
-  "limitation": "LLM 与实现共享上下文且知道实验设计，3/3 仅为本次源码核对结果，不是独立检测率。"
+  "scope_note": "ESBMC checks 2 selected roots; INJ-01 is outside its model scope. Pending LLM excluded."
 }

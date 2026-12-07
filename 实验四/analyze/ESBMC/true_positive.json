@@ -1,0 +1,20 @@
+{
+  "INJ-02": {
+    "target": "A",
+    "finding": "Postal paid freight is saved as zero",
+    "snapshot": "injected",
+    "solver": "runs/revision_20261207/injected_freight.stdout.txt",
+    "replay": "runs/revision_20261207/counterexample_replay.json",
+    "regression": "I05",
+    "classification": "true_positive"
+  },
+  "INJ-03": {
+    "target": "B",
+    "finding": "Waiting reservation remains active at its deadline",
+    "snapshot": "injected",
+    "solver": "runs/revision_20261207/injected_expiry.stdout.txt",
+    "replay": "runs/revision_20261207/counterexample_replay.json",
+    "regression": "I06",
+    "classification": "true_positive"
+  }
+}

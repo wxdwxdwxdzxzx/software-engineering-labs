@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_worktree\实验四\analyze\fixtures\injected
-rootdir: E:\软件工程实验\_lab4_worktree\实验四
+Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\analyze\fixtures\injected
+rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 4 items
@@ -16,6 +16,7 @@ test/integration/test_trade.py::test_I06_expiry_at_exact_deadline FAILED [100%]
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000015FE608D760>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -43,7 +44,7 @@ value = '1.00000000000000000000000000001', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 >       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
@@ -68,6 +69,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x0000015FE608D940>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -95,11 +97,15 @@ value = 'abc', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
->           cents(value, allow_zero=allow_zero)
+>           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'abc', allow_zero = False
@@ -130,7 +136,7 @@ E           NameError: name 'error' is not defined
 analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
 __________________ test_I05_freight_snapshot_matches_listing __________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000024D33B94A70>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'eXGnC6fxkbhxgOxGNVSebQzm2ojzgvXVnHmxXtVR7bM'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000015FE60F7350>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'WE_A8b4qeumsVL-JpVCCn53scaF1PN4uY9opNc8d8-o'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -144,7 +150,7 @@ E       assert 0 == 680
 test\integration\test_trade.py:235: AssertionError
 ______________________ test_I06_expiry_at_exact_deadline ______________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000024D33C498E0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '6K_7ynUoqZzTiy5WRs6w2BjsxQNspI8PbGtVdgcVbAA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x0000015FE69A5D90>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'UHEFtSjNx9p14HF1Q5_5kczPRtmlYJSJl7rC4g4fQfY'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -156,15 +162,15 @@ env = namespace(m=<marketplace.app.Market object at 0x0000024D33C498E0>, clock=<
 >       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x0000024D33C4B4A0>.expire_reservation
-E        +      where <marketplace.bookings.Bookings object at 0x0000024D33C4B4A0> = <marketplace.app.Market object at 0x0000024D33C498E0>.bookings
-E        +        where <marketplace.app.Market object at 0x0000024D33C498E0> = namespace(m=<marketplace.app.Market object at 0x0000024D33C498E0>, clock=<marketplace.domain.ManualClock object at 0x0000024D33C4AE70>, t={'seller': 'z427UkZDTvKjJI-F7epiNl2tFnjwNKGtiJd_cJLMOeo', 'buyer': 'dQTARs2-IbUoR6lFc-VJpD4MyzijhKL5wrEquKGEfIo', 'outsider': 'iaSilBlrbaQplAbwgT0H2C8zYwUYEdH6qjoayEHufh8', 'admin': '6K_7ynUoqZzTiy5WRs6w2BjsxQNspI8PbGtVdgcVbAA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x0000015FE69A7BC0>.expire_reservation
+E        +      where <marketplace.bookings.Bookings object at 0x0000015FE69A7BC0> = <marketplace.app.Market object at 0x0000015FE69A5D90>.bookings
+E        +        where <marketplace.app.Market object at 0x0000015FE69A5D90> = namespace(m=<marketplace.app.Market object at 0x0000015FE69A5D90>, clock=<marketplace.domain.ManualClock object at 0x0000015FE69A6240>, t={'seller': '6HBWeHmz1UlWC4asHnDc9MnGdoTeJsxojKyxFPBI__w', 'buyer': 'ShxGw0QorLDKKtKH5jvNMi0lutEbxaUDkCuLLgl0Xx8', 'outsider': 'ZBLbfGomaExjHjHP2L2zk97OcK7baOhFH9Crwk-su_Y', 'admin': 'UHEFtSjNx9p14HF1Q5_5kczPRtmlYJSJl7rC4g4fQfY'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
 test\integration\test_trade.py:247: AssertionError
-- generated xml file: E:\软件工程实验\_lab4_worktree\实验四\test\results\repairs-injected.xml -
+- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\repairs-injected.xml -
 =========================== short test summary info ===========================
 FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
 FAILED test/unit/test_amount.py::test_rejected_amount[U-20-text] - NameError:...
 FAILED test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing
 FAILED test/integration/test_trade.py::test_I06_expiry_at_exact_deadline - As...
-============================== 4 failed in 1.73s ==============================
+============================== 4 failed in 1.85s ==============================

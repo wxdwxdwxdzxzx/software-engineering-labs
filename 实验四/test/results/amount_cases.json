@@ -1,259 +1,1013 @@
-[
-  {
-    "id": "U-01-integer",
-    "input": "1",
-    "allow_zero": false,
-    "expected": 100,
-    "actual": "passed"
-  },
-  {
-    "id": "U-02-one-decimal",
-    "input": "12.3",
-    "allow_zero": false,
-    "expected": 1230,
-    "actual": "passed"
-  },
-  {
-    "id": "U-03-two-decimals",
-    "input": "12.34",
-    "allow_zero": false,
-    "expected": 1234,
-    "actual": "passed"
-  },
-  {
-    "id": "U-04-minimum",
-    "input": "0.01",
-    "allow_zero": false,
-    "expected": 1,
-    "actual": "passed"
-  },
-  {
-    "id": "U-05-maximum",
-    "input": "999999.99",
-    "allow_zero": false,
-    "expected": 99999999,
-    "actual": "passed"
-  },
-  {
-    "id": "U-06-spaces",
-    "input": " 12.34 ",
-    "allow_zero": false,
-    "expected": 1234,
-    "actual": "passed"
-  },
-  {
-    "id": "U-07-scientific",
-    "input": "1e2",
-    "allow_zero": false,
-    "expected": 10000,
-    "actual": "passed"
-  },
-  {
-    "id": "U-08-zero-allowed",
-    "input": "0",
-    "allow_zero": true,
-    "expected": 0,
-    "actual": "passed"
-  },
-  {
-    "id": "U-09-trailing-zero",
-    "input": "1.230",
-    "allow_zero": false,
-    "expected": 123,
-    "actual": "passed"
-  },
-  {
-    "id": "U-10-length128",
-    "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-    "allow_zero": false,
-    "expected": 100,
-    "actual": "passed"
-  },
-  {
-    "id": "U-11-integer-type",
-    "input": 12,
-    "allow_zero": false,
-    "expected": 1200,
-    "actual": "passed"
-  },
-  {
-    "id": "U-12-zero-trailing",
-    "input": "0.000",
-    "allow_zero": true,
-    "expected": 0,
-    "actual": "passed"
-  },
-  {
-    "id": "U-13-exact-long",
-    "input": "1.00000000000000000000000000000",
-    "allow_zero": false,
-    "expected": 100,
-    "actual": "passed"
-  },
-  {
-    "id": "U-14-negative-zero",
-    "input": "-0",
-    "allow_zero": true,
-    "expected": 0,
-    "actual": "passed"
-  },
-  {
-    "id": "U-15-zero-rejected",
-    "input": "0",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-16-negative",
-    "input": "-1",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-17-over-limit",
-    "input": "1000000",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-18-third-decimal",
-    "input": "1.231",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-19-empty",
-    "input": "",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-20-text",
-    "input": "abc",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-21-nan",
-    "input": "NaN",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-22-infinity",
-    "input": "Infinity",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-23-exponent-overflow",
-    "input": "1e999999999999999999999",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-24-length129",
-    "input": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-25-none",
-    "input": null,
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-26-bool",
-    "input": true,
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-27-below-minimum",
-    "input": "0.001",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-28-fraction-cent",
-    "input": "0.001",
-    "allow_zero": true,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-29-tiny",
-    "input": "1e-999999",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-30-snan",
-    "input": "sNaN",
-    "allow_zero": true,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-31-list",
-    "input": [],
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-32-BASE01-context-rounding",
-    "input": "1.00000000000000000000000000001",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-33-BASE01-long-fraction",
-    "input": "1.23000000000000000000000000001",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-34-overlong-leading-zero",
-    "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
-    "allow_zero": false,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "U-35-negative-allowed-zero",
-    "input": "-0.01",
-    "allow_zero": true,
-    "expected": "BusinessError",
-    "actual": "passed"
-  },
-  {
-    "id": "test_U36_does_not_inherit_low_ambient_precision",
-    "input": "Decimal context precision = 6",
-    "expected": "99999999 / caller context unchanged",
-    "actual": "passed"
-  },
-  {
-    "id": "test_U37_long_fraction_rejected_with_low_ambient_precision",
-    "input": "Decimal context precision = 6",
-    "expected": "BusinessError",
-    "actual": "passed"
-  }
-]
+{
+  "snapshot": "fixed",
+  "pytest_exit_code": 0,
+  "cases": [
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-01-integer]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 100,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 100
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 100,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-02-one-decimal]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "12.3",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 1230,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 1230
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 1230,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-03-two-decimals]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "12.34",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 1234,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 1234
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 1234,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-04-minimum]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0.01",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 1,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 1
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 1,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-05-maximum]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "999999.99",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 99999999,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 99999999
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 99999999,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-06-spaces]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": " 12.34 ",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 1234,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 1234
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 1234,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-07-scientific]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1e2",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 10000,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 10000
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 10000,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-08-zero-allowed]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 0,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 0
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 0,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-09-trailing-zero]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.230",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 123,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 123
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 123,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-10-length128]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 100,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 100
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 100,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-11-integer-type]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": 12,
+          "input_type": "int",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 1200,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 1200
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 1200,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-12-zero-trailing]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0.000",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 0,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 0
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 0,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-13-exact-long]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.00000000000000000000000000000",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 100,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 100
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 100,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_accepted_amount[U-14-negative-zero]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "-0",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": 0,
+            "exception_type": null
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "return_value": 0
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 0,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-15-zero-rejected]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-16-negative]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "-1",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-17-over-limit]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1000000",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-18-third-decimal]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.231",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额最多保留两位小数"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额最多保留两位小数"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-19-empty]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "abc",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-21-nan]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "NaN",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-22-infinity]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "Infinity",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1e999999999999999999999",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-24-length129]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额输入过长"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额输入过长"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-25-none]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": null,
+          "input_type": "NoneType",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-26-bool]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": true,
+          "input_type": "bool",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-27-below-minimum]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0.001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-28-fraction-cent]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "0.001",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额最多保留两位小数"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额最多保留两位小数"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-29-tiny]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1e-999999",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-30-snan]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "sNaN",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-31-list]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": [],
+          "input_type": "list",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "请输入合法金额"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "请输入合法金额"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.00000000000000000000000000001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额最多保留两位小数"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额最多保留两位小数"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.23000000000000000000000000001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额最多保留两位小数"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额最多保留两位小数"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-34-overlong-leading-zero]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额输入过长"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额输入过长"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_rejected_amount[U-35-negative-allowed-zero]",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "-0.01",
+          "input_type": "str",
+          "allow_zero": true,
+          "decimal_precision_before": 28,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额应在允许范围内，最高999999.99元"
+          },
+          "decimal_precision_after": 28
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额应在允许范围内，最高999999.99元"
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "999999.99",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 6,
+          "actual": {
+            "return_value": 99999999,
+            "exception_type": null
+          },
+          "decimal_precision_after": 6
+        }
+      ],
+      "expected": {
+        "return_value": 99999999,
+        "caller_precision_after": 6
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": 99999999,
+        "exception_type": null
+      }
+    },
+    {
+      "snapshot": "fixed",
+      "test_id": "test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision",
+      "source": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project\\src\\marketplace\\domain.py",
+      "calls": [
+        {
+          "input": "1.00000000000000000000000000001",
+          "input_type": "str",
+          "allow_zero": false,
+          "decimal_precision_before": 6,
+          "actual": {
+            "return_value": null,
+            "exception_type": "BusinessError",
+            "exception_message": "金额最多保留两位小数"
+          },
+          "decimal_precision_after": 6
+        }
+      ],
+      "expected": {
+        "exception_type": "BusinessError"
+      },
+      "status": "passed",
+      "actual": {
+        "return_value": null,
+        "exception_type": "BusinessError",
+        "exception_message": "金额最多保留两位小数"
+      }
+    }
+  ]
+}

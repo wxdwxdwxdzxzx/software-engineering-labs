@@ -18,7 +18,11 @@ def main():
     args = parser.parse_args()
     target = ROOT / ("project" if args.snapshot == "fixed" else "analyze/fixtures/" + args.snapshot)
     label = args.snapshot + ("-unit" if args.unit_only else "")
-    env = {**os.environ, "PYTHONUTF8": "1", "LAB4_TARGET": str(target.resolve())}
+    env = {**os.environ, "PYTHONUTF8": "1", "LAB4_TARGET": str(target.resolve()),
+           "LAB4_SNAPSHOT": args.snapshot,
+           "LAB4_AMOUNT_OUTPUT": str(ROOT / f"test/results/{label}.amount.json")}
+    (ROOT / "test/results").mkdir(parents=True, exist_ok=True)
+    (ROOT / "test/coverage").mkdir(parents=True, exist_ok=True)
     paths = ["test/unit"] if args.unit_only else ["test/unit", "test/integration"]
     command = [
         sys.executable,

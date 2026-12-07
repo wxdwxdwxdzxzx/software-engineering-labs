@@ -1,26 +1,45 @@
 {
   "Bandit": {
+    "status": "evaluated",
     "selected": 3,
     "true_positive": 0,
     "false_positive": 3,
-    "pending": 0,
     "false_report_share": 1.0,
-    "formula": "FP/(TP+FP) on selected confirmed reports; not population FPR"
+    "formula": "FP/(TP+FP), selected confirmed reports, not population FPR",
+    "raw_counts": {
+      "baseline": 17,
+      "injected": 17,
+      "fixed": 17
+    }
+  },
+  "ESBMC": {
+    "status": "evaluated",
+    "selected": 2,
+    "true_positive": 2,
+    "false_positive": 0,
+    "false_report_share": 0.0,
+    "formula": "FP/(TP+FP), selected confirmed reports, not population FPR",
+    "scope": "Only source-derived freight and expiry properties; no whole-program recall claim."
   },
   "Pylint": {
+    "status": "evaluated",
     "selected": 3,
     "true_positive": 1,
     "false_positive": 2,
-    "pending": 0,
     "false_report_share": 0.6666666666666666,
-    "formula": "FP/(TP+FP) on selected confirmed reports; not population FPR"
+    "formula": "FP/(TP+FP), selected confirmed reports, not population FPR",
+    "raw_counts": {
+      "baseline": 617,
+      "injected": 623,
+      "fixed": 618
+    }
   },
   "LLM": {
-    "selected": 4,
-    "true_positive": 4,
-    "false_positive": 0,
-    "pending": 0,
-    "false_report_share": 0.0,
-    "formula": "FP/(TP+FP) on selected confirmed reports; not population FPR"
+    "status": "pending",
+    "selected": null,
+    "true_positive": null,
+    "false_positive": null,
+    "false_report_share": null,
+    "reason": "待用户另行交流回填；未纳入当前结论"
   }
 }

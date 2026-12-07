@@ -1,17 +1,13 @@
 {
-  "status": "completed",
-  "model": "Codex 当前执行模型",
-  "model_version": null,
-  "model_version_note": "工具接口未提供可核实的具体模型版本，不推测型号。",
-  "independent_model": false,
-  "blind_review": false,
-  "method": "当前模型在本次对话中实际阅读源码并记录审查；同时参与实现和测试。",
-  "input_versions": [
-    "baseline",
-    "injected"
-  ],
-  "raw_answers": [
-    "raw_baseline.txt",
-    "raw_injected.txt"
-  ]
+  "status": "pending",
+  "reason": "未回填用户另行大模型交流",
+  "selected": null,
+  "true_positive": null,
+  "false_positive": null,
+  "statistics_assessed": false,
+  "snapshot_mapping": {
+    "snapshot_A": "baseline",
+    "snapshot_B": "injected"
+  },
+  "prior_review": "../previous_agent_review; shared implementation context, excluded"
 }

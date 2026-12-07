@@ -6,11 +6,11 @@
     "-r",
     "src/marketplace",
     "-c",
-    "E:\\软件工程实验\\_lab4_worktree\\实验四\\analyze\\Bandit\\config\\bandit.yaml",
+    "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\Bandit\\config\\bandit.yaml",
     "-f",
     "json"
   ],
-  "cwd": "E:\\软件工程实验\\_lab4_worktree\\实验四\\project",
+  "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project",
   "snapshot": "fixed",
   "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
   "version": "1.9.4",

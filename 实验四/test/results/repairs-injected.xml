@@ -1,4 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="1.646" timestamp="2026-12-05T19:27:11.730524+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="1.768" timestamp="2026-12-07T17:56:38.477586+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000015FE608D760&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -26,12 +27,12 @@
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 &gt;       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
 
-test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-20-text]" time="0.000"><failure message="NameError: name 'error' is not defined">value = 'abc', allow_zero = False
+test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-20-text]" time="0.001"><failure message="NameError: name 'error' is not defined">value = 'abc', allow_zero = False
 
     def cents(value: str, *, allow_zero: bool = False) -&gt; int:
         """Convert decimal input to integer cents, rejecting NaN and rounding."""
@@ -48,6 +49,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000015FE608D940&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -75,11 +77,15 @@ value = 'abc', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
         with pytest.raises(BusinessError):
-&gt;           cents(value, allow_zero=allow_zero)
+&gt;           amount_observer(value, allow_zero=allow_zero)
 
 test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = 'abc', allow_zero = False
@@ -107,7 +113,7 @@ value = 'abc', allow_zero = False
                                                 ^^^^^
 E           NameError: name 'error' is not defined
 
-analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.780"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x0000024D33B94A70&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'eXGnC6fxkbhxgOxGNVSebQzm2ojzgvXVnHmxXtVR7bM'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.861"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x0000015FE60F7350&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'WE_A8b4qeumsVL-JpVCCn53scaF1PN4uY9opNc8d8-o'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -118,7 +124,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></te
 &gt;       assert detail["freight_cents"] == 680
 E       assert 0 == 680
 
-test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.766"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000024D33C4B4A0&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x0000024D33C4B4A0&gt; = &lt;marketplace.app.Market object at 0x0000024D33C498E0&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x0000024D33C498E0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': '6K_7ynUoqZzTiy5WRs6w2BjsxQNspI8PbGtVdgcVbAA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.785"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000015FE69A7BC0&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x0000015FE69A7BC0&gt; = &lt;marketplace.app.Market object at 0x0000015FE69A5D90&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x0000015FE69A5D90&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'UHEFtSjNx9p14HF1Q5_5kczPRtmlYJSJl7rC4g4fQfY'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -130,8 +136,8 @@ test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase
 &gt;       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000024D33C4B4A0&gt;.expire_reservation
-E        +      where &lt;marketplace.bookings.Bookings object at 0x0000024D33C4B4A0&gt; = &lt;marketplace.app.Market object at 0x0000024D33C498E0&gt;.bookings
-E        +        where &lt;marketplace.app.Market object at 0x0000024D33C498E0&gt; = namespace(m=&lt;marketplace.app.Market object at 0x0000024D33C498E0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0000024D33C4AE70&gt;, t={'seller': 'z427UkZDTvKjJI-F7epiNl2tFnjwNKGtiJd_cJLMOeo', 'buyer': 'dQTARs2-IbUoR6lFc-VJpD4MyzijhKL5wrEquKGEfIo', 'outsider': 'iaSilBlrbaQplAbwgT0H2C8zYwUYEdH6qjoayEHufh8', 'admin': '6K_7ynUoqZzTiy5WRs6w2BjsxQNspI8PbGtVdgcVbAA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000015FE69A7BC0&gt;.expire_reservation
+E        +      where &lt;marketplace.bookings.Bookings object at 0x0000015FE69A7BC0&gt; = &lt;marketplace.app.Market object at 0x0000015FE69A5D90&gt;.bookings
+E        +        where &lt;marketplace.app.Market object at 0x0000015FE69A5D90&gt; = namespace(m=&lt;marketplace.app.Market object at 0x0000015FE69A5D90&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0000015FE69A6240&gt;, t={'seller': '6HBWeHmz1UlWC4asHnDc9MnGdoTeJsxojKyxFPBI__w', 'buyer': 'ShxGw0QorLDKKtKH5jvNMi0lutEbxaUDkCuLLgl0Xx8', 'outsider': 'ZBLbfGomaExjHjHP2L2zk97OcK7baOhFH9Crwk-su_Y', 'admin': 'UHEFtSjNx9p14HF1Q5_5kczPRtmlYJSJl7rC4g4fQfY'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
 test\integration\test_trade.py:247: AssertionError</failure></testcase></testsuite></testsuites>

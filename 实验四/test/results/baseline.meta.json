@@ -1,6 +1,6 @@
 {
   "snapshot": "baseline",
-  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_worktree\\\u5b9e\u9a8c\u56db\\analyze\\fixtures\\baseline",
+  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_formal_revision_20261207\\\u5b9e\u9a8c\u56db\\analyze\\fixtures\\baseline",
   "command": [
     "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_env\\Scripts\\python.exe",
     "-m",

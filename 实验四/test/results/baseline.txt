@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_worktree\实验四\analyze\fixtures\baseline
-rootdir: E:\软件工程实验\_lab4_worktree\实验四
+Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\analyze\fixtures\baseline
+rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 46 items
@@ -58,6 +58,7 @@ test/integration/test_trade.py::test_I09_issue_reject_withdraw_and_region_regres
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000001B2655CCEA0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -85,7 +86,7 @@ value = '1.00000000000000000000000000001', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 >       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
@@ -94,6 +95,7 @@ test\unit\test_amount.py:59: Failed
 _______________ test_rejected_amount[U-33-BASE01-long-fraction] _______________
 
 value = '1.23000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000001B2655CDBC0>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -121,7 +123,7 @@ value = '1.23000000000000000000000000001', allow_zero = False
             pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
         ],
     )
-    def test_rejected_amount(value, allow_zero):
+    def test_rejected_amount(value, allow_zero, amount_observer):
 >       with pytest.raises(BusinessError):
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
@@ -129,13 +131,19 @@ E       Failed: DID NOT RAISE BusinessError
 test\unit\test_amount.py:59: Failed
 _______________ test_U36_does_not_inherit_low_ambient_precision _______________
 
-    def test_U36_does_not_inherit_low_ambient_precision():
+amount_observer = <function amount_observer.<locals>.observe at 0x000001B2655CE020>
+
+    def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
         with localcontext() as context:
             context.prec = 6
->           assert cents("999999.99") == 99999999
-                   ^^^^^^^^^^^^^^^^^^
+>           assert amount_observer("999999.99") == 99999999
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 test\unit\test_amount.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
 value = '999999.99', allow_zero = False
@@ -168,7 +176,9 @@ E           marketplace.domain.BusinessError: 金额须大于0且不超过999999
 analyze\fixtures\baseline\src\marketplace\domain.py:111: BusinessError
 _________ test_U37_long_fraction_rejected_with_low_ambient_precision __________
 
-    def test_U37_long_fraction_rejected_with_low_ambient_precision():
+amount_observer = <function amount_observer.<locals>.observe at 0x000001B2655CEC00>
+
+    def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
         with localcontext() as context:
             context.prec = 6
 >           with pytest.raises(BusinessError):
@@ -176,7 +186,7 @@ _________ test_U37_long_fraction_rejected_with_low_ambient_precision __________
 E           Failed: DID NOT RAISE BusinessError
 
 test\unit\test_amount.py:73: Failed
-- generated xml file: E:\软件工程实验\_lab4_worktree\实验四\test\results\baseline.xml --
+- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\baseline.xml -
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.6-final-0 _______________
 
@@ -221,4 +231,4 @@ FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-roundi
 FAILED test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction]
 FAILED test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision
 FAILED test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision
-======================== 4 failed, 42 passed in 22.49s ========================
+======================== 4 failed, 42 passed in 10.22s ========================

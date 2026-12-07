@@ -1,5 +1,6 @@
 """Run bounded Atheris experiments; retain generated failures and replays."""
 
+import argparse
 import hashlib
 import importlib.metadata
 import json
@@ -12,7 +13,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "results"
+OUT = HERE / "runs/revision_20261207/results"
+
+
+def confirm_target_failure(entry, version):
+    text = (HERE / entry["log"]).read_text(encoding="utf8")
+    if version == "baseline":
+        valid = "AssertionError: accepted fractional cent after rounding" in text
+    else:
+        valid = "NameError: name 'error' is not defined" in text and "domain.py" in text
+    assert entry["exit_code"] != 0 and valid, ("Unexpected harness/environment failure", entry)
+    return "specification assertion" if version == "baseline" else "uncaught Python NameError"
 
 
 def execute(label, command, timeout=100):
@@ -27,13 +38,21 @@ def execute(label, command, timeout=100):
         env={**os.environ, "PYTHONUTF8": "1"},
     )
     (OUT / (label + ".txt")).write_text(result.stdout + result.stderr, encoding="utf8")
-    return dict(command=command, exit_code=result.returncode, log="results/" + label + ".txt")
+    return dict(command=command, exit_code=result.returncode,
+                log=(OUT / (label + ".txt")).relative_to(HERE).as_posix())
 
 
 def main():
-    OUT.mkdir(exist_ok=True)
-    crash_root = HERE / "crash"
-    crash_root.mkdir(exist_ok=True)
+    global OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--output-label", default="revision_20261207")
+    args = parser.parse_args()
+    assert args.output_label.replace("_", "").replace("-", "").isalnum()
+    run_root = HERE / "runs" / args.output_label
+    OUT = run_root / "results"
+    OUT.mkdir(parents=True, exist_ok=True)
+    crash_root = run_root / "crash"
+    crash_root.mkdir(parents=True, exist_ok=True)
     metadata = dict(
         tool="Atheris",
         version=importlib.metadata.version("atheris"),
@@ -88,6 +107,7 @@ def main():
             "-rss_limit_mb=512",
         ]
         entry = execute(version + "-discovery", cmd)
+        confirm_target_failure(entry, version)
         originals = sorted(discovery.glob("crash-*"))
         assert entry["exit_code"] != 0 and originals, "No generated failure; inspect discovery log."
         original = dest / originals[0].name
@@ -102,7 +122,7 @@ def main():
             minimization = dict(
                 command=[],
                 exit_code=0,
-                log="results/" + version + "-minimize.txt",
+                log=(OUT / (version + "-minimize.txt")).relative_to(HERE).as_posix(),
                 note="Already minimal: the discovered input is empty.",
             )
         else:
@@ -163,7 +183,8 @@ def main():
                 str(minimized),
             ],
         )
-        assert replay["exit_code"] != 0 and minimized_before["exit_code"] != 0
+        confirm_target_failure(replay, version)
+        confirm_target_failure(minimized_before, version)
         assert after["exit_code"] == 0 and minimized_after["exit_code"] == 0
         metadata["runs"][version] = entry
         metadata["failures"].append(

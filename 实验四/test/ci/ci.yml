@@ -1,68 +1,102 @@
-name: Lab4 Python tests
-# 推送本实验分支或 main 自动测试；也接受 PR 和手动运行。
+name: Lab4 analysis and verification
+# 仓库根目录触发；各任务在实验四子目录执行。
 on:
   push:
-    branches: [main, codex/lab4-analysis-20261205]
+    branches: [main, codex/lab4-formal-revision-20261207]
   pull_request:
     branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   tests:
-    name: Unit and seven-module integration tests
+    name: Snapshot tests and individual repairs
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
         working-directory: 实验四
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Set up Python 3.12
+      - name: Python 3.12
         uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
-      # 安装正式项目与锁定的测试依赖，不安装植入版本。
       - name: Install project and test dependencies
         run: |
           python -m pip install ./project
-          python -m pip install -r project/requirements-test.txt
-      - name: Run all unit and integration tests
-        run: python test/run_checks.py --snapshot fixed
-      - name: Upload JUnit and coverage
+          python -m pip install -r project/requirements-test.txt build
+      # 允许已知快照失败；脚本核对逐项JUnit，而非忽略失败。
+      - name: Verify snapshots, coverage and each repair
+        run: python test/verify_all.py
+      - name: Build wheel and sdist
+        run: python -m build project --outdir .local/dist
+      - name: Upload test evidence
+        if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: lab4-test-results
           path: |
-            实验四/test/results/fixed.*
-            实验四/test/coverage/fixed.*
+            实验四/test/results/
+            实验四/test/coverage/
+  formal:
+    name: ESBMC source models and real-service replays
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install -r project/requirements-test.txt
+      # 固定官方发布包并核对下载哈希。
+      - name: Install ESBMC 8.8
+        shell: pwsh
+        run: |
+          Invoke-WebRequest https://github.com/esbmc/esbmc/releases/download/v8.8/esbmc-windows.zip -OutFile esbmc.zip
+          $hash = (Get-FileHash esbmc.zip -Algorithm SHA256).Hash.ToLower()
+          if ($hash -ne '7c68ed218ec90c1c8e8faa6427efa8ca18c7043638d04bf21bcd5833b17136bd') { throw 'Hash mismatch' }
+          Expand-Archive esbmc.zip -DestinationPath .local/esbmc
+      - name: Generate source models and run solver
+        run: |
+          python analyze/ESBMC/generate_models.py
+          python analyze/ESBMC/run_verification.py --esbmc .local/esbmc/release/bin/esbmc.exe
+          python analyze/ESBMC/replay_counterexamples.py
+      - name: Upload formal evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-formal-results
+          path: 实验四/analyze/ESBMC/
   fuzz:
-    name: Bounded Atheris experiment and regression
+    name: Bounded Atheris discovery and regression
     runs-on: ubuntu-latest
     timeout-minutes: 10
     defaults:
       run:
         working-directory: 实验四
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v7.0.1
-      - name: Set up Python 3.12
+      - name: Python 3.12
         uses: actions/setup-python@v7.1.0
         with:
           python-version: '3.12'
       - name: Install Atheris
         run: python -m pip install atheris==3.1.0
-      # 预期失败仅由实验脚本收集；fixed 回归遇到异常会使任务失败。
-      - name: Run bounded discovery, replay and fixed regression
-        run: python test/fuzz/run_experiment.py
-      - name: Upload original fuzz inputs and logs
+      # 新运行目录独立保存，不覆盖历史发现与原始输入。
+      - name: Discover, classify, minimize and replay
+        run: python test/fuzz/run_experiment.py --output-label revision_20261207
+      - name: Upload fuzz evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: lab4-fuzz-results
-          path: |
-            实验四/test/fuzz/crash/
-            实验四/test/fuzz/results/
+          path: 实验四/test/fuzz/runs/revision_20261207/

@@ -19,7 +19,7 @@ def version(e, pid):
     return e.m.queries.detail(e.t["seller"], pid)["version"]
 
 
-def publish(e, *, title="正常邮寄商品", mode="仅邮寄"):
+def publish(e, *, title="正常邮寄商品", mode="仅邮寄", free_shipping=False, shipping_fee="6.80"):
     item = e.m.products.create_draft(
         e.t["seller"],
         title,
@@ -28,8 +28,8 @@ def publish(e, *, title="正常邮寄商品", mode="仅邮寄"):
         "88.20",
         photos=[photo()],
         handoff_method=mode,
-        free_shipping=False,
-        shipping_fee="6.80",
+        free_shipping=free_shipping,
+        shipping_fee=shipping_fee,
         origin_city="北京市",
         origin_district="海淀区",
     )

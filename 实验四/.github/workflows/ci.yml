@@ -66,11 +66,12 @@ jobs:
           $hash = (Get-FileHash esbmc.zip -Algorithm SHA256).Hash.ToLower()
           $expected = '7c68ed218ec90c1c8e8faa6427efa8ca18c7043638d04bf21bcd5833b17136bd'
           if ($hash -ne $expected) { throw 'Hash mismatch' }
-          Expand-Archive esbmc.zip -DestinationPath .local/esbmc
+          $destination = Join-Path $env:RUNNER_TEMP 'esbmc'
+          Expand-Archive esbmc.zip -DestinationPath $destination
       - name: Generate source models and run solver
         run: |
           python analyze/ESBMC/generate_models.py
-          $esbmc = '.local/esbmc/release/bin/esbmc.exe'
+          $esbmc = Join-Path $env:RUNNER_TEMP 'esbmc/release/bin/esbmc.exe'
           python analyze/ESBMC/run_verification.py --esbmc $esbmc
           python analyze/ESBMC/replay_counterexamples.py
       - name: Upload formal evidence

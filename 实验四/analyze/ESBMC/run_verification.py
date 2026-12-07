@@ -5,8 +5,10 @@ import os
 from pathlib import Path
 import platform
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 
 HERE=Path(__file__).resolve().parent
 
@@ -31,12 +33,18 @@ def main():
     version=subprocess.run([str(esbmc),'--version'],capture_output=True,text=True,encoding='utf8',errors='replace',check=False)
     (out/'version.txt').write_text(version.stdout+version.stderr,encoding='utf8')
     records=[]
+    # ESBMC's Windows path conversion follows the active ANSI codepage.
+    # Copy byte-identical ASCII harnesses to a temporary ASCII path on all hosts.
+    temp=tempfile.TemporaryDirectory(prefix='lab4-esbmc-')
+    execution_dir=Path(temp.name)
+    for source in (HERE/'models').glob('*.py'):
+        shutil.copyfile(source,execution_dir/source.name)
     def invoke(name,model,kind):
         rel=model['path']
         source=HERE/rel
         command=[str(esbmc),source.name,'--z3','--unwind','1','--multi-property','--python',sys.executable]
         try:
-            result=subprocess.run(command,cwd=source.parent,capture_output=True,text=True,
+            result=subprocess.run(command,cwd=execution_dir,capture_output=True,text=True,
                 encoding='utf8',errors='replace',timeout=70,check=False,
                 env={**os.environ,'PYTHONUTF8':'1'})
             stdout,stderr,code=result.stdout,result.stderr,result.returncode
@@ -62,7 +70,7 @@ def main():
         counterexamples=[dict(assignments=parse_assignments(block),raw=block.strip())
                          for block in combined.split('[Counterexample]')[1:]]
         record=dict(name=name,kind=kind,model=rel,model_sha256=model['sha256'],command=command,
-            cwd=str(source.parent),exit_code=code,status=status,counterexamples=counterexamples,
+            cwd=str(execution_dir),source_cwd=str(source.parent),exit_code=code,status=status,counterexamples=counterexamples,
             stdout=name+'.stdout.txt',stderr=name+'.stderr.txt')
         records.append(record)
         print(name,status,'exit',code,flush=True)
@@ -82,6 +90,7 @@ def main():
     assert all(r['status']=='reachable' for r in records if r['kind']=='reachability')
     expected={'baseline':'verified','fixed':'verified','injected':'counterexample'}
     assert all(r['status']==expected[r['name'].split('_')[0]] for r in records if r['kind']=='property')
+    temp.cleanup()
 
 
 if __name__=='__main__':

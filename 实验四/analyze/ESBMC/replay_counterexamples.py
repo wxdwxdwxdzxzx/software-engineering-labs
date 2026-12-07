@@ -101,6 +101,17 @@ def main():
             solver="runs/revision_20261207/injected_expiry.stdout.txt", replay="runs/revision_20261207/counterexample_replay.json",
             regression="I06", classification="true_positive"),
     }
+    mapping = json.loads((HERE/"source_mapping.json").read_text(encoding="utf8"))
+    for number, (defect, record) in enumerate(tp.items(), 1):
+        key = "freight" if record["target"] == "A" else "expiry"
+        source = mapping["versions"]["injected"][key]
+        record.update(id=f"E-TP-{number:02d}", tool="ESBMC", rule_id=key,
+            origin="injected", defect_id=defect, CWE=None, name=record["finding"],
+            File=source["file"], Line=source["line"], At=source["source"],
+            source_sha256=source["source_sha256"],
+            reason="Source-derived property violation confirmed by isolated real-service replay.",
+            evidence=[record["solver"], record["replay"], "test/results/repairs-injected.xml"],
+            fix_status="fixed")
     (HERE/"true_positive.json").write_text(json.dumps(tp, ensure_ascii=False, indent=2), encoding="utf8")
     (HERE/"false_positive.json").write_text("{}\n", encoding="utf8")
     print("9 real-service replays passed; 2 distinct injected roots confirmed.")

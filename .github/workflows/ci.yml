@@ -60,14 +60,18 @@ jobs:
       - name: Install ESBMC 8.8
         shell: pwsh
         run: |
-          Invoke-WebRequest https://github.com/esbmc/esbmc/releases/download/v8.8/esbmc-windows.zip -OutFile esbmc.zip
+          $url = 'https://github.com/esbmc/esbmc/releases/download/v8.8/'
+          $url += 'esbmc-windows.zip'
+          Invoke-WebRequest $url -OutFile esbmc.zip
           $hash = (Get-FileHash esbmc.zip -Algorithm SHA256).Hash.ToLower()
-          if ($hash -ne '7c68ed218ec90c1c8e8faa6427efa8ca18c7043638d04bf21bcd5833b17136bd') { throw 'Hash mismatch' }
+          $expected = '7c68ed218ec90c1c8e8faa6427efa8ca18c7043638d04bf21bcd5833b17136bd'
+          if ($hash -ne $expected) { throw 'Hash mismatch' }
           Expand-Archive esbmc.zip -DestinationPath .local/esbmc
       - name: Generate source models and run solver
         run: |
           python analyze/ESBMC/generate_models.py
-          python analyze/ESBMC/run_verification.py --esbmc .local/esbmc/release/bin/esbmc.exe
+          $esbmc = '.local/esbmc/release/bin/esbmc.exe'
+          python analyze/ESBMC/run_verification.py --esbmc $esbmc
           python analyze/ESBMC/replay_counterexamples.py
       - name: Upload formal evidence
         if: always()

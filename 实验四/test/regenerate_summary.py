@@ -52,8 +52,9 @@ def main():
     matrix={"defects":{},"scope_note":"ESBMC checks 2 selected roots; INJ-01 is outside its model scope. Pending LLM excluded."}
     for defect in ["INJ-01","INJ-02","INJ-03"]:
         matrix["defects"][defect]={
-            "Bandit":{"status":"missed"},
-            "Pylint":{"status":"detected" if defect=="INJ-01" else "missed"},
+            "Bandit":{"status":"missed","raw_report":None},
+            "Pylint":{"status":"detected" if defect=="INJ-01" else "missed",
+                      "raw_report":"Pylint/raw/injected.json:E0602" if defect=="INJ-01" else None},
             "LLM":{"status":"pending","raw_report":None},
             "ESBMC":{"status":"not_in_scope" if defect=="INJ-01" else "detected",
                      "raw_report":None if defect=="INJ-01" else "ESBMC/runs/revision_20261207/results.json"}}

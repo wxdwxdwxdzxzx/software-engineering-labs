@@ -2,10 +2,12 @@
   "defects": {
     "INJ-01": {
       "Bandit": {
-        "status": "missed"
+        "status": "missed",
+        "raw_report": null
       },
       "Pylint": {
-        "status": "detected"
+        "status": "detected",
+        "raw_report": "Pylint/raw/injected.json:E0602"
       },
       "LLM": {
         "status": "pending",
@@ -18,10 +20,12 @@
     },
     "INJ-02": {
       "Bandit": {
-        "status": "missed"
+        "status": "missed",
+        "raw_report": null
       },
       "Pylint": {
-        "status": "missed"
+        "status": "missed",
+        "raw_report": null
       },
       "LLM": {
         "status": "pending",
@@ -34,10 +38,12 @@
     },
     "INJ-03": {
       "Bandit": {
-        "status": "missed"
+        "status": "missed",
+        "raw_report": null
       },
       "Pylint": {
-        "status": "missed"
+        "status": "missed",
+        "raw_report": null
       },
       "LLM": {
         "status": "pending",

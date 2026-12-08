@@ -1,0 +1,16 @@
+{
+  "input_archive_sha256": "d4d398e2b7feb41a25c4598e81ba959141855a0de5c33f6d64c4bb4291f08d0f",
+  "manifest_verified_entries": 1606,
+  "json_files_parsed": 275,
+  "pdf_pages_reviewed": 7,
+  "docx_tables": 0,
+  "docx_figures": 2,
+  "headings_explicitly_bold": true,
+  "docx_full_yaml_exact": true,
+  "workflow_copies_identical": true,
+  "report_source_rebuild_exit_code": 0,
+  "suite_exit_code": 0,
+  "remote_ci_restarted": false,
+  "formal_solver_rerun": false,
+  "new_fuzz_discovery_rerun": false
+}

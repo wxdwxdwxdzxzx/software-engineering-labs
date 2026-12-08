@@ -1,30 +1,64 @@
 {
   "rounds": {
-    "snapshot_B": {
+    "current_assistant_injected_review": {
       "scope": "injected",
-      "analysis_status": "not_evaluated",
-      "raw_answer": null,
-      "reports": []
+      "analysis_status": "completed",
+      "source": "本次会话代码助手（精确模型标识未提供）",
+      "input_conditions": {
+        "known_injection_context": true,
+        "mode": "known_mutations_directed_review",
+        "blind_test": false
+      },
+      "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+      "reports": [
+        {
+          "id": "CURRENT-B-INJ-01",
+          "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-01",
+          "selected_for_review": true,
+          "classification": "TP"
+        },
+        {
+          "id": "CURRENT-B-INJ-02",
+          "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-02",
+          "selected_for_review": true,
+          "classification": "TP"
+        },
+        {
+          "id": "CURRENT-B-INJ-03",
+          "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-03",
+          "selected_for_review": true,
+          "classification": "TP"
+        }
+      ]
     }
   },
   "defects": {
     "INJ-01": {
-      "round": "snapshot_B",
-      "reporting_status": "unknown",
-      "report_id": null,
-      "review_evidence": []
+      "round": "current_assistant_injected_review",
+      "reporting_status": "reported",
+      "report_id": "CURRENT-B-INJ-01",
+      "review_evidence": [
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+      ]
     },
     "INJ-02": {
-      "round": "snapshot_B",
-      "reporting_status": "unknown",
-      "report_id": null,
-      "review_evidence": []
+      "round": "current_assistant_injected_review",
+      "reporting_status": "reported",
+      "report_id": "CURRENT-B-INJ-02",
+      "review_evidence": [
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+      ]
     },
     "INJ-03": {
-      "round": "snapshot_B",
-      "reporting_status": "unknown",
-      "report_id": null,
-      "review_evidence": []
+      "round": "current_assistant_injected_review",
+      "reporting_status": "reported",
+      "report_id": "CURRENT-B-INJ-03",
+      "review_evidence": [
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+        "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+      ]
     }
   }
 }

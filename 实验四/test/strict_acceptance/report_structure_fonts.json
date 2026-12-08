@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "pages": 7,
+  "a4": true,
+  "native_bold_headings": [
+    "一、实验对象与安排",
+    "二、软件分析",
+    "2.1 静态分析",
+    "2.2 大模型分析",
+    "2.3 局部形式化验证",
+    "2.4 工具比较",
+    "三、软件测试",
+    "3.1 单元测试",
+    "3.2 集成测试",
+    "3.3 模糊测试",
+    "3.4 持续集成",
+    "四、缺陷修复",
+    "金额精度与三个植入缺陷",
+    "F01 并发初始化",
+    "F02 旧预约状态同步",
+    "F03 草稿删除与通知引用",
+    "地区长度一致性",
+    "五、实验体会与大模型使用",
+    "附录A  完整CI配置"
+  ],
+  "body_regular": true,
+  "tables": 0,
+  "theme_font_references": 0,
+  "embedded_fonts": {
+    "/BAAAAA+TimesNewRomanPSMT": true,
+    "/CAAAAA+SimHei": true,
+    "/DAAAAA+SimSun": true,
+    "/EAAAAA+TimesNewRomanPSMT": true,
+    "/FAAAAA+SimHei": true,
+    "/GAAAAA+TimesNewRomanPS-BoldMT": true,
+    "/HAAAAA+SimHei": true,
+    "/IAAAAA+SimSun": true,
+    "/JAAAAA+SimSun": true,
+    "/KAAAAA+TimesNewRomanPSMT": true,
+    "/LAAAAA+SimSun": true,
+    "/MAAAAA+TimesNewRomanPS-BoldMT": true,
+    "/NAAAAA+Consolas": true,
+    "/OAAAAA+SimSun": true
+  },
+  "pdf_fonts": [
+    {
+      "page": 1,
+      "fonts": {
+        "TimesNewRomanPSMT": 302,
+        "SimHei": 39,
+        "SimSun": 700,
+        "TimesNewRomanPS-BoldMT": 8
+      },
+      "characters": 1049
+    },
+    {
+      "page": 2,
+      "fonts": {
+        "TimesNewRomanPSMT": 421,
+        "TimesNewRomanPS-BoldMT": 16,
+        "SimHei": 25,
+        "SimSun": 710
+      },
+      "characters": 1172
+    },
+    {
+      "page": 3,
+      "fonts": {
+        "TimesNewRomanPSMT": 199,
+        "SimSun": 494,
+        "TimesNewRomanPS-BoldMT": 8,
+        "SimHei": 8
+      },
+      "characters": 709
+    },
+    {
+      "page": 4,
+      "fonts": {
+        "TimesNewRomanPSMT": 71,
+        "SimSun": 515,
+        "SimHei": 29,
+        "TimesNewRomanPS-BoldMT": 8
+      },
+      "characters": 623
+    },
+    {
+      "page": 5,
+      "fonts": {
+        "TimesNewRomanPSMT": 41,
+        "TimesNewRomanPS-BoldMT": 9,
+        "SimHei": 34,
+        "SimSun": 653,
+        "Consolas": 288
+      },
+      "characters": 1025
+    },
+    {
+      "page": 6,
+      "fonts": {
+        "TimesNewRomanPSMT": 1,
+        "Consolas": 2204,
+        "SimSun": 74
+      },
+      "characters": 2279
+    },
+    {
+      "page": 7,
+      "fonts": {
+        "TimesNewRomanPSMT": 1,
+        "Consolas": 1096,
+        "SimSun": 32
+      },
+      "characters": 1129
+    }
+  ],
+  "yaml_exact_with_indentation": true,
+  "docx_body_present_in_pdf": true
+}

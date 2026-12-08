@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "render_directory": "report_output/render_verified",
+  "pages_inspected": [1, 2, 3, 4, 5, 6, 7],
+  "method": "Each final full-page PNG opened and visually inspected after the last export.",
+  "findings": "Chinese body and headings consistent; native headings visibly bold and left aligned; regular body; both actual CI images complete and readable; no clipped text or missing glyphs; full YAML readable with comments; no isolated final fragment page.",
+  "body_font_pt": 12,
+  "body_line_spacing_pt": 18,
+  "image_paragraphs": "Automatic height, excluded from fixed body line spacing.",
+  "tables": 0
+}

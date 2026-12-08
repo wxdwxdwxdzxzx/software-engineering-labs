@@ -1,20 +1,54 @@
 {
-  "status": "baseline_completed_injected_not_evaluated",
-  "model": "GPT-6.1 (user supplied name)",
-  "raw_answer": "raw_answer.md",
-  "answer_confirmed_complete_by_user": true,
-  "interaction_date": null,
-  "original_prompt_status": "archived_verbatim_from_prior_user_message",
+  "schema_version": 2,
+  "status": "completed_two_distinct_rounds",
   "scopes": {
     "baseline": "completed",
-    "injected": "not_evaluated"
+    "injected": "completed"
   },
-  "selected": 4,
-  "true_positive": 4,
-  "false_positive": 0,
-  "outstanding": [
-    "snapshot_B actual model response"
-  ],
-  "original_prompt": "prompt.txt",
-  "original_prompt_provenance": "conversation_archive/provenance.json"
+  "rounds": {
+    "gpt61_baseline": {
+      "source": "GPT-6.1",
+      "precise_model_identifier": null,
+      "date": null,
+      "snapshot": "baseline",
+      "input_conditions": {
+        "known_injection_context": false,
+        "mode": "original_source_with_business_rules",
+        "injected_snapshot_analyzed": false
+      },
+      "analysis_status": "completed",
+      "raw_answer": "analyze/LLM/rounds/gpt61_baseline/raw_answer.md",
+      "original_prompt": "analyze/LLM/rounds/gpt61_baseline/prompt.txt",
+      "true_positive": "analyze/LLM/rounds/gpt61_baseline/true_positive.json",
+      "false_positive": "analyze/LLM/rounds/gpt61_baseline/false_positive.json",
+      "selected_reports": [
+        "F01",
+        "F03"
+      ]
+    },
+    "current_assistant_injected_review": {
+      "source": "本次会话代码助手（精确模型标识未提供）",
+      "precise_model_identifier": null,
+      "date": "2026-12-08",
+      "snapshot": "injected",
+      "input_conditions": {
+        "known_injection_context": true,
+        "mode": "known_mutations_directed_review",
+        "blind_test": false
+      },
+      "analysis_status": "completed",
+      "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+      "original_request_location": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#记录身份和输入条件",
+      "true_positive": "analyze/LLM/rounds/current_assistant_injected_review/true_positive.json",
+      "false_positive": "analyze/LLM/rounds/current_assistant_injected_review/false_positive.json",
+      "selected_reports": [
+        "CURRENT-B-INJ-01",
+        "CURRENT-B-INJ-02",
+        "CURRENT-B-INJ-03"
+      ]
+    }
+  },
+  "active_sample_count": 5,
+  "outstanding": [],
+  "note": "Five selected records from different sources/input conditions; no pooled single-model performance metric. Original GPT-6.1 never analyzed injected source."
 }

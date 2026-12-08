@@ -1,0 +1,45 @@
+{
+  "gpt61_baseline": {
+    "F01": {
+      "selected_for_review": true,
+      "classification": "TP",
+      "review_status": "confirmed",
+      "reason": "active_focus_sample"
+    },
+    "F02": {
+      "selected_for_review": false,
+      "classification": "TP",
+      "review_status": "confirmed",
+      "reason": "confirmed_historical_report_not_selected_in_five_focus_samples"
+    },
+    "F03": {
+      "selected_for_review": true,
+      "classification": "TP",
+      "review_status": "confirmed",
+      "reason": "active_focus_sample"
+    },
+    "F04": {
+      "selected_for_review": false,
+      "classification": "TP",
+      "review_status": "confirmed",
+      "reason": "confirmed_historical_report_not_selected_in_five_focus_samples"
+    }
+  },
+  "current_assistant_injected_review": {
+    "CURRENT-B-INJ-01": {
+      "selected_for_review": true,
+      "classification": "TP",
+      "review_status": "confirmed"
+    },
+    "CURRENT-B-INJ-02": {
+      "selected_for_review": true,
+      "classification": "TP",
+      "review_status": "confirmed"
+    },
+    "CURRENT-B-INJ-03": {
+      "selected_for_review": true,
+      "classification": "TP",
+      "review_status": "confirmed"
+    }
+  }
+}

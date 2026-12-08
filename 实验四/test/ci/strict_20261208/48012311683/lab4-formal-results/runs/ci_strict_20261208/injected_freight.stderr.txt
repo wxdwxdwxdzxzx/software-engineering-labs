@@ -1,0 +1,111 @@
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing injected_freight.py
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.764s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (134 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 110 assignments)
+Generated 3 VCC(s), 3 remaining after simplification (24 assignments)
+Slicing time: 0.002s (removed 3 assignments)
+Solving claim 'assertion actual >= 0 at file injected_freight.py line 12 column 0' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.002s
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'assertion actual == freight_cents at file injected_freight.py line 14 column 4' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.001s
+
+[Counterexample]
+
+
+State 2 file injected_freight.py line 1 column 0 thread 0
+----------------------------------------------------
+  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 4 file injected_freight.py line 2 column 0 thread 0
+----------------------------------------------------
+  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 6 file injected_freight.py line 3 column 0 thread 0
+----------------------------------------------------
+  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)
+
+State 10 file injected_freight.py line 7 column 0 thread 0
+----------------------------------------------------
+  is_postal = 1
+
+State 11 file injected_freight.py line 8 column 0 thread 0
+----------------------------------------------------
+  free_shipping = 0
+
+State 12 file injected_freight.py line 10 column 0 thread 0
+----------------------------------------------------
+  actual = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)
+
+State 13 file injected_freight.py line 14 column 4 thread 0
+----------------------------------------------------
+Violated property:
+  file injected_freight.py line 14 column 4
+  assertion actual == freight_cents
+  actual == freight_cents
+
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'assertion actual == 0 at file injected_freight.py line 16 column 4' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.000s
+
+[Counterexample]
+
+
+State 2 file injected_freight.py line 1 column 0 thread 0
+----------------------------------------------------
+  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 4 file injected_freight.py line 2 column 0 thread 0
+----------------------------------------------------
+  free_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)
+
+State 6 file injected_freight.py line 3 column 0 thread 0
+----------------------------------------------------
+  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)
+
+State 10 file injected_freight.py line 7 column 0 thread 0
+----------------------------------------------------
+  is_postal = 1
+
+State 11 file injected_freight.py line 8 column 0 thread 0
+----------------------------------------------------
+  free_shipping = 1
+
+State 12 file injected_freight.py line 10 column 0 thread 0
+----------------------------------------------------
+  actual = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)
+
+State 13 file injected_freight.py line 16 column 4 thread 0
+----------------------------------------------------
+Violated property:
+  file injected_freight.py line 16 column 4
+  assertion actual == 0
+  actual == 0
+
+BMC program time: 0.022s
+
+** Results:
+injected_freight.py
+  PASSED       [global.assertion.1]  line 12  assertion actual >= 0
+  FAILED       [global.assertion.2]  line 14  assertion actual == freight_cents
+  FAILED       [global.assertion.3]  line 16  assertion actual == 0
+
+** 2 of 3 properties failed, 1 passed
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.003s • Avg: 0.001s/property
+
+VERIFICATION FAILED

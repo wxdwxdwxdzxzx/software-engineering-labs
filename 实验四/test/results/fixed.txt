@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_strict_20261208\project
-rootdir: E:\软件工程实验\_lab4_strict_20261208
+Lab4 explicit target: E:\软件工程实验\_lab4_final_20261208\project
+rootdir: E:\软件工程实验\_lab4_final_20261208
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 61 items
@@ -69,7 +69,7 @@ test/integration/test_trade.py::test_I07_audit_failure_rolls_back_shipping PASSE
 test/integration/test_trade.py::test_I08_same_account_buys_sells_and_concurrent_unique PASSED [ 98%]
 test/integration/test_trade.py::test_I09_issue_reject_withdraw_and_region_regression PASSED [100%]
 
-- generated xml file: E:\软件工程实验\_lab4_strict_20261208\test\results\fixed.xml --
+-- generated xml file: E:\软件工程实验\_lab4_final_20261208\test\results\fixed.xml --
 =============================== tests coverage ================================
 _______________ coverage: platform win32, python 3.12.6-final-0 _______________
 
@@ -110,4 +110,4 @@ project\src\marketplace\ui_widgets.py       147    147     30      0     0%
 TOTAL                                      3579   2370    968    140    33%
 Coverage XML written to file test/coverage/fixed.xml
 Coverage JSON written to file test/coverage/fixed.json
-============================= 61 passed in 37.42s =============================
+============================= 61 passed in 15.15s =============================

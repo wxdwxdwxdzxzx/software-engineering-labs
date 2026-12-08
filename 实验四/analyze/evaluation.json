@@ -35,21 +35,103 @@
     }
   },
   "LLM": {
-    "status": "baseline_completed_injected_not_evaluated",
-    "selected": 4,
-    "true_positive": 4,
+    "status": "completed_two_distinct_rounds",
+    "selected": 5,
+    "true_positive": 5,
     "false_positive": 0,
-    "false_report_share": 0.0,
+    "false_report_share": null,
+    "aggregate_kind": "mixed_source_report_organization_not_single_model_metric",
     "scopes": {
       "baseline": "completed",
-      "injected": "not_evaluated"
+      "injected": "completed"
     },
+    "rounds": {
+      "gpt61_baseline": {
+        "source": "GPT-6.1",
+        "snapshot": "baseline",
+        "input_conditions": {
+          "known_injection_context": false,
+          "mode": "original_source_with_business_rules",
+          "injected_snapshot_analyzed": false
+        },
+        "analysis_status": "completed",
+        "raw_answer": "analyze/LLM/rounds/gpt61_baseline/raw_answer.md",
+        "all_reviewed": {
+          "true_positive": 4,
+          "false_positive": 0,
+          "false_report_share": 0.0
+        },
+        "selected": {
+          "report_ids": [
+            "F01",
+            "F03"
+          ],
+          "count": 2,
+          "true_positive": 2,
+          "false_positive": 0,
+          "false_report_share": 0.0
+        }
+      },
+      "current_assistant_injected_review": {
+        "source": "本次会话代码助手（精确模型标识未提供）",
+        "snapshot": "injected",
+        "input_conditions": {
+          "known_injection_context": true,
+          "mode": "known_mutations_directed_review",
+          "blind_test": false
+        },
+        "analysis_status": "completed",
+        "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+        "all_reviewed": {
+          "true_positive": 3,
+          "false_positive": 0,
+          "false_report_share": 0.0
+        },
+        "selected": {
+          "report_ids": [
+            "CURRENT-B-INJ-01",
+            "CURRENT-B-INJ-02",
+            "CURRENT-B-INJ-03"
+          ],
+          "count": 3,
+          "true_positive": 3,
+          "false_positive": 0,
+          "false_report_share": 0.0
+        }
+      }
+    },
+    "formula": "FP/(TP+FP) only within the stated round; no pooled model performance ratio.",
     "injected_rounds": {
-      "snapshot_B": {
+      "current_assistant_injected_review": {
         "scope": "injected",
-        "analysis_status": "not_evaluated",
-        "raw_answer": null,
-        "reports": []
+        "analysis_status": "completed",
+        "source": "本次会话代码助手（精确模型标识未提供）",
+        "input_conditions": {
+          "known_injection_context": true,
+          "mode": "known_mutations_directed_review",
+          "blind_test": false
+        },
+        "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+        "reports": [
+          {
+            "id": "CURRENT-B-INJ-01",
+            "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-01",
+            "selected_for_review": true,
+            "classification": "TP"
+          },
+          {
+            "id": "CURRENT-B-INJ-02",
+            "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-02",
+            "selected_for_review": true,
+            "classification": "TP"
+          },
+          {
+            "id": "CURRENT-B-INJ-03",
+            "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-03",
+            "selected_for_review": true,
+            "classification": "TP"
+          }
+        ]
       }
     }
   }

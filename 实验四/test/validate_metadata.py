@@ -3,6 +3,7 @@ import copy,json,tempfile
 from pathlib import Path
 from llm_detection import derive_detection
 from junit_identity import read_cases
+from llm_evaluation import evaluate_rounds
 ROOT=Path(__file__).resolve().parents[1]
 def main():
     actual=json.loads((ROOT/'analyze/LLM/defect_reviews.json').read_text(encoding='utf8'))
@@ -38,8 +39,35 @@ def main():
         try:read_cases(path)
         except AssertionError:pass
         else:raise AssertionError('duplicate identity not rejected')
+        # Two genuinely different rounds must retain different denominators.
+        directory=Path(tmp)
+        for filename,records in [('a_tp.json',{k:{} for k in ['F01','F02','F03','F04']}),('b_tp.json',{k:{} for k in ['INJ-01','INJ-02','INJ-03']}),('empty.json',{})]:
+            (directory/filename).write_text(json.dumps(records),encoding='utf8')
+        rounds={
+            'a':dict(source='synthetic original model',snapshot='baseline',input_conditions={'known_injections':False},analysis_status='completed',raw_answer='a.md',true_positive='a_tp.json',false_positive='empty.json',selected_reports=['F01','F03']),
+            'b':dict(source='synthetic directed review',snapshot='injected',input_conditions={'known_injections':True},analysis_status='completed',raw_answer='b.md',true_positive='b_tp.json',false_positive='empty.json',selected_reports=['INJ-01','INJ-02','INJ-03'])}
+        active={rid+':'+key:dict(round=rid,report_id=key) for rid,info in rounds.items() for key in info['selected_reports']}
+        evaluation=evaluate_rounds(directory,dict(schema_version=2,status='completed',scopes={'baseline':'completed','injected':'completed'},rounds=rounds),active,{})
+        assert evaluation['selected']==5 and evaluation['true_positive']==5
+        assert evaluation['false_report_share'] is None
+        assert evaluation['rounds']['a']['all_reviewed']['true_positive']==4
+        assert evaluation['rounds']['a']['selected']['true_positive']==2
+        assert evaluation['rounds']['b']['all_reviewed']['true_positive']==3
+        assert evaluation['rounds']['b']['input_conditions']['known_injections'] is True
+        assert rounds['a']['selected_reports']==['F01','F03']
+    status=json.loads((ROOT/'analyze/LLM/status.json').read_text(encoding='utf8'))
+    if status.get('schema_version')==2:
+        load=lambda p:json.loads((ROOT/p).read_text(encoding='utf8'))
+        evaluated=evaluate_rounds(ROOT,status,load('analyze/LLM/true_positive.json'),load('analyze/LLM/false_positive.json'))
+        assert evaluated['selected']<=5
+        for info in status['rounds'].values():
+            assert (ROOT/info['raw_answer']).is_file()
+        for item in derive_detection(actual).values():
+            if item['status']=='detected':
+                assert (ROOT/item['raw_report'].split('#',1)[0]).is_file()
+                assert item['review_evidence'] and all((ROOT/e.split('#',1)[0]).is_file() for e in item['review_evidence'])
     record=dict(kind='synthetic_metadata_and_validator_checks_not_model_results',status='passed',
-        checks=['not_evaluated','detected_with_evidence','missed_only_after_full_review','reported_not_selected','raw_report_preserved','unknown_not_counted','TP_FP_separate','duplicate_identity_rejected'],real_review_input_unchanged=actual==original)
+        checks=['not_evaluated','detected_with_evidence','missed_only_after_full_review','reported_not_selected','raw_report_preserved','unknown_not_counted','TP_FP_separate','duplicate_identity_rejected','mixed_round_five_sample_denominators','no_pooled_model_ratio','real_material_references_when_schema_v2'],real_review_input_unchanged=actual==original)
     (ROOT/'test/results/metadata_validation.json').write_text(json.dumps(record,indent=2),encoding='utf8')
     print('Synthetic metadata and JUnit identity checks passed (not actual model results).')
 if __name__=='__main__':main()

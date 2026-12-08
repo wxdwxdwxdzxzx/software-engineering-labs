@@ -10,15 +10,24 @@
         "raw_report": "Pylint/raw/injected.json:E0602"
       },
       "LLM": {
-        "status": "not_evaluated",
-        "round": "snapshot_B",
-        "analysis_status": "not_evaluated",
-        "reporting_status": "unknown",
-        "report_id": null,
-        "selected_for_review": null,
-        "classification": null,
-        "raw_report": null,
-        "review_evidence": []
+        "status": "detected",
+        "round": "current_assistant_injected_review",
+        "analysis_status": "completed",
+        "source": "本次会话代码助手（精确模型标识未提供）",
+        "input_conditions": {
+          "known_injection_context": true,
+          "mode": "known_mutations_directed_review",
+          "blind_test": false
+        },
+        "reporting_status": "reported",
+        "report_id": "CURRENT-B-INJ-01",
+        "selected_for_review": true,
+        "classification": "TP",
+        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-01",
+        "review_evidence": [
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+        ]
       },
       "ESBMC": {
         "status": "not_in_scope",
@@ -35,15 +44,24 @@
         "raw_report": null
       },
       "LLM": {
-        "status": "not_evaluated",
-        "round": "snapshot_B",
-        "analysis_status": "not_evaluated",
-        "reporting_status": "unknown",
-        "report_id": null,
-        "selected_for_review": null,
-        "classification": null,
-        "raw_report": null,
-        "review_evidence": []
+        "status": "detected",
+        "round": "current_assistant_injected_review",
+        "analysis_status": "completed",
+        "source": "本次会话代码助手（精确模型标识未提供）",
+        "input_conditions": {
+          "known_injection_context": true,
+          "mode": "known_mutations_directed_review",
+          "blind_test": false
+        },
+        "reporting_status": "reported",
+        "report_id": "CURRENT-B-INJ-02",
+        "selected_for_review": true,
+        "classification": "TP",
+        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-02",
+        "review_evidence": [
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+        ]
       },
       "ESBMC": {
         "status": "detected",
@@ -60,15 +78,24 @@
         "raw_report": null
       },
       "LLM": {
-        "status": "not_evaluated",
-        "round": "snapshot_B",
-        "analysis_status": "not_evaluated",
-        "reporting_status": "unknown",
-        "report_id": null,
-        "selected_for_review": null,
-        "classification": null,
-        "raw_report": null,
-        "review_evidence": []
+        "status": "detected",
+        "round": "current_assistant_injected_review",
+        "analysis_status": "completed",
+        "source": "本次会话代码助手（精确模型标识未提供）",
+        "input_conditions": {
+          "known_injection_context": true,
+          "mode": "known_mutations_directed_review",
+          "blind_test": false
+        },
+        "reporting_status": "reported",
+        "report_id": "CURRENT-B-INJ-03",
+        "selected_for_review": true,
+        "classification": "TP",
+        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-03",
+        "review_evidence": [
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+        ]
       },
       "ESBMC": {
         "status": "detected",

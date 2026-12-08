@@ -1,0 +1,113 @@
+{
+  "CURRENT-B-INJ-01": {
+    "id": "CURRENT-B-INJ-01",
+    "defect_id": "INJ-01",
+    "snapshot": "injected/snapshot_B",
+    "File": "src/marketplace/domain.py",
+    "function": "cents",
+    "Line": 108,
+    "At": "raise BusinessError(\"请输入合法金额\") from error",
+    "CWE": null,
+    "trigger": "abc",
+    "expected": "BusinessError",
+    "observed_or_inferred": "NameError: error 未定义",
+    "reason": "异常分支绑定exc，异常原因却引用error",
+    "fix_suggestion": "恢复 from exc",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "NameError: name 'error' is not defined"
+      },
+      "fixed": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    }
+  },
+  "CURRENT-B-INJ-02": {
+    "id": "CURRENT-B-INJ-02",
+    "defect_id": "INJ-02",
+    "snapshot": "injected/snapshot_B",
+    "File": "src/marketplace/delivery.py",
+    "function": "prepare_order",
+    "Line": 44,
+    "At": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+    "CWE": null,
+    "trigger": "合法邮寄预约，非包邮，商品8820分、运费680分",
+    "expected": "运费680分",
+    "observed_or_inferred": "运费0分",
+    "reason": "包邮判断反转，合同金额与订单快照不同",
+    "fix_suggestion": "使用邮寄且 not free_shipping",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "assert 0 == 680"
+      },
+      "fixed": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    }
+  },
+  "CURRENT-B-INJ-03": {
+    "id": "CURRENT-B-INJ-03",
+    "defect_id": "INJ-03",
+    "snapshot": "injected/snapshot_B",
+    "File": "src/marketplace/base.py",
+    "function": "Service._expire",
+    "Line": 86,
+    "At": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] < now:",
+    "CWE": null,
+    "trigger": "待确认预约，ManualClock=创建+86400000ms",
+    "expected": "到期返回True，预约取消",
+    "observed_or_inferred": "恰好到期仍False",
+    "reason": "比较遗漏等号",
+    "fix_suggestion": "使用 deadline <= now",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "AssertionError: assert False\n +  where False = expire_reservation(1)\n +    where expire_reservation = <marketplace.bookings.Bookings object at 0x7f74a66ebc50>.expire_reservation\n +      where <marketplace.bookings.Bookings object at 0x7f74a66ebc50> = <marketplace.app.Market object at 0x7f74a66eac60>.bookings\n[+1 more line; full report in element text]"
+      },
+      "fixed": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    }
+  }
+}

@@ -24,6 +24,7 @@ def derive_detection(data):
             elif selected is True and classification=='FP' and evidence: state='false_report'
             else: state='unconfirmed'
         result[defect]=dict(status=state,round=entry['round'],analysis_status=round_info['analysis_status'],
+            source=round_info.get('source'),input_conditions=round_info.get('input_conditions'),
             reporting_status=reporting,report_id=report_id,selected_for_review=selected,
             classification=classification,raw_report=raw,review_evidence=evidence)
     return result

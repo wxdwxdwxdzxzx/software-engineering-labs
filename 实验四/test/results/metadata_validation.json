@@ -9,7 +9,10 @@
     "raw_report_preserved",
     "unknown_not_counted",
     "TP_FP_separate",
-    "duplicate_identity_rejected"
+    "duplicate_identity_rejected",
+    "mixed_round_five_sample_denominators",
+    "no_pooled_model_ratio",
+    "real_material_references_when_schema_v2"
   ],
   "real_review_input_unchanged": true
 }

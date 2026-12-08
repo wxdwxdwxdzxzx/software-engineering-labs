@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_strict_20261208\analyze\fixtures\injected
-rootdir: E:\软件工程实验\_lab4_strict_20261208
+Lab4 explicit target: E:\软件工程实验\_lab4_final_20261208\analyze\fixtures\injected
+rootdir: E:\软件工程实验\_lab4_final_20261208
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 4 items
@@ -16,7 +16,7 @@ test/integration/test_trade.py::test_I06_expiry_at_exact_deadline FAILED [100%]
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x000002645BFAD120>
+amount_observer = <function amount_observer.<locals>.observe at 0x000001A0E3E0D120>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -69,7 +69,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x000002645C034360>
+amount_observer = <function amount_observer.<locals>.observe at 0x000001A0E3E74360>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -136,7 +136,7 @@ E           NameError: name 'error' is not defined
 analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
 __________________ test_I05_freight_snapshot_matches_listing __________________
 
-env = namespace(m=<marketplace.app.Market object at 0x000002645C0174A0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '9HVfDIIb5z_2Nc75xw8kjtPZR8OJmrz-Rf8CBHYFpGU'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000001A0E3E7F8C0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '7ZVJqneaKJZ0XPq69Q_IsyXi8T663SwIHXsn3jUBrT8'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -150,7 +150,7 @@ E       assert 0 == 680
 test\integration\test_trade.py:235: AssertionError
 ______________________ test_I06_expiry_at_exact_deadline ______________________
 
-env = namespace(m=<marketplace.app.Market object at 0x000002645C0BE780>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '6FTLsGfjDmOD3TMEUuo44qoT_Pn6ZT_5qhbThNBlLFc'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000001A0E3F26900>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'l5W76-0YnqIqY4TaFmrFC41zlQ3MT5QJtr_wmss8UTA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -162,15 +162,15 @@ env = namespace(m=<marketplace.app.Market object at 0x000002645C0BE780>, clock=<
 >       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x000002645C0BFF20>.expire_reservation
-E        +      where <marketplace.bookings.Bookings object at 0x000002645C0BFF20> = <marketplace.app.Market object at 0x000002645C0BE780>.bookings
-E        +        where <marketplace.app.Market object at 0x000002645C0BE780> = namespace(m=<marketplace.app.Market object at 0x000002645C0BE780>, clock=<marketplace.domain.ManualClock object at 0x000002645C0BE8D0>, t={'seller': 'yk0dErEKRE607iTFDyEj3SPTkHaHJ_aD3B6IlrkrfJA', 'buyer': 'DsUz7y2L-P3VA5bXD6186jF91tVkk1y4qcFZpH6Evfk', 'outsider': 'DFCh2p8hGu1vYZ9YnbAgNYP9fN_i7vnzBOHLGROkPp4', 'admin': '6FTLsGfjDmOD3TMEUuo44qoT_Pn6ZT_5qhbThNBlLFc'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x000001A0E3F27F50>.expire_reservation
+E        +      where <marketplace.bookings.Bookings object at 0x000001A0E3F27F50> = <marketplace.app.Market object at 0x000001A0E3F26900>.bookings
+E        +        where <marketplace.app.Market object at 0x000001A0E3F26900> = namespace(m=<marketplace.app.Market object at 0x000001A0E3F26900>, clock=<marketplace.domain.ManualClock object at 0x000001A0E3F26780>, t={'seller': 'TFAaM-p2U_HOUryyoWVZWkNS506a-_pQuTOdhLFQuQo', 'buyer': 'Tz0cKGuQnAeJoigR0sAFICqdtdpQGMQ2xj06BSsIHhU', 'outsider': 'WL9eJWvoLD5l2ubBB25V5QxJJ4lLJgCobL-JiGeE-L4', 'admin': 'l5W76-0YnqIqY4TaFmrFC41zlQ3MT5QJtr_wmss8UTA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
 test\integration\test_trade.py:247: AssertionError
-- generated xml file: E:\软件工程实验\_lab4_strict_20261208\test\results\repairs-injected.xml -
+- generated xml file: E:\软件工程实验\_lab4_final_20261208\test\results\repairs-injected.xml -
 =========================== short test summary info ===========================
 FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
 FAILED test/unit/test_amount.py::test_rejected_amount[U-20-text] - NameError:...
 FAILED test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing
 FAILED test/integration/test_trade.py::test_I06_expiry_at_exact_deadline - As...
-============================== 4 failed in 1.66s ==============================
+============================== 4 failed in 1.58s ==============================

@@ -1,0 +1,20 @@
+{
+  "status": "baseline_completed_injected_not_evaluated",
+  "model": "GPT-6.1 (user supplied name)",
+  "raw_answer": "raw_answer.md",
+  "answer_confirmed_complete_by_user": true,
+  "interaction_date": null,
+  "original_prompt_status": "archived_verbatim_from_prior_user_message",
+  "scopes": {
+    "baseline": "completed",
+    "injected": "not_evaluated"
+  },
+  "selected": 4,
+  "true_positive": 4,
+  "false_positive": 0,
+  "outstanding": [
+    "snapshot_B actual model response"
+  ],
+  "original_prompt": "prompt.txt",
+  "original_prompt_provenance": "conversation_archive/provenance.json"
+}

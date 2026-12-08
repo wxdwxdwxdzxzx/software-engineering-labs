@@ -1,0 +1,35 @@
+FAILED test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision
+FAILED test/integration/test_revision.py::test_N05_legacy[agree] - RuntimeErr...
+FAILED test/integration/test_revision.py::test_N06_draft_delete[True-False]
+FAILED test/integration/test_revision.py::test_N06_draft_delete[True-True] - ...
+FAILED test/integration/test_revision.py::test_N08_place_region_edit[22] - ma...
+FAILED test/integration/test_revision.py::test_N08_place_region_edit[40] - ma...
+============ 9 failed, 50 passed, 2 deselected, 1 warning in 10.35s ============
+FAILED test/integration/test_revision.py::test_N08_place_region_edit[40] - ma...
+FAILED test/integration/test_trade.py::test_I01_seven_module_postal_trade - a...
+FAILED test/integration/test_trade.py::test_I03_timeout_boundary_keeps_legitimate_cleanup
+FAILED test/integration/test_trade.py::test_I04_failed_business_after_due_cleanup
+FAILED test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing
+FAILED test/integration/test_trade.py::test_I06_expiry_at_exact_deadline - As...
+=========== 24 failed, 35 passed, 2 deselected, 1 warning in 12.41s ============
+project/src/marketplace/ui_theme.py          44     44     12      0     0%
+project/src/marketplace/ui_widgets.py       147    147     30      0     0%
+---------------------------------------------------------------------------
+TOTAL                                      3579   2379    968    139    33%
+Coverage XML written to file test/coverage/fixed.xml
+Coverage JSON written to file test/coverage/fixed.json
+======================== 61 passed, 1 warning in 10.61s ========================
+---------------------------------------------------------------------
+project/src/marketplace/domain.py      97     34     26      1    60%
+---------------------------------------------------------------------
+TOTAL                                  97     34     26      1    60%
+Coverage XML written to file test/coverage/fixed-unit.xml
+Coverage JSON written to file test/coverage/fixed-unit.json
+======================== 37 passed, 1 warning in 0.17s =========================
+baseline {'BASE-01': 'failed', 'INJ-01': 'passed', 'INJ-02': 'passed', 'INJ-03': 'passed'}
+injected {'BASE-01': 'failed', 'INJ-01': 'failed', 'INJ-02': 'failed', 'INJ-03': 'failed'}
+fixed {'BASE-01': 'passed', 'INJ-01': 'passed', 'INJ-02': 'passed', 'INJ-03': 'passed'}
+All eight root mappings passed; F04 aliases BASE-01.
+Synthetic metadata and JUnit identity checks passed (not actual model results).
+8 saved-input replays validated
+{"tests": {"baseline": {"total": 59, "passed": 50, "failed": 9, "errors": 0, "skipped": 0, "unit": 37, "integration": 22}, "injected": {"total": 59, "passed": 35, "failed": 24, "errors": 0, "skipped": 0, "unit": 37, "integration": 22}, "fixed": {"total": 61, "passed": 61, "failed": 0, "errors": 0, "skipped": 0, "unit": 37, "integration": 24}, "fixed-unit": {"total": 37, "passed": 37, "failed": 0, "errors": 0, "skipped": 0, "unit": 37, "integration": 0}}, "coverage": {"cents": {"statements": {"covered": 23, "total": 24, "percent": 95.83333333333333}, "branches": {"covered": 11, "total": 12, "percent": 91.66666666666667}, "combined": {"covered": 34, "total": 36, "percent": 94.44444444444444}}, "domain_module": {"statements": {"covered": 63, "total": 97, "percent": 64.94845360824742}, "branches": {"covered": 11, "total": 26, "percent": 42.30769230769231}, "combined": {"covered": 74, "total": 123, "percent": 60.16260162601626}}}}

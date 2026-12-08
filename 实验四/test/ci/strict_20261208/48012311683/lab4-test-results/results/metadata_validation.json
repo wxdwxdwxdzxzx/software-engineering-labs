@@ -1,0 +1,15 @@
+{
+  "kind": "synthetic_metadata_and_validator_checks_not_model_results",
+  "status": "passed",
+  "checks": [
+    "not_evaluated",
+    "detected_with_evidence",
+    "missed_only_after_full_review",
+    "reported_not_selected",
+    "raw_report_preserved",
+    "unknown_not_counted",
+    "TP_FP_separate",
+    "duplicate_identity_rejected"
+  ],
+  "real_review_input_unchanged": true
+}

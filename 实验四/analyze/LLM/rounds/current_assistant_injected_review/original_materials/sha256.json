@@ -1,0 +1,13 @@
+{
+  "验证输出.txt": "8988a75311bbdfc7664406b7a768df9dde5bce4a97bd2ae4daa27f60b548b92a",
+  "植入版_补充结构化记录.json": "8d0365c4d3a2c260fab15aa6aa570d4fc0563168f6d582567aecba8fdbd0f87d",
+  "报告重建输出.txt": "258489c17bfbe9a0ed6b4ea196dddc2e942e4cc57a927b75a0a5724f76201059",
+  "实验四_全面检查结论.md": "00b384d00ec171c697435ebc229525176b6f6c2ffe696ad02a360a167d15cd6f",
+  "检查记录.json": "65eccc4d0df90cb6463be3c908e6a911874331d2b8e67d1755c97fe8c78c7fcb",
+  "植入版_本次补充大模型分析与复核.md": "f7d9c71772b4b280b1ba4556abff49c8c2adc6d84304b315bf497031277f1074",
+  "回归结果/summary.json": "c275cbbfcb3b3d1b2dc8a321a2d14a7aa25a8b53c57852af11f26301fc75227a",
+  "回归结果/repairs-injected.xml": "721ee3843163131217c7111a4aad09cf69c5a8614ea742ec4a465dae6be9e663",
+  "回归结果/repairs.json": "1837c8b373ad757ef76de0d9471452ae5c6d51689bb5fcadd137b514486b9230",
+  "回归结果/repairs-fixed.xml": "e08b125bfdfad14dff4b0fe2cd0d0b3d2e6630a7c5e76e1a29336fb3a081a20a",
+  "回归结果/repairs-baseline.xml": "664d230a6445d40ad08babadf968887d6c0cbf1f2867b4abba8b4aa64c39f6cd"
+}

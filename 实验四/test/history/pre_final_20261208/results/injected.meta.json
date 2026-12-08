@@ -1,0 +1,24 @@
+{
+  "snapshot": "injected",
+  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_strict_20261208\\analyze\\fixtures\\injected",
+  "command": [
+    "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_env\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "test/unit",
+    "test/integration",
+    "-v",
+    "--junitxml=test/results/injected.xml",
+    "--cov=marketplace",
+    "--cov-branch",
+    "--cov-report=json:test/coverage/injected.json",
+    "--cov-report=xml:test/coverage/injected.xml",
+    "--cov-report=term",
+    "-k",
+    "not N01 and not N02"
+  ],
+  "exit_code": 1,
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "pytest": "9.2.0",
+  "coverage": "7.18.0"
+}

@@ -1,6 +1,6 @@
 {
   "snapshot": "injected",
-  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_strict_20261208\\analyze\\fixtures\\injected",
+  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_final_20261208\\analyze\\fixtures\\injected",
   "command": [
     "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_env\\Scripts\\python.exe",
     "-m",

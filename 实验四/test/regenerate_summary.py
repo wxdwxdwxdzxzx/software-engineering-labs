@@ -4,6 +4,7 @@ import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 from llm_detection import derive_detection
+from llm_evaluation import evaluate_rounds
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path): return json.loads((ROOT/path).read_text(encoding="utf8"))
@@ -43,9 +44,7 @@ def main():
     evaluation["ESBMC"]["scope"]="Only source-derived freight and expiry properties; no whole-program recall claim."
     status=read("analyze/LLM/status.json")
     tp=read("analyze/LLM/true_positive.json");fp=read("analyze/LLM/false_positive.json")
-    n=len(tp)+len(fp)
-    evaluation["LLM"]=dict(status=status["status"],selected=n,true_positive=len(tp),
-        false_positive=len(fp),false_report_share=len(fp)/n if n else None,scopes=status["scopes"])
+    evaluation["LLM"]=evaluate_rounds(ROOT,status,tp,fp)
     for tool in ["Bandit","Pylint"]:
         evaluation[tool]["raw_counts"]={}
         for version in ["baseline","injected","fixed"]:

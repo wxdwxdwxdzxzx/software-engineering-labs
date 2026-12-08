@@ -1,5 +1,5 @@
 {
-  "F01": {
+  "gpt61_baseline:F01": {
     "id": "F01",
     "snapshot": "baseline",
     "File": "src/marketplace/db.py",
@@ -32,41 +32,12 @@
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
       "../../test/results/fixed.xml",
       "local_recheck_20261208/results.json"
-    ]
-  },
-  "F02": {
-    "id": "F02",
-    "snapshot": "baseline",
-    "File": "src/marketplace/bookings.py",
-    "function": "Bookings.act_reservation 的legacy agree分支",
-    "Line": [
-      168,
-      207,
-      221
     ],
-    "At": "if delivery and not delivery[\"legacy\"]: ...; legacy agree最终只调用self.change(...)，未把delivery_orders.phase改成面交中。",
-    "name": "升级前待确认预约在升级后无法同意",
-    "CWE": null,
-    "trigger": "v4数据库有未到期的待确认预约；经当前Market升级至v5后，由卖家以最新商品版本调用act_reservation(...,\"agree\")。",
-    "expected": "保留旧面交规则；同意后商品/预约进入待交易、交付阶段进入面交中。",
-    "observed_or_inferred": "在合成v4夹具上实测抛出RuntimeError: fulfillment/reservation invariant violated；事务回滚后仍为已预约/待确认/待卖家确认。",
-    "reason": "migration5.py:58-60建立legacy=1关联且phase=待卖家确认；旧业务路径只改商品/预约。base.change调用的sync_terminal只处理终态，db.assert_consistent:319-324因阶段不符中止。",
-    "validation_status": "已复现：按项目真实v1-v4迁移DDL构造历史数据夹具，再调用Market和真实Bookings接口；未取得真实旧库或独立v4源码。",
-    "fix_suggestion": "在legacy同意分支的同一事务内同步phase=面交中；保留legacy卖家完成例外。验证旧待确认同意、拒绝、超时及旧待交易完成。",
-    "tool": "GPT-6.1",
-    "rule_id": "F02",
-    "origin": "baseline",
-    "defect_id": "LLM-F02",
-    "classification": "true_positive",
-    "fix_status": "fixed",
-    "evidence": [
-      "raw_user_materials/本轮复核/llm_baseline_recheck.json",
-      "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml",
-      "local_recheck_20261208/results.json"
-    ]
+    "round": "gpt61_baseline",
+    "report_id": "F01",
+    "selected_for_review": true
   },
-  "F03": {
+  "gpt61_baseline:F03": {
     "id": "F03",
     "snapshot": "baseline",
     "File": "src/marketplace/products.py",
@@ -97,40 +68,129 @@
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
       "../../test/results/fixed.xml",
       "local_recheck_20261208/results.json"
-    ]
+    ],
+    "round": "gpt61_baseline",
+    "report_id": "F03",
+    "selected_for_review": true
   },
-  "F04": {
-    "id": "F04",
-    "snapshot": "baseline",
+  "current_assistant_injected_review:CURRENT-B-INJ-01": {
+    "id": "CURRENT-B-INJ-01",
+    "defect_id": "INJ-01",
+    "snapshot": "injected/snapshot_B",
     "File": "src/marketplace/domain.py",
     "function": "cents",
-    "Line": [
-      95,
-      101,
-      103,
-      104,
-      106
-    ],
-    "At": "scaled = amount * 100; if scaled != scaled.to_integral_value(): ...",
-    "name": "金额在乘法舍入后才校验精度，接受非整分输入",
-    "CWE": "CWE-20",
-    "trigger": "通过create_draft的price提交字符串12.34000000000000000000000000001（小于128字符）。",
-    "expected": "该值不是0.01元的整数倍，应以BusinessError拒绝，不保存商品。",
-    "observed_or_inferred": "实测create_draft成功，price_cents=1234。",
-    "reason": "Decimal构造精确保留输入，但默认28位有效数字上下文先在amount*100中舍入；后续整分判断只检查已经舍入的值。adjusted()检查数量级，不能识别一般金额的超长小数尾数。",
-    "validation_status": "已复现：真实Products.create_draft→Products.fields→domain.cents；Python 3.12.16，默认Decimal上下文；见probe.py。",
-    "fix_suggestion": "在精确输入上检查非零的小数位是否超出分位，或用足够精度的局部Decimal上下文且捕获Inexact，再转整数。验证长尾非零小数被拒绝、12.3400允许、NaN及超限金额被拒绝。",
-    "tool": "GPT-6.1",
-    "rule_id": "F04",
-    "origin": "baseline",
-    "defect_id": "BASE-01",
-    "classification": "true_positive",
-    "fix_status": "fixed",
-    "evidence": [
-      "raw_user_materials/本轮复核/llm_baseline_recheck.json",
-      "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml",
-      "local_recheck_20261208/results.json"
-    ]
+    "Line": 108,
+    "At": "raise BusinessError(\"请输入合法金额\") from error",
+    "CWE": null,
+    "trigger": "abc",
+    "expected": "BusinessError",
+    "observed_or_inferred": "NameError: error 未定义",
+    "reason": "异常分支绑定exc，异常原因却引用error",
+    "fix_suggestion": "恢复 from exc",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "NameError: name 'error' is not defined"
+      },
+      "fixed": {
+        "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    },
+    "round": "current_assistant_injected_review",
+    "report_id": "CURRENT-B-INJ-01",
+    "selected_for_review": true
+  },
+  "current_assistant_injected_review:CURRENT-B-INJ-02": {
+    "id": "CURRENT-B-INJ-02",
+    "defect_id": "INJ-02",
+    "snapshot": "injected/snapshot_B",
+    "File": "src/marketplace/delivery.py",
+    "function": "prepare_order",
+    "Line": 44,
+    "At": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+    "CWE": null,
+    "trigger": "合法邮寄预约，非包邮，商品8820分、运费680分",
+    "expected": "运费680分",
+    "observed_or_inferred": "运费0分",
+    "reason": "包邮判断反转，合同金额与订单快照不同",
+    "fix_suggestion": "使用邮寄且 not free_shipping",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "assert 0 == 680"
+      },
+      "fixed": {
+        "test_id": "test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    },
+    "round": "current_assistant_injected_review",
+    "report_id": "CURRENT-B-INJ-02",
+    "selected_for_review": true
+  },
+  "current_assistant_injected_review:CURRENT-B-INJ-03": {
+    "id": "CURRENT-B-INJ-03",
+    "defect_id": "INJ-03",
+    "snapshot": "injected/snapshot_B",
+    "File": "src/marketplace/base.py",
+    "function": "Service._expire",
+    "Line": 86,
+    "At": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] < now:",
+    "CWE": null,
+    "trigger": "待确认预约，ManualClock=创建+86400000ms",
+    "expected": "到期返回True，预约取消",
+    "observed_or_inferred": "恰好到期仍False",
+    "reason": "比较遗漏等号",
+    "fix_suggestion": "使用 deadline <= now",
+    "classification": "TP",
+    "validation_status": "本次独立副本实际回归已复核",
+    "observations": {
+      "baseline": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      },
+      "injected": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "failed",
+        "failure_type": null,
+        "failure_message": "AssertionError: assert False\n +  where False = expire_reservation(1)\n +    where expire_reservation = <marketplace.bookings.Bookings object at 0x7f74a66ebc50>.expire_reservation\n +      where <marketplace.bookings.Bookings object at 0x7f74a66ebc50> = <marketplace.app.Market object at 0x7f74a66eac60>.bookings\n[+1 more line; full report in element text]"
+      },
+      "fixed": {
+        "test_id": "test/integration/test_trade.py::test_I06_expiry_at_exact_deadline",
+        "status": "passed",
+        "failure_type": null,
+        "failure_message": null
+      }
+    },
+    "round": "current_assistant_injected_review",
+    "report_id": "CURRENT-B-INJ-03",
+    "selected_for_review": true
   }
 }

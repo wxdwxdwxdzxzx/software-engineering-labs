@@ -8,10 +8,9 @@ from contextlib import contextmanager
 def initialization_lock(path):
     # The stable sidecar inode is deliberately retained after unlocking.
     with open(str(path) + ".init.lock", "a+b") as stream:
-        stream.seek(0, os.SEEK_END)
-        if stream.tell() == 0:
-            stream.write(b"\0")
-            stream.flush()
+        # Windows byte-range locks may cover a byte beyond EOF.
+        # Avoid writing that byte before acquiring the lock: another process
+        # may already hold it while this opener still sees an empty file.
         if os.name == "nt":
             import msvcrt
             deadline = time.monotonic() + 30

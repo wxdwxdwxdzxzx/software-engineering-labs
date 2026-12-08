@@ -1,0 +1,254 @@
+{
+  "id": 47989675387,
+  "name": "Lab4 analysis and verification",
+  "event": "push",
+  "head_sha": "470dcd255624c84cccd78f15207179eb359c6155",
+  "status": "in_progress",
+  "conclusion": null,
+  "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47989675387",
+  "jobs": [
+    {
+      "id": 147218605080,
+      "name": "Bounded Atheris discovery and regression",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47989675387/job/147218605080",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T04:51:02Z",
+          "completed_at": "2026-12-08T04:51:02Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T04:51:02Z",
+          "completed_at": "2026-12-08T04:51:05Z"
+        },
+        {
+          "name": "Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T04:51:05Z",
+          "completed_at": "2026-12-08T04:51:05Z"
+        },
+        {
+          "name": "Install Atheris",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T04:51:05Z",
+          "completed_at": "2026-12-08T04:51:08Z"
+        },
+        {
+          "name": "Discover, classify, minimize and replay",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T04:51:08Z",
+          "completed_at": "2026-12-08T04:51:26Z"
+        },
+        {
+          "name": "Upload fuzz evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-08T04:51:26Z",
+          "completed_at": "2026-12-08T04:51:27Z"
+        },
+        {
+          "name": "Post Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-08T04:51:27Z",
+          "completed_at": "2026-12-08T04:51:27Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-08T04:51:27Z",
+          "completed_at": "2026-12-08T04:51:28Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-08T04:51:28Z",
+          "completed_at": "2026-12-08T04:51:28Z"
+        }
+      ]
+    },
+    {
+      "id": 147218605386,
+      "name": "Snapshot tests and individual repairs",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47989675387/job/147218605386",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T04:51:02Z",
+          "completed_at": "2026-12-08T04:51:02Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T04:51:02Z",
+          "completed_at": "2026-12-08T04:51:04Z"
+        },
+        {
+          "name": "Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T04:51:04Z",
+          "completed_at": "2026-12-08T04:51:05Z"
+        },
+        {
+          "name": "Install project and test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T04:51:05Z",
+          "completed_at": "2026-12-08T04:51:10Z"
+        },
+        {
+          "name": "Verify snapshots, coverage and each repair",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 5,
+          "started_at": "2026-12-08T04:51:10Z",
+          "completed_at": null
+        },
+        {
+          "name": "Build wheel and sdist",
+          "status": "pending",
+          "conclusion": null,
+          "number": 6,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Upload test evidence",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Python 3.12",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Checkout",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    },
+    {
+      "id": 147218605429,
+      "name": "ESBMC source models and real-service replays",
+      "status": "in_progress",
+      "conclusion": null,
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47989675387/job/147218605429",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-08T04:51:02Z",
+          "completed_at": "2026-12-08T04:51:03Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-08T04:51:03Z",
+          "completed_at": "2026-12-08T04:51:08Z"
+        },
+        {
+          "name": "Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-08T04:51:08Z",
+          "completed_at": "2026-12-08T04:51:09Z"
+        },
+        {
+          "name": "Install test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-08T04:51:09Z",
+          "completed_at": "2026-12-08T04:51:18Z"
+        },
+        {
+          "name": "Install ESBMC 8.8",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-08T04:51:18Z",
+          "completed_at": "2026-12-08T04:51:20Z"
+        },
+        {
+          "name": "Generate source models and run solver",
+          "status": "in_progress",
+          "conclusion": null,
+          "number": 6,
+          "started_at": "2026-12-08T04:51:20Z",
+          "completed_at": null
+        },
+        {
+          "name": "Upload formal evidence",
+          "status": "pending",
+          "conclusion": null,
+          "number": 7,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Python 3.12",
+          "status": "pending",
+          "conclusion": null,
+          "number": 13,
+          "started_at": null,
+          "completed_at": null
+        },
+        {
+          "name": "Post Checkout",
+          "status": "pending",
+          "conclusion": null,
+          "number": 14,
+          "started_at": null,
+          "completed_at": null
+        }
+      ]
+    }
+  ]
+}

@@ -41,7 +41,7 @@ def get(path):
 def main():
     head = subprocess.run(['git','-C',str(WORKTREE),'rev-parse','HEAD'],
         capture_output=True,text=True,check=True).stdout.strip()
-    runs = [r for r in get('/actions/runs?branch=codex%2Flab4-review-20261208&per_page=5').json()['workflow_runs'] if r['head_sha']==head]
+    runs = get('/actions/runs?head_sha='+head+'&per_page=3').json()['workflow_runs']
     if not runs:
         print('No run visible for the experiment branch yet.')
         return

@@ -20,7 +20,7 @@
   "src/marketplace/reports.py": "e97feaee62aee621e44ffb33e901d6d9fccbc9c19e8ea1c6747f681e6c861588",
   "src/marketplace/reviews.py": "0009db6039768a11477747bd90be1c9ada4d02298c3053d8ac3966c44cef7f51",
   "src/marketplace/social.py": "76cea28ee20b4fa861b3b5976ceb4d774015ab2093591c351d3b6960ebdbd5b1",
-  "src/marketplace/startup_lock.py": "b5fa318fa81d344a3584adf54980c0ec12f124bbe462a2859105daa5379cdfad",
+  "src/marketplace/startup_lock.py": "2e45da0cb1bae235018a52f26b2134e7caff563a2b8ab91ed310db2e4d5ed9ea",
   "src/marketplace/ui.py": "5b1f03c4f233044b89ba4c08b7242fc814ae933330dfa72b61734557fa85b46b",
   "src/marketplace/ui_delivery.py": "fa7785660e6f19ee1c44b6eb713fbe05dba607fb09c24d53a4c8e0d19c9ff198",
   "src/marketplace/ui_extras.py": "b4df7ba585c2a27495318add06370fcd7a5350c94723e91ff2cfb6a22993a015",

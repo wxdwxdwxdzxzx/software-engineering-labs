@@ -98,7 +98,7 @@ project\src\marketplace\queries.py          199     91     70     24    53%
 project\src\marketplace\reports.py           81     69     34      0    10%
 project\src\marketplace\reviews.py           64     30     18      4    51%
 project\src\marketplace\social.py            60     48     14      0    16%
-project\src\marketplace\startup_lock.py      31      6      6      2    78%
+project\src\marketplace\startup_lock.py      27      6      4      2    74%
 project\src\marketplace\ui.py               776    776    178      0     0%
 project\src\marketplace\ui_delivery.py      204    204     72      0     0%
 project\src\marketplace\ui_extras.py        160    160     18      0     0%
@@ -107,7 +107,7 @@ project\src\marketplace\ui_setup.py          61     61      4      0     0%
 project\src\marketplace\ui_theme.py          44     44     12      0     0%
 project\src\marketplace\ui_widgets.py       147    147     30      0     0%
 ---------------------------------------------------------------------------
-TOTAL                                      3583   2370    970    140    33%
+TOTAL                                      3579   2370    968    140    33%
 Coverage XML written to file test/coverage/fixed.xml
 Coverage JSON written to file test/coverage/fixed.json
-============================= 61 passed in 19.46s =============================
+============================= 61 passed in 19.31s =============================

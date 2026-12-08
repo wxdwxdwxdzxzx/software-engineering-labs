@@ -1,0 +1,2 @@
+[codex/lab4-review-20261208 470dcd2] Use readable formal command variables in workflow
+ 3 files changed, 12 insertions(+), 6 deletions(-)

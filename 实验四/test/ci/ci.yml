@@ -108,4 +108,4 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: lab4-fuzz-results
-          path: 实验四/test/fuzz/runs/revision_20261207/
+          path: 实验四/test/fuzz/runs/revision_20261208/

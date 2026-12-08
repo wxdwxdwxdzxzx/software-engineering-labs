@@ -1,0 +1,13 @@
+{
+  "status": "success",
+  "artifacts": {
+    "shiguang_secondhand_market-0.4.0-py3-none-any.whl": {
+      "bytes": 95250,
+      "sha256": "0877db9beb7227b1d4362cb8c6f0aceade0be9fa62daa1ddc4c0cfc1cf1548d1"
+    },
+    "shiguang_secondhand_market-0.4.0.tar.gz": {
+      "bytes": 80427,
+      "sha256": "93c93836870c5f623d523d29e1e621f081cee4ef6770d2458b9496457ab9b916"
+    }
+  }
+}

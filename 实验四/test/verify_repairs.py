@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from junit_identity import read_cases,node_identity
 ROOT = Path(__file__).resolve().parents[1]
 CASES = {
  "BASE-01": "test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]",
@@ -18,17 +19,12 @@ EXPECTED = {
  "fixed": {key: "passed" for key in CASES},
 }
 def parse_cases(path):
- root = ET.parse(path).getroot()
- cases = list(root.iter("testcase"))
+ cases = read_cases(path)
  assert len(cases) == 4, f"Expected 4 collected cases: {path}"
- assert not list(root.iter("error")), f"Collection/setup/runtime error: {path}"
- assert not list(root.iter("skipped")), f"Skip or xfail: {path}"
- assert not any(p.attrib.get("name") == "lab4_xfail_marker" for p in root.iter("property")), "xfail marker"
+ assert set(cases)=={node_identity(n) for n in CASES.values()}, 'missing or substituted repair case'
  records = {}
  for defect, nodeid in CASES.items():
-  found = [case for case in cases if case.attrib["name"] == nodeid.split("::")[-1]]
-  assert len(found) == 1, (defect, found)
-  failure = found[0].find("failure")
+  failure = cases[node_identity(nodeid)].find("failure")
   records[defect] = dict(test_id=nodeid, status="failed" if failure is not None else "passed",
     failure_type=failure.attrib.get("type") if failure is not None else None,
     failure_message=failure.attrib.get("message") if failure is not None else None)

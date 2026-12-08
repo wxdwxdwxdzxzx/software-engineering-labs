@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
+from llm_detection import derive_detection
 
 ROOT=Path(__file__).resolve().parents[1]
 def read(path): return json.loads((ROOT/path).read_text(encoding="utf8"))
@@ -50,13 +51,16 @@ def main():
         for version in ["baseline","injected","fixed"]:
             raw=read(f"analyze/{tool}/raw/{version}.json")
             evaluation[tool]["raw_counts"][version]=len(raw["results"] if tool=="Bandit" else raw)
-    matrix={"defects":{},"scope_note":"ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM baseline evaluated; injected not evaluated."}
+    llm_input=read('analyze/LLM/defect_reviews.json')
+    llm_detection=derive_detection(llm_input)
+    evaluation['LLM']['injected_rounds']=llm_input['rounds']
+    matrix={"defects":{},"scope_note":"ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM per-defect statuses come from LLM/defect_reviews.json; round completion is separate from detection."}
     for defect in ["INJ-01","INJ-02","INJ-03"]:
         matrix["defects"][defect]={
             "Bandit":{"status":"missed","raw_report":None},
             "Pylint":{"status":"detected" if defect=="INJ-01" else "missed",
                       "raw_report":"Pylint/raw/injected.json:E0602" if defect=="INJ-01" else None},
-            "LLM":{"status":status["scopes"]["injected"],"raw_report":None},
+            "LLM":llm_detection[defect],
             "ESBMC":{"status":"not_in_scope" if defect=="INJ-01" else "detected",
                      "raw_report":None if defect=="INJ-01" else "ESBMC/runs/revision_20261208/results.json"}}
     write("analyze/evaluation.json",evaluation)

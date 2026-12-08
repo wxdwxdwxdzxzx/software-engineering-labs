@@ -1,0 +1,274 @@
+{
+  "records": [
+    {
+      "target": "A",
+      "snapshot": "baseline",
+      "solver_input": {
+        "mode_code": 1,
+        "free_flag": 0,
+        "freight_cents": 32891136,
+        "is_postal": 1,
+        "free_shipping": 0,
+        "actual": 0
+      },
+      "real_call": "Products.create_draft -> Bookings.reserve -> prepare_order -> Deliveries.detail",
+      "expected_freight_cents": 32891136,
+      "actual_freight_cents": 32891136,
+      "goods_cents": 8820,
+      "total_cents": 32899956,
+      "property_holds": true,
+      "regression": "I05",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "baseline",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service._expire(..., only_id=None)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": true,
+      "actual_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": true,
+      "regression": "I06",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "baseline",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service.expire_reservation(real_rid)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": true,
+      "actual_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": true,
+      "regression": "I06",
+      "health_check": "ok"
+    },
+    {
+      "target": "A",
+      "snapshot": "injected",
+      "solver_input": {
+        "mode_code": 1,
+        "free_flag": 0,
+        "freight_cents": 32891136,
+        "is_postal": 1,
+        "free_shipping": 0,
+        "actual": 0
+      },
+      "real_call": "Products.create_draft -> Bookings.reserve -> prepare_order -> Deliveries.detail",
+      "expected_freight_cents": 32891136,
+      "actual_freight_cents": 0,
+      "goods_cents": 8820,
+      "total_cents": 8820,
+      "property_holds": false,
+      "regression": "I05",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "injected",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service._expire(..., only_id=None)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": false,
+      "actual_states": [
+        "已预约",
+        "待确认",
+        "待卖家确认"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": false,
+      "regression": "I06",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "injected",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service.expire_reservation(real_rid)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": false,
+      "actual_states": [
+        "已预约",
+        "待确认",
+        "待卖家确认"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": false,
+      "regression": "I06",
+      "health_check": "ok"
+    },
+    {
+      "target": "A",
+      "snapshot": "fixed",
+      "solver_input": {
+        "mode_code": 1,
+        "free_flag": 0,
+        "freight_cents": 32891136,
+        "is_postal": 1,
+        "free_shipping": 0,
+        "actual": 0
+      },
+      "real_call": "Products.create_draft -> Bookings.reserve -> prepare_order -> Deliveries.detail",
+      "expected_freight_cents": 32891136,
+      "actual_freight_cents": 32891136,
+      "goods_cents": 8820,
+      "total_cents": 32899956,
+      "property_holds": true,
+      "regression": "I05",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "fixed",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service._expire(..., only_id=None)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": true,
+      "actual_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": true,
+      "regression": "I06",
+      "health_check": "ok"
+    },
+    {
+      "target": "B",
+      "snapshot": "fixed",
+      "solver_input": {
+        "current_flag": 1,
+        "state_code": 0,
+        "current_id": 475714,
+        "only_id": 0,
+        "created_at": 1923736239121,
+        "now": 1923822639121,
+        "has_current": 1,
+        "deadline": 1923822639121,
+        "eligible": 1
+      },
+      "real_call": "Service.expire_reservation(real_rid)",
+      "real_reservation_id": 1,
+      "id_mapping": "Symbolic positive current_id is renamed to the generated database ID; equality relations are preserved. Public API passes that ID as only_id; the private replay retains solver None.",
+      "created_at": 1923736239121,
+      "now": 1923822639121,
+      "deadline": 1923822639121,
+      "actual_return": true,
+      "actual_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "expected_states": [
+        "已发布",
+        "超时取消",
+        "超时取消"
+      ],
+      "property_holds": true,
+      "regression": "I06",
+      "health_check": "ok"
+    }
+  ]
+}

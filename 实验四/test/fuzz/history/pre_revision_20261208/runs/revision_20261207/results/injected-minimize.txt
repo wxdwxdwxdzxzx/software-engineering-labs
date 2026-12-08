@@ -1,0 +1,1 @@
+The discovered input is empty (0 bytes), so no shorter byte string exists.

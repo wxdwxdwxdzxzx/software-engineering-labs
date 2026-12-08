@@ -35,3 +35,5 @@ baseline和fixed两项目标均verified；injected两项目标均counterexample�
 两类反例均在baseline/fixed成立、在injected违反业务规格；9次隔离服务回放保存于counterexample_replay.json。
 同一根因多条断言只计1条TP。INJ-01和金额Decimal修复不在本模型范围。
 这里只证明给定域、给定投影和性质，不证明GUI、SQLite全系统或任意外部库。
+
+2026-12-08续测：本地结果见runs/revision_20261208，CI结果见test/ci/revision_20261208的同次产物。原位置为历史记录。运行器默认拒绝已有输出目录，重跑请显式传 --output analyze/ESBMC/runs/新的英文标签，回放时传对应 --results 参数。

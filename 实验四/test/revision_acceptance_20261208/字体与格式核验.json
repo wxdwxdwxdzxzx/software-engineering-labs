@@ -1,0 +1,74 @@
+{
+  "status": "passed",
+  "content_unchanged": true,
+  "theme_font_references": 0,
+  "pdf_font_audit": [
+    {
+      "page": 1,
+      "fonts": {
+        "TimesNewRomanPSMT": 305,
+        "SimHei": 51,
+        "SimSun": 543
+      },
+      "characters": 899
+    },
+    {
+      "page": 2,
+      "fonts": {
+        "TimesNewRomanPSMT": 263,
+        "SimSun": 643,
+        "SimHei": 16
+      },
+      "characters": 922
+    },
+    {
+      "page": 3,
+      "fonts": {
+        "TimesNewRomanPSMT": 246,
+        "SimHei": 42,
+        "SimSun": 644
+      },
+      "characters": 932
+    },
+    {
+      "page": 4,
+      "fonts": {
+        "TimesNewRomanPSMT": 75,
+        "SimSun": 286,
+        "SimHei": 6
+      },
+      "characters": 367
+    },
+    {
+      "page": 5,
+      "fonts": {
+        "TimesNewRomanPSMT": 73,
+        "SimSun": 762,
+        "SimHei": 22,
+        "Consolas": 163
+      },
+      "characters": 1020
+    },
+    {
+      "page": 6,
+      "fonts": {
+        "TimesNewRomanPSMT": 1,
+        "Consolas": 1999,
+        "SimSun": 74
+      },
+      "characters": 2074
+    },
+    {
+      "page": 7,
+      "fonts": {
+        "TimesNewRomanPSMT": 1,
+        "Consolas": 1423,
+        "SimSun": 32
+      },
+      "characters": 1456
+    }
+  ],
+  "yaml_exact_with_indentation": true,
+  "ascii_hyphens": true,
+  "pages": 7
+}

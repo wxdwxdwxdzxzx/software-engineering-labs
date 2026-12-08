@@ -31,7 +31,7 @@
     "raw_counts": {
       "baseline": 617,
       "injected": 623,
-      "fixed": 627
+      "fixed": 625
     }
   },
   "LLM": {
@@ -43,6 +43,14 @@
     "scopes": {
       "baseline": "completed",
       "injected": "not_evaluated"
+    },
+    "injected_rounds": {
+      "snapshot_B": {
+        "scope": "injected",
+        "analysis_status": "not_evaluated",
+        "raw_answer": null,
+        "reports": []
+      }
     }
   }
 }

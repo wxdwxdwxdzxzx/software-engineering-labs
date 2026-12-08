@@ -11,7 +11,14 @@
       },
       "LLM": {
         "status": "not_evaluated",
-        "raw_report": null
+        "round": "snapshot_B",
+        "analysis_status": "not_evaluated",
+        "reporting_status": "unknown",
+        "report_id": null,
+        "selected_for_review": null,
+        "classification": null,
+        "raw_report": null,
+        "review_evidence": []
       },
       "ESBMC": {
         "status": "not_in_scope",
@@ -29,7 +36,14 @@
       },
       "LLM": {
         "status": "not_evaluated",
-        "raw_report": null
+        "round": "snapshot_B",
+        "analysis_status": "not_evaluated",
+        "reporting_status": "unknown",
+        "report_id": null,
+        "selected_for_review": null,
+        "classification": null,
+        "raw_report": null,
+        "review_evidence": []
       },
       "ESBMC": {
         "status": "detected",
@@ -47,7 +61,14 @@
       },
       "LLM": {
         "status": "not_evaluated",
-        "raw_report": null
+        "round": "snapshot_B",
+        "analysis_status": "not_evaluated",
+        "reporting_status": "unknown",
+        "report_id": null,
+        "selected_for_review": null,
+        "classification": null,
+        "raw_report": null,
+        "review_evidence": []
       },
       "ESBMC": {
         "status": "detected",
@@ -55,5 +76,5 @@
       }
     }
   },
-  "scope_note": "ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM baseline evaluated; injected not evaluated."
+  "scope_note": "ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM per-defect statuses come from LLM/defect_reviews.json; round completion is separate from detection."
 }

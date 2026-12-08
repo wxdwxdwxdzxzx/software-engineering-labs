@@ -1,0 +1,248 @@
+running egg_info
+creating src\shiguang_secondhand_market.egg-info
+writing src\shiguang_secondhand_market.egg-info\PKG-INFO
+writing dependency_links to src\shiguang_secondhand_market.egg-info\dependency_links.txt
+writing entry points to src\shiguang_secondhand_market.egg-info\entry_points.txt
+writing requirements to src\shiguang_secondhand_market.egg-info\requires.txt
+writing top-level names to src\shiguang_secondhand_market.egg-info\top_level.txt
+writing manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+reading manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+running sdist
+running egg_info
+writing src\shiguang_secondhand_market.egg-info\PKG-INFO
+writing dependency_links to src\shiguang_secondhand_market.egg-info\dependency_links.txt
+writing entry points to src\shiguang_secondhand_market.egg-info\entry_points.txt
+writing requirements to src\shiguang_secondhand_market.egg-info\requires.txt
+writing top-level names to src\shiguang_secondhand_market.egg-info\top_level.txt
+reading manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+running check
+creating shiguang_secondhand_market-0.4.0
+creating shiguang_secondhand_market-0.4.0\src\marketplace
+creating shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying files to shiguang_secondhand_market-0.4.0...
+copying MANIFEST.in -> shiguang_secondhand_market-0.4.0
+copying README.md -> shiguang_secondhand_market-0.4.0
+copying pyproject.toml -> shiguang_secondhand_market-0.4.0
+copying requirements-analysis.txt -> shiguang_secondhand_market-0.4.0
+copying requirements-dev.txt -> shiguang_secondhand_market-0.4.0
+copying requirements-test.txt -> shiguang_secondhand_market-0.4.0
+copying run.py -> shiguang_secondhand_market-0.4.0
+copying src\marketplace\__init__.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\__main__.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\accounts.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\addresses.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\app.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\auth.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\base.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\bookings.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\contracts.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\db.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\delivery.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\domain.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\handoff.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\media.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\messaging.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\migration4.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\migration5.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\places.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\products.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\queries.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\reports.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\reviews.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\social.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\startup_lock.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_delivery.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_extras.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_features.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_setup.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_theme.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\marketplace\ui_widgets.py -> shiguang_secondhand_market-0.4.0\src\marketplace
+copying src\shiguang_secondhand_market.egg-info\PKG-INFO -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying src\shiguang_secondhand_market.egg-info\SOURCES.txt -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying src\shiguang_secondhand_market.egg-info\dependency_links.txt -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying src\shiguang_secondhand_market.egg-info\entry_points.txt -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying src\shiguang_secondhand_market.egg-info\requires.txt -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+copying src\shiguang_secondhand_market.egg-info\top_level.txt -> shiguang_secondhand_market-0.4.0\src\shiguang_secondhand_market.egg-info
+Writing shiguang_secondhand_market-0.4.0\setup.cfg
+Creating tar archive
+removing 'shiguang_secondhand_market-0.4.0' (and everything under it)
+running egg_info
+writing src\shiguang_secondhand_market.egg-info\PKG-INFO
+writing dependency_links to src\shiguang_secondhand_market.egg-info\dependency_links.txt
+writing entry points to src\shiguang_secondhand_market.egg-info\entry_points.txt
+writing requirements to src\shiguang_secondhand_market.egg-info\requires.txt
+writing top-level names to src\shiguang_secondhand_market.egg-info\top_level.txt
+reading manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+running bdist_wheel
+running build
+running build_py
+creating build\lib\marketplace
+copying src\marketplace\accounts.py -> build\lib\marketplace
+copying src\marketplace\addresses.py -> build\lib\marketplace
+copying src\marketplace\app.py -> build\lib\marketplace
+copying src\marketplace\auth.py -> build\lib\marketplace
+copying src\marketplace\base.py -> build\lib\marketplace
+copying src\marketplace\bookings.py -> build\lib\marketplace
+copying src\marketplace\contracts.py -> build\lib\marketplace
+copying src\marketplace\db.py -> build\lib\marketplace
+copying src\marketplace\delivery.py -> build\lib\marketplace
+copying src\marketplace\domain.py -> build\lib\marketplace
+copying src\marketplace\handoff.py -> build\lib\marketplace
+copying src\marketplace\media.py -> build\lib\marketplace
+copying src\marketplace\messaging.py -> build\lib\marketplace
+copying src\marketplace\migration4.py -> build\lib\marketplace
+copying src\marketplace\migration5.py -> build\lib\marketplace
+copying src\marketplace\places.py -> build\lib\marketplace
+copying src\marketplace\products.py -> build\lib\marketplace
+copying src\marketplace\queries.py -> build\lib\marketplace
+copying src\marketplace\reports.py -> build\lib\marketplace
+copying src\marketplace\reviews.py -> build\lib\marketplace
+copying src\marketplace\social.py -> build\lib\marketplace
+copying src\marketplace\startup_lock.py -> build\lib\marketplace
+copying src\marketplace\ui.py -> build\lib\marketplace
+copying src\marketplace\ui_delivery.py -> build\lib\marketplace
+copying src\marketplace\ui_extras.py -> build\lib\marketplace
+copying src\marketplace\ui_features.py -> build\lib\marketplace
+copying src\marketplace\ui_setup.py -> build\lib\marketplace
+copying src\marketplace\ui_theme.py -> build\lib\marketplace
+copying src\marketplace\ui_widgets.py -> build\lib\marketplace
+copying src\marketplace\__init__.py -> build\lib\marketplace
+copying src\marketplace\__main__.py -> build\lib\marketplace
+running egg_info
+writing src\shiguang_secondhand_market.egg-info\PKG-INFO
+writing dependency_links to src\shiguang_secondhand_market.egg-info\dependency_links.txt
+writing entry points to src\shiguang_secondhand_market.egg-info\entry_points.txt
+writing requirements to src\shiguang_secondhand_market.egg-info\requires.txt
+writing top-level names to src\shiguang_secondhand_market.egg-info\top_level.txt
+reading manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+reading manifest template 'MANIFEST.in'
+writing manifest file 'src\shiguang_secondhand_market.egg-info\SOURCES.txt'
+installing to build\bdist.win-amd64\wheel
+running install
+running install_lib
+creating build\bdist.win-amd64\wheel
+creating build\bdist.win-amd64\wheel\marketplace
+copying build\lib\marketplace\accounts.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\addresses.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\app.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\auth.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\base.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\bookings.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\contracts.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\db.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\delivery.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\domain.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\handoff.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\media.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\messaging.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\migration4.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\migration5.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\places.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\products.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\queries.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\reports.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\reviews.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\social.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\startup_lock.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_delivery.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_extras.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_features.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_setup.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_theme.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\ui_widgets.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\__init__.py -> build\bdist.win-amd64\wheel\.\marketplace
+copying build\lib\marketplace\__main__.py -> build\bdist.win-amd64\wheel\.\marketplace
+running install_egg_info
+Copying src\shiguang_secondhand_market.egg-info to build\bdist.win-amd64\wheel\.\shiguang_secondhand_market-0.4.0-py3.12.egg-info
+running install_scripts
+creating build\bdist.win-amd64\wheel\shiguang_secondhand_market-0.4.0.dist-info\WHEEL
+creating 'E:\\软件工程实验\\_lab4_revision_20261208\\clean_validation_20261208\\dist\\.tmp-h76fxhhz\\shiguang_secondhand_market-0.4.0-py3-none-any.whl' and adding 'build\\bdist.win-amd64\\wheel' to it
+adding 'marketplace/__init__.py'
+adding 'marketplace/__main__.py'
+adding 'marketplace/accounts.py'
+adding 'marketplace/addresses.py'
+adding 'marketplace/app.py'
+adding 'marketplace/auth.py'
+adding 'marketplace/base.py'
+adding 'marketplace/bookings.py'
+adding 'marketplace/contracts.py'
+adding 'marketplace/db.py'
+adding 'marketplace/delivery.py'
+adding 'marketplace/domain.py'
+adding 'marketplace/handoff.py'
+adding 'marketplace/media.py'
+adding 'marketplace/messaging.py'
+adding 'marketplace/migration4.py'
+adding 'marketplace/migration5.py'
+adding 'marketplace/places.py'
+adding 'marketplace/products.py'
+adding 'marketplace/queries.py'
+adding 'marketplace/reports.py'
+adding 'marketplace/reviews.py'
+adding 'marketplace/social.py'
+adding 'marketplace/startup_lock.py'
+adding 'marketplace/ui.py'
+adding 'marketplace/ui_delivery.py'
+adding 'marketplace/ui_extras.py'
+adding 'marketplace/ui_features.py'
+adding 'marketplace/ui_setup.py'
+adding 'marketplace/ui_theme.py'
+adding 'marketplace/ui_widgets.py'
+adding 'shiguang_secondhand_market-0.4.0.dist-info/METADATA'
+adding 'shiguang_secondhand_market-0.4.0.dist-info/WHEEL'
+adding 'shiguang_secondhand_market-0.4.0.dist-info/entry_points.txt'
+adding 'shiguang_secondhand_market-0.4.0.dist-info/top_level.txt'
+adding 'shiguang_secondhand_market-0.4.0.dist-info/RECORD'
+removing build\bdist.win-amd64\wheel
+Successfully built shiguang_secondhand_market-0.4.0.tar.gz and shiguang_secondhand_market-0.4.0-py3-none-any.whl
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Getting build dependencies for sdist...
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'docs'
+no previously-included directories found matching '.local'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '.coverage*' found anywhere in distribution
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building sdist...
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'docs'
+no previously-included directories found matching '.local'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '.coverage*' found anywhere in distribution
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Getting build dependencies for wheel...
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'docs'
+no previously-included directories found matching '.local'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '.coverage*' found anywhere in distribution
+* Installed build dependency versions:
+  - setuptools==84.2.1
+  - wheel==0.48.0
+* Building wheel...
+no previously-included directories found matching 'tests'
+no previously-included directories found matching 'docs'
+no previously-included directories found matching '.local'
+no previously-included directories found matching 'build'
+warning: no previously-included files matching '*.py[cod]' found anywhere in distribution
+warning: no previously-included files matching '.coverage*' found anywhere in distribution

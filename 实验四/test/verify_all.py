@@ -3,21 +3,17 @@ from pathlib import Path
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+import json
+from junit_identity import read_cases
 ROOT=Path(__file__).resolve().parents[1]
 
 def validate(snapshot):
-    root=ET.parse(ROOT/f"test/results/{snapshot}.xml").getroot()
-    cases=list(root.iter("testcase"))
-    assert len(cases)==(61 if snapshot=="fixed" else 59)
-    assert not list(root.iter("error")) and not list(root.iter("skipped"))
-    assert not any(p.attrib.get("name")=="lab4_xfail_marker" for p in root.iter("property"))
-    old=ET.parse(ROOT/f"test/history/pre_revision_20261208/results/{snapshot}.xml")
-    expected={c.attrib["name"] for c in old.iter("testcase") if c.find("failure") is not None}
-    if snapshot!="fixed":
-        expected.update(["test_N05_legacy[agree]","test_N06_draft_delete[True-False]",
-            "test_N06_draft_delete[True-True]","test_N08_place_region_edit[22]","test_N08_place_region_edit[40]"])
-        if snapshot=="injected":expected.add("test_N05_legacy[timeout]")
-    actual={c.attrib["name"] for c in cases if c.find("failure") is not None}
+    cases=read_cases(ROOT/f"test/results/{snapshot}.xml")
+    specification=json.loads((ROOT/'test/expected_cases.json').read_text(encoding='utf8'))[snapshot]
+    assert set(cases)==set(specification['identities']), dict(snapshot=snapshot,
+        missing=sorted(set(specification['identities'])-set(cases)),unexpected=sorted(set(cases)-set(specification['identities'])))
+    expected=set(specification['failures'])
+    actual={key for key,c in cases.items() if c.find("failure") is not None}
     assert actual==expected,dict(snapshot=snapshot,unexpected=list(actual-expected),missing=list(expected-actual))
 def main():
     for snapshot in ["baseline","injected","fixed"]:
@@ -25,6 +21,6 @@ def main():
         assert r.returncode==(0 if snapshot=="fixed" else 1),(snapshot,r.returncode)
         validate(snapshot)
     subprocess.run([sys.executable,"test/run_checks.py","--snapshot","fixed","--unit-only"],cwd=ROOT,check=True)
-    for path in ["test/verify_repairs.py","test/fuzz/replay_saved.py","test/regenerate_summary.py"]:
+    for path in ["test/verify_repairs.py","test/validate_repair_mapping.py","test/validate_metadata.py","test/fuzz/replay_saved.py","test/regenerate_summary.py"]:
         subprocess.run([sys.executable,path],cwd=ROOT,check=True)
 if __name__=="__main__":main()

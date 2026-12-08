@@ -1,0 +1,1432 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
+cachedir: .pytest_cache
+Lab4 explicit target: E:\软件工程实验\_lab4_revision_20261208\analyze\fixtures\injected
+rootdir: E:\软件工程实验\_lab4_revision_20261208
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 61 items / 2 deselected / 59 selected
+
+test/unit/test_amount.py::test_accepted_amount[U-01-integer] PASSED      [  1%]
+test/unit/test_amount.py::test_accepted_amount[U-02-one-decimal] PASSED  [  3%]
+test/unit/test_amount.py::test_accepted_amount[U-03-two-decimals] PASSED [  5%]
+test/unit/test_amount.py::test_accepted_amount[U-04-minimum] PASSED      [  6%]
+test/unit/test_amount.py::test_accepted_amount[U-05-maximum] PASSED      [  8%]
+test/unit/test_amount.py::test_accepted_amount[U-06-spaces] PASSED       [ 10%]
+test/unit/test_amount.py::test_accepted_amount[U-07-scientific] PASSED   [ 11%]
+test/unit/test_amount.py::test_accepted_amount[U-08-zero-allowed] PASSED [ 13%]
+test/unit/test_amount.py::test_accepted_amount[U-09-trailing-zero] PASSED [ 15%]
+test/unit/test_amount.py::test_accepted_amount[U-10-length128] PASSED    [ 16%]
+test/unit/test_amount.py::test_accepted_amount[U-11-integer-type] PASSED [ 18%]
+test/unit/test_amount.py::test_accepted_amount[U-12-zero-trailing] PASSED [ 20%]
+test/unit/test_amount.py::test_accepted_amount[U-13-exact-long] PASSED   [ 22%]
+test/unit/test_amount.py::test_accepted_amount[U-14-negative-zero] PASSED [ 23%]
+test/unit/test_amount.py::test_rejected_amount[U-15-zero-rejected] PASSED [ 25%]
+test/unit/test_amount.py::test_rejected_amount[U-16-negative] PASSED     [ 27%]
+test/unit/test_amount.py::test_rejected_amount[U-17-over-limit] PASSED   [ 28%]
+test/unit/test_amount.py::test_rejected_amount[U-18-third-decimal] PASSED [ 30%]
+test/unit/test_amount.py::test_rejected_amount[U-19-empty] FAILED        [ 32%]
+test/unit/test_amount.py::test_rejected_amount[U-20-text] FAILED         [ 33%]
+test/unit/test_amount.py::test_rejected_amount[U-21-nan] FAILED          [ 35%]
+test/unit/test_amount.py::test_rejected_amount[U-22-infinity] FAILED     [ 37%]
+test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow] FAILED [ 38%]
+test/unit/test_amount.py::test_rejected_amount[U-24-length129] PASSED    [ 40%]
+test/unit/test_amount.py::test_rejected_amount[U-25-none] FAILED         [ 42%]
+test/unit/test_amount.py::test_rejected_amount[U-26-bool] FAILED         [ 44%]
+test/unit/test_amount.py::test_rejected_amount[U-27-below-minimum] PASSED [ 45%]
+test/unit/test_amount.py::test_rejected_amount[U-28-fraction-cent] PASSED [ 47%]
+test/unit/test_amount.py::test_rejected_amount[U-29-tiny] PASSED         [ 49%]
+test/unit/test_amount.py::test_rejected_amount[U-30-snan] FAILED         [ 50%]
+test/unit/test_amount.py::test_rejected_amount[U-31-list] FAILED         [ 52%]
+test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding] FAILED [ 54%]
+test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction] FAILED [ 55%]
+test/unit/test_amount.py::test_rejected_amount[U-34-overlong-leading-zero] PASSED [ 57%]
+test/unit/test_amount.py::test_rejected_amount[U-35-negative-allowed-zero] PASSED [ 59%]
+test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision FAILED [ 61%]
+test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision FAILED [ 62%]
+test/integration/test_revision.py::test_N03_reopen_existing PASSED       [ 64%]
+test/integration/test_revision.py::test_N04_failed_migration_recovers PASSED [ 66%]
+test/integration/test_revision.py::test_N05_legacy[agree] FAILED         [ 67%]
+test/integration/test_revision.py::test_N05_legacy[reject] PASSED        [ 69%]
+test/integration/test_revision.py::test_N05_legacy[timeout] FAILED       [ 71%]
+test/integration/test_revision.py::test_N05_legacy[complete] PASSED      [ 72%]
+test/integration/test_revision.py::test_N06_draft_delete[False-False] PASSED [ 74%]
+test/integration/test_revision.py::test_N06_draft_delete[True-False] FAILED [ 76%]
+test/integration/test_revision.py::test_N06_draft_delete[True-True] FAILED [ 77%]
+test/integration/test_revision.py::test_N07_forbidden_delete[submitted] PASSED [ 79%]
+test/integration/test_revision.py::test_N07_forbidden_delete[outsider] PASSED [ 81%]
+test/integration/test_revision.py::test_N08_place_region_edit[22] FAILED [ 83%]
+test/integration/test_revision.py::test_N08_place_region_edit[40] FAILED [ 84%]
+test/integration/test_trade.py::test_I01_seven_module_postal_trade FAILED [ 86%]
+test/integration/test_trade.py::test_I02_permissions_idempotency_stale_and_cancellation PASSED [ 88%]
+test/integration/test_trade.py::test_I03_timeout_boundary_keeps_legitimate_cleanup FAILED [ 89%]
+test/integration/test_trade.py::test_I04_failed_business_after_due_cleanup FAILED [ 91%]
+test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing FAILED [ 93%]
+test/integration/test_trade.py::test_I06_expiry_at_exact_deadline FAILED [ 94%]
+test/integration/test_trade.py::test_I07_audit_failure_rolls_back_shipping PASSED [ 96%]
+test/integration/test_trade.py::test_I08_same_account_buys_sells_and_concurrent_unique PASSED [ 98%]
+test/integration/test_trade.py::test_I09_issue_reject_withdraw_and_region_regression PASSED [100%]
+
+================================== FAILURES ===================================
+______________________ test_rejected_amount[U-19-empty] _______________________
+
+value = '', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = '', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209263C7380>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-20-text] _______________________
+
+value = 'abc', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = 'abc', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000002092641D800>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'abc', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-21-nan] ________________________
+
+value = 'NaN', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+>               raise InvalidOperation
+E               decimal.InvalidOperation
+
+analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = 'NaN', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000002092641DEE0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'NaN', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_____________________ test_rejected_amount[U-22-infinity] _____________________
+
+value = 'Infinity', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+>               raise InvalidOperation
+E               decimal.InvalidOperation
+
+analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = 'Infinity', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000002092641EAC0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'Infinity', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+________________ test_rejected_amount[U-23-exponent-overflow] _________________
+
+value = '1e999999999999999999999', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.InvalidOperation'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = '1e999999999999999999999', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000002092641EE80>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '1e999999999999999999999', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-25-none] _______________________
+
+value = None, allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = None, allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000002092641F600>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = None, allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-26-bool] _______________________
+
+value = True, allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = True, allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A02C0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = True, allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-30-snan] _______________________
+
+value = 'sNaN', allow_zero = True
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+>               raise InvalidOperation
+E               decimal.InvalidOperation
+
+analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = 'sNaN', allow_zero = True
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A04A0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = 'sNaN', allow_zero = True
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_______________________ test_rejected_amount[U-31-list] _______________________
+
+value = [], allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+>           amount = Decimal(text)
+                     ^^^^^^^^^^^^^
+E           decimal.InvalidOperation: [<class 'decimal.ConversionSyntax'>]
+
+analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
+
+During handling of the above exception, another exception occurred:
+
+value = [], allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A07C0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+        with pytest.raises(BusinessError):
+>           amount_observer(value, allow_zero=allow_zero)
+
+test\unit\test_amount.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = [], allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+>           raise BusinessError("请输入合法金额") from error
+                                                ^^^^^
+E           NameError: name 'error' is not defined
+
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError
+_____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
+
+value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A09A0>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:59: Failed
+_______________ test_rejected_amount[U-33-BASE01-long-fraction] _______________
+
+value = '1.23000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A0E00>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:59: Failed
+_______________ test_U36_does_not_inherit_low_ambient_precision _______________
+
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A1620>
+
+    def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
+        with localcontext() as context:
+            context.prec = 6
+>           assert amount_observer("999999.99") == 99999999
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\unit\test_amount.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+test\conftest.py:40: in observe
+    result = cents(value, allow_zero=allow_zero)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '999999.99', allow_zero = False
+
+    def cents(value: str, *, allow_zero: bool = False) -> int:
+        """Convert decimal input to integer cents, rejecting NaN and rounding."""
+        try:
+            text = str(value).strip()
+            if len(text) > 128:
+                raise BusinessError("金额输入过长")
+            amount = Decimal(text)
+            if not amount.is_finite():
+                raise InvalidOperation
+            minimum = Decimal(0) if allow_zero else Decimal("0.01")
+            if not minimum <= amount <= Decimal("999999.99"):
+                raise BusinessError("金额应在允许范围内，最高999999.99元")
+            if amount and amount.adjusted() < -2:
+                raise BusinessError("金额最多保留两位小数")
+            scaled = amount * 100
+            if scaled != scaled.to_integral_value():
+                raise BusinessError("金额最多保留两位小数")
+            result = int(scaled)
+        except (DecimalException, ValueError, OverflowError) as exc:
+            raise BusinessError("请输入合法金额") from error
+        minimum = 0 if allow_zero else 1
+        if not minimum <= result <= 99_999_999:
+>           raise BusinessError("金额须大于0且不超过999999.99元" if minimum else "价格范围无效")
+E           marketplace.domain.BusinessError: 金额须大于0且不超过999999.99元
+
+analyze\fixtures\injected\src\marketplace\domain.py:111: BusinessError
+_________ test_U37_long_fraction_rejected_with_low_ambient_precision __________
+
+amount_observer = <function amount_observer.<locals>.observe at 0x00000209264A1800>
+
+    def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
+        with localcontext() as context:
+            context.prec = 6
+>           with pytest.raises(BusinessError):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:73: Failed
+___________________________ test_N05_legacy[agree] ____________________________
+
+tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-42/test_N05_legacy_agree_0')
+action = 'agree'
+
+    @pytest.mark.parametrize("action",["agree","reject","timeout","complete"])
+    def test_N05_legacy(tmp_path,action):
+        m,clock,token,pid,rid=legacy(tmp_path,"待交易" if action=="complete" else "待确认")
+        if action=="timeout":
+            clock.advance(DAY_MS)
+            assert m.bookings.expire_reservation(rid)
+>       else:m.bookings.act_reservation(token,rid,1,action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\bookings.py:224: in act_reservation
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:148: in execute
+    assert_consistent(conn, product_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <sqlite3.Connection object at 0x0000020926442B60>, product_id = 1
+
+    def assert_consistent(conn, product_id):
+        """Validate cross-table invariants before committing every product command."""
+        item = product(conn, product_id)
+        current = active_reservation(conn, product_id)
+        expected = {"已预约": "待确认", "待交易": "待交易"}.get(item["state"])
+        if (expected is None and current is not None) or (
+            expected is not None and (current is None or current["state"] != expected)
+        ):
+            raise RuntimeError("product/reservation invariant violated")
+        if current:
+            delivery = conn.execute(
+                "SELECT mode,phase FROM delivery_orders WHERE reservation_id=?", (current["id"],)
+            ).fetchone()
+            if delivery:
+                phases = (
+                    ("待卖家确认",)
+                    if current["state"] == "待确认"
+                    else (
+                        ("待发货", "已发货") if delivery["mode"] == "邮寄" else ("面交中", "待面交确认")
+                    )
+                )
+                if delivery["phase"] not in phases:
+>                   raise RuntimeError("fulfillment/reservation invariant violated")
+E                   RuntimeError: fulfillment/reservation invariant violated
+
+analyze\fixtures\injected\src\marketplace\db.py:324: RuntimeError
+__________________________ test_N05_legacy[timeout] ___________________________
+
+tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-42/test_N05_legacy_timeout_0')
+action = 'timeout'
+
+    @pytest.mark.parametrize("action",["agree","reject","timeout","complete"])
+    def test_N05_legacy(tmp_path,action):
+        m,clock,token,pid,rid=legacy(tmp_path,"待交易" if action=="complete" else "待确认")
+        if action=="timeout":
+            clock.advance(DAY_MS)
+>           assert m.bookings.expire_reservation(rid)
+E           assert False
+E            +  where False = expire_reservation(1)
+E            +    where expire_reservation = <marketplace.bookings.Bookings object at 0x00000209264EB920>.expire_reservation
+E            +      where <marketplace.bookings.Bookings object at 0x00000209264EB920> = <marketplace.app.Market object at 0x00000209264EA5D0>.bookings
+
+test\integration\test_revision.py:109: AssertionError
+______________________ test_N06_draft_delete[True-False] ______________________
+
+self = <marketplace.db.Store object at 0x00000209264E9AF0>
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+>               yield conn
+
+analyze\fixtures\injected\src\marketplace\db.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <sqlite3.Connection object at 0x0000020926443F10>
+user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
+item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
+now = 1788192000000
+
+    def operation(conn, user, item, now):
+        if item["state"] != P.DRAFT or item["submitted"]:
+            raise BusinessError("仅从未提交审核的草稿可以彻底删除")
+        audit(
+            conn,
+            user["id"],
+            "删除草稿",
+            product_id,
+            f"product:{product_id}",
+            {"product": item["state"]},
+            {"deleted": True},
+            now,
+        )
+>       conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+E       sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+analyze\fixtures\injected\src\marketplace\products.py:229: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209264EB110>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'rgdjiEW8HY1C_YGpum9Wzeg51R0tyaKI-591uUxA3Kk'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+edited = True, pictured = False
+
+    @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
+    def test_N06_draft_delete(env,edited,pictured):
+        e=env
+        item=e.m.products.create_draft(e.t["seller"],photos=[photo()] if pictured else [])
+        if edited:item=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="edited")
+        with e.m.store.connect() as c:
+            notices=c.execute("SELECT count(*) FROM business_notices WHERE product_id=?",(item["id"],)).fetchone()[0]
+            logs=c.execute("SELECT count(*) FROM audit_logs WHERE product_id=?",(item["id"],)).fetchone()[0]
+>       assert e.m.products.delete_draft(e.t["seller"],item["id"],item["version"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:232: in delete_draft
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:130: in execute
+    with self.store.transaction() as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <marketplace.db.Store object at 0x00000209264E9AF0>
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                yield conn
+                conn.commit()
+            except sqlite3.Error as exc:
+                conn.rollback()
+>               raise BusinessError("数据库操作失败，本次修改未保存，请稍后重试") from exc
+E               marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试
+
+analyze\fixtures\injected\src\marketplace\db.py:264: BusinessError
+______________________ test_N06_draft_delete[True-True] _______________________
+
+self = <marketplace.db.Store object at 0x00000209264E8E60>
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+>               yield conn
+
+analyze\fixtures\injected\src\marketplace\db.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = <sqlite3.Connection object at 0x00000209264424D0>
+user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
+item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
+now = 1788192000000
+
+    def operation(conn, user, item, now):
+        if item["state"] != P.DRAFT or item["submitted"]:
+            raise BusinessError("仅从未提交审核的草稿可以彻底删除")
+        audit(
+            conn,
+            user["id"],
+            "删除草稿",
+            product_id,
+            f"product:{product_id}",
+            {"product": item["state"]},
+            {"deleted": True},
+            now,
+        )
+>       conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+E       sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+analyze\fixtures\injected\src\marketplace\products.py:229: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209264EABA0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'bEM6jBVnJkYzw7jsaP5665uKon80K3JXGuXds6yZkZc'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+edited = True, pictured = True
+
+    @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
+    def test_N06_draft_delete(env,edited,pictured):
+        e=env
+        item=e.m.products.create_draft(e.t["seller"],photos=[photo()] if pictured else [])
+        if edited:item=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="edited")
+        with e.m.store.connect() as c:
+            notices=c.execute("SELECT count(*) FROM business_notices WHERE product_id=?",(item["id"],)).fetchone()[0]
+            logs=c.execute("SELECT count(*) FROM audit_logs WHERE product_id=?",(item["id"],)).fetchone()[0]
+>       assert e.m.products.delete_draft(e.t["seller"],item["id"],item["version"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:232: in delete_draft
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:130: in execute
+    with self.store.transaction() as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <marketplace.db.Store object at 0x00000209264E8E60>
+
+    @contextmanager
+    def transaction(self) -> Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                yield conn
+                conn.commit()
+            except sqlite3.Error as exc:
+                conn.rollback()
+>               raise BusinessError("数据库操作失败，本次修改未保存，请稍后重试") from exc
+E               marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试
+
+analyze\fixtures\injected\src\marketplace\db.py:264: BusinessError
+_______________________ test_N08_place_region_edit[22] ________________________
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209265DD700>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '9JzlQ3MAp9NrdDAARXv_i8X7TH2FZfavcvnixz5MKwQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+length = 22
+
+    @pytest.mark.parametrize("length",[22,40])
+    def test_N08_place_region_edit(env,length):
+        e=env
+        place=e.m.places.save(e.t["seller"],"","public point",city="甲"*length,district="乙"*length)
+        item=e.m.products.create_draft(e.t["seller"],meeting_place_id=place,handoff_method="仅面交")
+>       edited=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="changed")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:211: in edit_product
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:154: in execute
+    raise error
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyze\fixtures\injected\src\marketplace\products.py:151: in operation
+    extra = self.extra_fields(
+analyze\fixtures\injected\src\marketplace\products.py:325: in extra_fields
+    clean_text(region, "所在区域", 40, 0),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲 乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙', label = '所在区域'
+maximum = 40, minimum = 0
+
+    def clean_text(value: str, label: str, maximum: int, minimum: int = 1) -> str:
+        """Validate textual form input without silently truncating it."""
+        if not isinstance(value, str):
+            raise BusinessError(f"{label}必须是文本")
+        value = value.strip()
+        if not minimum <= len(value) <= maximum:
+>           raise BusinessError(f"{label}长度应为{minimum}至{maximum}个字符")
+E           marketplace.domain.BusinessError: 所在区域长度应为0至40个字符
+
+analyze\fixtures\injected\src\marketplace\domain.py:75: BusinessError
+_______________________ test_N08_place_region_edit[40] ________________________
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209265DF770>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'aTOladIgeUxxK419zwHoSxwk_gDjurt8ehOak3RNA0Y'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+length = 40
+
+    @pytest.mark.parametrize("length",[22,40])
+    def test_N08_place_region_edit(env,length):
+        e=env
+        place=e.m.places.save(e.t["seller"],"","public point",city="甲"*length,district="乙"*length)
+        item=e.m.products.create_draft(e.t["seller"],meeting_place_id=place,handoff_method="仅面交")
+>       edited=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="changed")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:211: in edit_product
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:154: in execute
+    raise error
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyze\fixtures\injected\src\marketplace\products.py:151: in operation
+    extra = self.extra_fields(
+analyze\fixtures\injected\src\marketplace\products.py:325: in extra_fields
+    clean_text(region, "所在区域", 40, 0),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲 乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙'
+label = '所在区域', maximum = 40, minimum = 0
+
+    def clean_text(value: str, label: str, maximum: int, minimum: int = 1) -> str:
+        """Validate textual form input without silently truncating it."""
+        if not isinstance(value, str):
+            raise BusinessError(f"{label}必须是文本")
+        value = value.strip()
+        if not minimum <= len(value) <= maximum:
+>           raise BusinessError(f"{label}长度应为{minimum}至{maximum}个字符")
+E           marketplace.domain.BusinessError: 所在区域长度应为0至40个字符
+
+analyze\fixtures\injected\src\marketplace\domain.py:75: BusinessError
+_____________________ test_I01_seven_module_postal_trade ______________________
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209265DDA60>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': '0Bb1BCwIWf3u5SED7ibTM3lvgTBG1dPLx7Yf4s0Tj64'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+
+    def test_I01_seven_module_postal_trade(env):
+        e = env
+        pid = publish(e)
+        assert (
+            e.m.queries.search(e.t["buyer"], keyword="正常 邮寄", region="北京市 海淀区")["total"] == 1
+        )
+        search = e.m.queries.search(e.t["buyer"])["items"][0]
+        assert not {"review_reason", "reviewer_id", "meeting_point", "phone"} & search.keys()
+        assert search["cover_thumbnail"]
+        booking = reserve(e, pid)
+        rid = booking["id"]
+        detail = assert_states(e, pid, rid, "已预约", "待确认", "待卖家确认")
+>       assert (
+            detail["goods_cents"] == 8820
+            and detail["freight_cents"] == 680
+            and detail["total_cents"] == 9500
+        )
+E       assert (8820 == 8820 and 0 == 680)
+
+test\integration\test_trade.py:105: AssertionError
+_____________ test_I03_timeout_boundary_keeps_legitimate_cleanup ______________
+
+env = namespace(m=<marketplace.app.Market object at 0x0000020926593C50>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'FY83I4V2VhMACLFLQ1NYF-cgIB-0qUNdZy_hcf5lzhk'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+
+    def test_I03_timeout_boundary_keeps_legitimate_cleanup(env):
+        e = env
+        pid = publish(e)
+        rid = reserve(e, pid)["id"]
+        e.clock.advance(DAY_MS - 1)
+        assert not e.m.bookings.expire_reservation(rid)
+        e.clock.advance(1)
+        v = version(e, pid)  # detail sweeps exactly-due expiry before returning.
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\integration\test_trade.py:200: Failed
+_________________ test_I04_failed_business_after_due_cleanup __________________
+
+env = namespace(m=<marketplace.app.Market object at 0x0000020926592900>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'XPbSE67NzQhdG316cOWYsvqUqfrKqO6JG4cQfAXSrKA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+
+    def test_I04_failed_business_after_due_cleanup(env):
+        e = env
+        pid = publish(e)
+        rid = reserve(e, pid)["id"]
+        old_v = version(e, pid)
+        e.clock.advance(DAY_MS)
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\integration\test_trade.py:221: Failed
+__________________ test_I05_freight_snapshot_matches_listing __________________
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209265936B0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'cvGHvrLUQGhsZwryYDJZu58PEJbDi2rsdQZ7oB897C4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+
+    def test_I05_freight_snapshot_matches_listing(env):
+        e = env
+        pid = publish(e)
+        rid = reserve(e, pid)["id"]
+        detail = e.m.delivery.detail(e.t["buyer"], rid)
+        assert detail["goods_cents"] == 8820
+>       assert detail["freight_cents"] == 680
+E       assert 0 == 680
+
+test\integration\test_trade.py:235: AssertionError
+______________________ test_I06_expiry_at_exact_deadline ______________________
+
+env = namespace(m=<marketplace.app.Market object at 0x00000209265939B0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'mLpbJntdvejSIJKSruhPwL3B2ElGVph-eqoHIateZb4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+
+    def test_I06_expiry_at_exact_deadline(env):
+        e = env
+        pid = publish(e)
+        rid = reserve(e, pid)["id"]
+        e.clock.advance(DAY_MS - 1)
+        assert not e.m.bookings.expire_reservation(rid)
+        e.clock.advance(1)
+>       assert e.m.bookings.expire_reservation(rid)
+E       AssertionError: assert False
+E        +  where False = expire_reservation(1)
+E        +    where expire_reservation = <marketplace.bookings.Bookings object at 0x00000209265DDDC0>.expire_reservation
+E        +      where <marketplace.bookings.Bookings object at 0x00000209265DDDC0> = <marketplace.app.Market object at 0x00000209265939B0>.bookings
+E        +        where <marketplace.app.Market object at 0x00000209265939B0> = namespace(m=<marketplace.app.Market object at 0x00000209265939B0>, clock=<marketplace.domain.ManualClock object at 0x0000020926591FA0>, t={'seller': 'FQIrf8q7IgwQkd-iEpWLMP2JXQ_uQxrQp5ueqMDTHk0', 'buyer': 'GN4Dpfib350FHzsX5e98yRk6sSTR4mp33yG_uEX2SQ8', 'outsider': 'IMaFyRywZHMR9J5wQVO57B4OYqKuODergzKvSp9k_LA', 'admin': 'mLpbJntdvejSIJKSruhPwL3B2ElGVph-eqoHIateZb4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+
+test\integration\test_trade.py:247: AssertionError
+- generated xml file: E:\软件工程实验\_lab4_revision_20261208\test\results\injected.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                                                       Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------------------------------------------
+analyze\fixtures\injected\src\marketplace\__init__.py          1      0      0      0   100%
+analyze\fixtures\injected\src\marketplace\__main__.py         54     54     16      0     0%
+analyze\fixtures\injected\src\marketplace\accounts.py         70     50     14      1    25%
+analyze\fixtures\injected\src\marketplace\addresses.py        55     18     16      8    63%
+analyze\fixtures\injected\src\marketplace\app.py              38      0      2      0   100%
+analyze\fixtures\injected\src\marketplace\auth.py             84     16     18      8    76%
+analyze\fixtures\injected\src\marketplace\base.py             88      6     30      2    92%
+analyze\fixtures\injected\src\marketplace\bookings.py        119     33     42     11    69%
+analyze\fixtures\injected\src\marketplace\contracts.py         2      2      0      0     0%
+analyze\fixtures\injected\src\marketplace\db.py              149     22     50     12    83%
+analyze\fixtures\injected\src\marketplace\delivery.py        298     91    112     31    66%
+analyze\fixtures\injected\src\marketplace\domain.py           95     16     26      4    80%
+analyze\fixtures\injected\src\marketplace\handoff.py          72     58     22      1    16%
+analyze\fixtures\injected\src\marketplace\media.py            43     10     14      5    70%
+analyze\fixtures\injected\src\marketplace\messaging.py        82     66     24      0    17%
+analyze\fixtures\injected\src\marketplace\migration4.py       19      0      8      0   100%
+analyze\fixtures\injected\src\marketplace\migration5.py       15      0      8      0   100%
+analyze\fixtures\injected\src\marketplace\places.py           34     11      6      3    65%
+analyze\fixtures\injected\src\marketplace\products.py        183     70     56     17    55%
+analyze\fixtures\injected\src\marketplace\queries.py         199    109     70     16    43%
+analyze\fixtures\injected\src\marketplace\reports.py          81     69     34      0    10%
+analyze\fixtures\injected\src\marketplace\reviews.py          64     47     18      2    23%
+analyze\fixtures\injected\src\marketplace\social.py           60     48     14      0    16%
+analyze\fixtures\injected\src\marketplace\ui.py              776    776    178      0     0%
+analyze\fixtures\injected\src\marketplace\ui_delivery.py     204    204     72      0     0%
+analyze\fixtures\injected\src\marketplace\ui_extras.py       160    160     18      0     0%
+analyze\fixtures\injected\src\marketplace\ui_features.py     249    249     48      0     0%
+analyze\fixtures\injected\src\marketplace\ui_setup.py         61     61      4      0     0%
+analyze\fixtures\injected\src\marketplace\ui_theme.py         44     44     12      0     0%
+analyze\fixtures\injected\src\marketplace\ui_widgets.py      147    147     30      0     0%
+--------------------------------------------------------------------------------------------
+TOTAL                                                       3546   2437    962    121    31%
+Coverage XML written to file test/coverage/injected.xml
+Coverage JSON written to file test/coverage/injected.json
+=========================== short test summary info ===========================
+FAILED test/unit/test_amount.py::test_rejected_amount[U-19-empty] - NameError...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-20-text] - NameError:...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-21-nan] - NameError: ...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-22-infinity] - NameEr...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow]
+FAILED test/unit/test_amount.py::test_rejected_amount[U-25-none] - NameError:...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-26-bool] - NameError:...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-30-snan] - NameError:...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-31-list] - NameError:...
+FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
+FAILED test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction]
+FAILED test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision
+FAILED test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision
+FAILED test/integration/test_revision.py::test_N05_legacy[agree] - RuntimeErr...
+FAILED test/integration/test_revision.py::test_N05_legacy[timeout] - assert F...
+FAILED test/integration/test_revision.py::test_N06_draft_delete[True-False]
+FAILED test/integration/test_revision.py::test_N06_draft_delete[True-True] - ...
+FAILED test/integration/test_revision.py::test_N08_place_region_edit[22] - ma...
+FAILED test/integration/test_revision.py::test_N08_place_region_edit[40] - ma...
+FAILED test/integration/test_trade.py::test_I01_seven_module_postal_trade - a...
+FAILED test/integration/test_trade.py::test_I03_timeout_boundary_keeps_legitimate_cleanup
+FAILED test/integration/test_trade.py::test_I04_failed_business_after_due_cleanup
+FAILED test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing
+FAILED test/integration/test_trade.py::test_I06_expiry_at_exact_deadline - As...
+================ 24 failed, 35 passed, 2 deselected in 19.50s =================

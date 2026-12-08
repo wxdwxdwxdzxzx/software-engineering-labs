@@ -5,6 +5,7 @@ import os
 import subprocess
 import sys
 import threading
+import time
 
 import pytest
 from marketplace.app import Market
@@ -39,19 +40,45 @@ def test_N02_independent_processes(tmp_path):
 from pathlib import Path
 sys.path.insert(0,sys.argv[1])
 from marketplace.app import Market
-while not Path(sys.argv[3]).exists(): time.sleep(.01)
+Path(sys.argv[4]).touch()
+deadline=time.monotonic()+45
+while not Path(sys.argv[3]).exists():
+    if time.monotonic()>=deadline: raise TimeoutError('parent did not release gate')
+    time.sleep(.01)
 m=Market(sys.argv[2])
 assert m.health_check()=='ok'
 """
     import marketplace
     gate=tmp_path/"go"
-    processes=[subprocess.Popen([sys.executable,"-c",code,
-        str(Path(marketplace.__file__).parents[1]),str(tmp_path/"process.sqlite"),str(gate)],
-        stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,"PYTHONUTF8":"1"}) for _ in range(4)]
-    gate.touch()
-    for process in processes:
-        out,err=process.communicate(timeout=60)
-        assert process.returncode==0,(out,err)
+    processes=[]
+    ready=[tmp_path/f"ready-{i}" for i in range(4)]
+    try:
+        for marker in ready:
+            processes.append(subprocess.Popen([sys.executable,"-c",code,
+                str(Path(marketplace.__file__).parents[1]),str(tmp_path/"process.sqlite"),str(gate),str(marker)],
+                stdout=subprocess.PIPE,stderr=subprocess.PIPE,env={**os.environ,"PYTHONUTF8":"1"}))
+        deadline=time.monotonic()+30
+        while not all(marker.exists() for marker in ready):
+            assert all(p.poll() is None for p in processes), 'child exited before all processes were ready'
+            if time.monotonic()>=deadline: raise TimeoutError('not all four processes became ready')
+            time.sleep(.01)
+        gate.touch()
+        deadline=time.monotonic()+60
+        for process in processes:
+            out,err=process.communicate(timeout=max(.01,deadline-time.monotonic()))
+            assert process.returncode==0,(out,err)
+    finally:
+        # Stop every child even if creation, readiness or communicate failed.
+        for process in processes:
+            if process.poll() is None: process.terminate()
+        for process in processes:
+            try: process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+            finally:
+                for pipe in (process.stdout,process.stderr):
+                    if pipe is not None: pipe.close()
     check_store(Market(tmp_path/"process.sqlite").store)
 
 

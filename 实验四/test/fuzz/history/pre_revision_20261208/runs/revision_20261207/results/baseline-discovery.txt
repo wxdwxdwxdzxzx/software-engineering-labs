@@ -1,0 +1,42 @@
+
+ === Uncaught Python exception: ===
+AssertionError: accepted fractional cent after rounding
+Traceback (most recent call last):
+  File "/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/test/fuzz/fuzz_amount.py", line 34, in TestOneInput
+    assert Decimal(value) / 100 == Decimal(text), "accepted fractional cent after rounding"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: accepted fractional cent after rounding
+
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 241220020
+INFO:        3 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-n_02rg4m/corpus
+INFO: seed corpus: files: 3 min: 1b max: 31b total: 37b rss: 43Mb
+#4	INITED cov: 16 ft: 16 corp: 1/1b exec/s: 0 rss: 43Mb
+#10	NEW    cov: 18 ft: 18 corp: 2/2b lim: 4 exec/s: 0 rss: 43Mb L: 1/1 MS: 1 ChangeBinInt-
+#55	NEW    cov: 20 ft: 20 corp: 3/5b lim: 4 exec/s: 0 rss: 43Mb L: 3/3 MS: 5 ChangeASCIIInt-CrossOver-CrossOver-ChangeASCIIInt-ChangeBinInt-
+#91	REDUCE cov: 20 ft: 20 corp: 3/4b lim: 4 exec/s: 0 rss: 43Mb L: 2/2 MS: 1 EraseBytes-
+#7244	NEW    cov: 21 ft: 21 corp: 4/49b lim: 74 exec/s: 0 rss: 43Mb L: 45/45 MS: 3 ShuffleBytes-ShuffleBytes-InsertRepeatedBytes-
+#7380	REDUCE cov: 21 ft: 21 corp: 4/28b lim: 74 exec/s: 0 rss: 43Mb L: 24/24 MS: 1 EraseBytes-
+#7413	REDUCE cov: 22 ft: 22 corp: 5/54b lim: 74 exec/s: 0 rss: 43Mb L: 26/26 MS: 3 CrossOver-ShuffleBytes-InsertByte-
+#7449	REDUCE cov: 22 ft: 22 corp: 5/42b lim: 74 exec/s: 0 rss: 43Mb L: 12/26 MS: 1 EraseBytes-
+#7545	REDUCE cov: 22 ft: 22 corp: 5/29b lim: 74 exec/s: 0 rss: 43Mb L: 13/13 MS: 1 EraseBytes-
+#7641	REDUCE cov: 22 ft: 22 corp: 5/26b lim: 74 exec/s: 0 rss: 43Mb L: 9/13 MS: 1 EraseBytes-
+#7662	REDUCE cov: 22 ft: 22 corp: 5/25b lim: 74 exec/s: 0 rss: 43Mb L: 8/13 MS: 1 EraseBytes-
+#7673	REDUCE cov: 22 ft: 22 corp: 5/21b lim: 74 exec/s: 0 rss: 43Mb L: 9/9 MS: 1 EraseBytes-
+#7860	REDUCE cov: 22 ft: 22 corp: 5/17b lim: 74 exec/s: 0 rss: 43Mb L: 5/8 MS: 2 ChangeByte-EraseBytes-
+#8132	REDUCE cov: 22 ft: 22 corp: 5/16b lim: 74 exec/s: 0 rss: 43Mb L: 7/7 MS: 2 ChangeASCIIInt-EraseBytes-
+#8639	REDUCE cov: 22 ft: 22 corp: 5/15b lim: 74 exec/s: 0 rss: 43Mb L: 4/7 MS: 2 ShuffleBytes-EraseBytes-
+==2399== ERROR: libFuzzer: fuzz target exited
+SUMMARY: libFuzzer: fuzz target exited
+MS: 1 InsertRepeatedBytes-; base unit: 3a324c8590637724a7acf2361ee4da95e9b49ed1
+0x2e,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x39,0x31,0x31,0x31,
+.99999999999999999999999999999111
+artifact_prefix='/home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-n_02rg4m/discovery/'; Test unit written to /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/baseline-n_02rg4m/discovery/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a
+Base64: Ljk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5OTk5MTEx

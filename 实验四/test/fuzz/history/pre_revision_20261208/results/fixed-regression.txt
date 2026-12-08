@@ -1,0 +1,35 @@
+INFO: Instrumenting marketplace
+INFO: Instrumenting marketplace.domain
+INFO: Instrumenting datetime
+INFO: Using built-in libfuzzer
+WARNING: Failed to find function "__sanitizer_acquire_crash_state".
+WARNING: Failed to find function "__sanitizer_print_stack_trace".
+WARNING: Failed to find function "__sanitizer_set_death_callback".
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 241220020
+INFO:        4 files found in /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/.local/fuzz-work/fixed-b0wkpjb7
+INFO: seed corpus: files: 4 min: 1b max: 33b total: 70b rss: 43Mb
+#5	INITED cov: 21 ft: 21 corp: 2/34b exec/s: 0 rss: 43Mb
+#7	NEW    cov: 22 ft: 22 corp: 3/37b lim: 33 exec/s: 0 rss: 43Mb L: 3/33 MS: 2 InsertByte-InsertByte-
+#10	NEW    cov: 23 ft: 23 corp: 4/57b lim: 33 exec/s: 0 rss: 43Mb L: 20/33 MS: 3 CrossOver-ChangeBinInt-EraseBytes-
+#56	REDUCE cov: 23 ft: 23 corp: 4/56b lim: 33 exec/s: 0 rss: 43Mb L: 2/33 MS: 1 EraseBytes-
+#63	REDUCE cov: 23 ft: 23 corp: 4/53b lim: 33 exec/s: 0 rss: 43Mb L: 17/33 MS: 2 ChangeBit-EraseBytes-
+#65	REDUCE cov: 23 ft: 23 corp: 4/39b lim: 33 exec/s: 0 rss: 43Mb L: 19/19 MS: 2 CopyPart-EraseBytes-
+#87	REDUCE cov: 23 ft: 23 corp: 4/34b lim: 33 exec/s: 0 rss: 43Mb L: 14/17 MS: 2 ChangeBinInt-EraseBytes-
+#129	REDUCE cov: 23 ft: 23 corp: 4/24b lim: 33 exec/s: 0 rss: 43Mb L: 4/17 MS: 2 ChangeBinInt-CrossOver-
+#216	REDUCE cov: 24 ft: 24 corp: 5/27b lim: 33 exec/s: 0 rss: 43Mb L: 3/17 MS: 2 EraseBytes-InsertByte-
+#448	REDUCE cov: 24 ft: 24 corp: 5/24b lim: 33 exec/s: 0 rss: 43Mb L: 14/14 MS: 2 ChangeASCIIInt-EraseBytes-
+#734	REDUCE cov: 24 ft: 24 corp: 5/17b lim: 33 exec/s: 0 rss: 43Mb L: 7/7 MS: 1 EraseBytes-
+#766	REDUCE cov: 24 ft: 24 corp: 5/16b lim: 33 exec/s: 0 rss: 43Mb L: 1/7 MS: 2 ChangeBinInt-EraseBytes-
+#957	REDUCE cov: 24 ft: 24 corp: 5/15b lim: 33 exec/s: 0 rss: 43Mb L: 2/7 MS: 1 EraseBytes-
+#28644	REDUCE cov: 25 ft: 25 corp: 6/24b lim: 128 exec/s: 0 rss: 43Mb L: 9/9 MS: 2 InsertByte-InsertByte-
+#28666	REDUCE cov: 25 ft: 25 corp: 6/22b lim: 128 exec/s: 0 rss: 43Mb L: 7/7 MS: 2 ChangeASCIIInt-EraseBytes-
+#29712	REDUCE cov: 25 ft: 25 corp: 6/21b lim: 128 exec/s: 0 rss: 43Mb L: 6/7 MS: 1 EraseBytes-
+#29933	REDUCE cov: 25 ft: 25 corp: 6/20b lim: 128 exec/s: 0 rss: 43Mb L: 5/7 MS: 1 EraseBytes-
+#29949	REDUCE cov: 25 ft: 25 corp: 6/19b lim: 128 exec/s: 0 rss: 43Mb L: 4/7 MS: 1 EraseBytes-
+#53212	REDUCE cov: 25 ft: 25 corp: 6/18b lim: 128 exec/s: 0 rss: 43Mb L: 6/6 MS: 3 EraseBytes-InsertByte-EraseBytes-
+#53394	REDUCE cov: 25 ft: 25 corp: 6/17b lim: 128 exec/s: 0 rss: 43Mb L: 5/5 MS: 2 ShuffleBytes-EraseBytes-
+#53520	REDUCE cov: 25 ft: 25 corp: 6/16b lim: 128 exec/s: 0 rss: 43Mb L: 4/4 MS: 1 EraseBytes-
+#53602	REDUCE cov: 25 ft: 25 corp: 6/15b lim: 128 exec/s: 0 rss: 43Mb L: 3/4 MS: 2 CrossOver-EraseBytes-
+#100000	DONE   cov: 25 ft: 25 corp: 6/15b lim: 128 exec/s: 0 rss: 43Mb
+Done 100000 runs in 0 second(s)

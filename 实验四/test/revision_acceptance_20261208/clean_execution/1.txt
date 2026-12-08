@@ -1,0 +1,1 @@
+Rebuilt snapshot and verified 35 file hashes: E:\软件工程实验\_lab4_revision_20261208\clean_validation_20261208\rebuilt

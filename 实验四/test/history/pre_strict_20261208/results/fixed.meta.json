@@ -1,0 +1,22 @@
+{
+  "snapshot": "fixed",
+  "target": "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_revision_20261208\\project",
+  "command": [
+    "E:\\\u8f6f\u4ef6\u5de5\u7a0b\u5b9e\u9a8c\\_lab4_env\\Scripts\\python.exe",
+    "-m",
+    "pytest",
+    "test/unit",
+    "test/integration",
+    "-v",
+    "--junitxml=test/results/fixed.xml",
+    "--cov=marketplace",
+    "--cov-branch",
+    "--cov-report=json:test/coverage/fixed.json",
+    "--cov-report=xml:test/coverage/fixed.xml",
+    "--cov-report=term"
+  ],
+  "exit_code": 0,
+  "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
+  "pytest": "9.2.0",
+  "coverage": "7.18.0"
+}

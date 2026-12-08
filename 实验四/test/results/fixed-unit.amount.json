@@ -5,7 +5,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-01-integer]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1",
@@ -31,7 +31,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-02-one-decimal]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "12.3",
@@ -57,7 +57,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-03-two-decimals]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "12.34",
@@ -83,7 +83,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-04-minimum]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0.01",
@@ -109,7 +109,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-05-maximum]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "999999.99",
@@ -135,7 +135,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-06-spaces]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": " 12.34 ",
@@ -161,7 +161,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-07-scientific]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1e2",
@@ -187,7 +187,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-08-zero-allowed]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0",
@@ -213,7 +213,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-09-trailing-zero]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.230",
@@ -239,7 +239,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-10-length128]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
@@ -265,7 +265,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-11-integer-type]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": 12,
@@ -291,7 +291,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-12-zero-trailing]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0.000",
@@ -317,7 +317,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-13-exact-long]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.00000000000000000000000000000",
@@ -343,7 +343,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_accepted_amount[U-14-negative-zero]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "-0",
@@ -369,7 +369,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-15-zero-rejected]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0",
@@ -397,7 +397,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-16-negative]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "-1",
@@ -425,7 +425,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-17-over-limit]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1000000",
@@ -453,7 +453,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-18-third-decimal]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.231",
@@ -481,7 +481,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-19-empty]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "",
@@ -509,7 +509,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-20-text]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "abc",
@@ -537,7 +537,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-21-nan]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "NaN",
@@ -565,7 +565,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-22-infinity]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "Infinity",
@@ -593,7 +593,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1e999999999999999999999",
@@ -621,7 +621,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-24-length129]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
@@ -649,7 +649,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-25-none]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": null,
@@ -677,7 +677,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-26-bool]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": true,
@@ -705,7 +705,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-27-below-minimum]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0.001",
@@ -733,7 +733,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-28-fraction-cent]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "0.001",
@@ -761,7 +761,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-29-tiny]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1e-999999",
@@ -789,7 +789,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-30-snan]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "sNaN",
@@ -817,7 +817,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-31-list]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": [],
@@ -845,7 +845,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.00000000000000000000000000001",
@@ -873,7 +873,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.23000000000000000000000000001",
@@ -901,7 +901,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-34-overlong-leading-zero]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001",
@@ -929,7 +929,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_rejected_amount[U-35-negative-allowed-zero]",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "-0.01",
@@ -957,7 +957,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "999999.99",
@@ -984,7 +984,7 @@
     {
       "snapshot": "fixed",
       "test_id": "test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision",
-      "source": "E:\\软件工程实验\\_lab4_revision_20261208\\project\\src\\marketplace\\domain.py",
+      "source": "E:\\软件工程实验\\_lab4_strict_20261208\\project\\src\\marketplace\\domain.py",
       "calls": [
         {
           "input": "1.00000000000000000000000000001",

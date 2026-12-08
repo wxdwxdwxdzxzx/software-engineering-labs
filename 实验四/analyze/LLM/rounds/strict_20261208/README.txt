@@ -1,0 +1,1 @@
+将 prompt.txt 与 snapshot_B 源码一并提交给独立模型。源码包包含完整业务模块；入口为 python -m marketplace，依赖 Python 3.12 与 Pillow。所有运行仅使用临时数据库。此包不包含其他工具的结论、补丁或候选缺陷清单。原始分析与本次新提问分别归档。

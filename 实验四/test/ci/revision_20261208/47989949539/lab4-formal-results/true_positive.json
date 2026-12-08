@@ -1,0 +1,56 @@
+{
+  "INJ-02": {
+    "target": "A",
+    "finding": "Postal paid freight is saved as zero",
+    "snapshot": "injected",
+    "solver": "runs/ci_20261208/injected_freight.stderr.txt",
+    "replay": "runs/ci_20261208/counterexample_replay.json",
+    "regression": "I05",
+    "classification": "true_positive",
+    "id": "E-TP-01",
+    "tool": "ESBMC",
+    "rule_id": "freight",
+    "origin": "injected",
+    "defect_id": "INJ-02",
+    "CWE": null,
+    "name": "Postal paid freight is saved as zero",
+    "File": "src/marketplace/delivery.py",
+    "Line": 44,
+    "At": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+    "source_sha256": "6073316dcd47706fc0250d1edfea6e73ca184519bcb908d5fc326349e3b64b50",
+    "reason": "Source-derived property violation confirmed by isolated real-service replay.",
+    "evidence": [
+      "runs/ci_20261208/injected_freight.stderr.txt",
+      "runs/ci_20261208/counterexample_replay.json",
+      "test/results/repairs-injected.xml"
+    ],
+    "fix_status": "fixed"
+  },
+  "INJ-03": {
+    "target": "B",
+    "finding": "Waiting reservation remains active at its deadline",
+    "snapshot": "injected",
+    "solver": "runs/ci_20261208/injected_expiry.stderr.txt",
+    "replay": "runs/ci_20261208/counterexample_replay.json",
+    "regression": "I06",
+    "classification": "true_positive",
+    "id": "E-TP-02",
+    "tool": "ESBMC",
+    "rule_id": "expiry",
+    "origin": "injected",
+    "defect_id": "INJ-03",
+    "CWE": null,
+    "name": "Waiting reservation remains active at its deadline",
+    "File": "src/marketplace/base.py",
+    "Line": 86,
+    "At": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] < now:\n            if only_id is not None and current[\"id\"] != only_id:\n                return False\n            self.change(conn, \"SYSTEM\", \"预约超时取消\", item, P.PUBLISHED, now, current, R.TIMEOUT)\n            assert_consistent(conn, item[\"id\"])\n            return True",
+    "source_sha256": "c6c87037c36b2676168896ce3d8eb5f9d6837c4838cf3cc0dc2fec6726b23945",
+    "reason": "Source-derived property violation confirmed by isolated real-service replay.",
+    "evidence": [
+      "runs/ci_20261208/injected_expiry.stderr.txt",
+      "runs/ci_20261208/counterexample_replay.json",
+      "test/results/repairs-injected.xml"
+    ],
+    "fix_status": "fixed"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "versions": {
+    "baseline": {
+      "freight": {
+        "file": "src/marketplace/delivery.py",
+        "function": "prepare_order",
+        "source_sha256": "84af64998c226781dff7357cf273c489a208be59edac7083803859e5fd938dea",
+        "line": 44,
+        "source": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and not item[\"free_shipping\"] else 0",
+        "projection": "freight_cents if is_postal and (not free_shipping) else 0",
+        "model": {
+          "path": "models/baseline_freight.py",
+          "sha256": "e3ad33840df411767d09e14547257f1663d7eaea7cae1e869d527a4940c96e8b",
+          "assertions": [
+            {
+              "line": 12,
+              "expression": "assert actual >= 0"
+            },
+            {
+              "line": 14,
+              "expression": "assert actual == freight_cents"
+            },
+            {
+              "line": 16,
+              "expression": "assert actual == 0"
+            }
+          ]
+        }
+      },
+      "expiry": {
+        "file": "src/marketplace/base.py",
+        "function": "Service._expire",
+        "source_sha256": "e464c201dc6cde29f712e070c428fcd5f91ed6124dffc847910876a12240908c",
+        "line": 86,
+        "source": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] <= now:\n            if only_id is not None and current[\"id\"] != only_id:\n                return False\n            self.change(conn, \"SYSTEM\", \"预约超时取消\", item, P.PUBLISHED, now, current, R.TIMEOUT)\n            assert_consistent(conn, item[\"id\"])\n            return True",
+        "projection": "has_current and state_code == 0 and (deadline <= now)",
+        "only_id_source": "only_id is not None and current['id'] != only_id",
+        "only_id_projection": "only_id != 0 and current_id != only_id",
+        "model": {
+          "path": "models/baseline_expiry.py",
+          "sha256": "813fcab93a6e471c75199f4ca866323a7c7a191c642171c262ffc03cd5217f27",
+          "assertions": [
+            {
+              "line": 24,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 26,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 28,
+              "expression": "assert expired"
+            }
+          ]
+        }
+      }
+    },
+    "injected": {
+      "freight": {
+        "file": "src/marketplace/delivery.py",
+        "function": "prepare_order",
+        "source_sha256": "6073316dcd47706fc0250d1edfea6e73ca184519bcb908d5fc326349e3b64b50",
+        "line": 44,
+        "source": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and item[\"free_shipping\"] else 0",
+        "projection": "freight_cents if is_postal and free_shipping else 0",
+        "model": {
+          "path": "models/injected_freight.py",
+          "sha256": "9ca7324745e164bf42833323867c6ec6a55878d00a11de42a6fbd1c67286cbe5",
+          "assertions": [
+            {
+              "line": 12,
+              "expression": "assert actual >= 0"
+            },
+            {
+              "line": 14,
+              "expression": "assert actual == freight_cents"
+            },
+            {
+              "line": 16,
+              "expression": "assert actual == 0"
+            }
+          ]
+        }
+      },
+      "expiry": {
+        "file": "src/marketplace/base.py",
+        "function": "Service._expire",
+        "source_sha256": "c6c87037c36b2676168896ce3d8eb5f9d6837c4838cf3cc0dc2fec6726b23945",
+        "line": 86,
+        "source": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] < now:\n            if only_id is not None and current[\"id\"] != only_id:\n                return False\n            self.change(conn, \"SYSTEM\", \"预约超时取消\", item, P.PUBLISHED, now, current, R.TIMEOUT)\n            assert_consistent(conn, item[\"id\"])\n            return True",
+        "projection": "has_current and state_code == 0 and (deadline < now)",
+        "only_id_source": "only_id is not None and current['id'] != only_id",
+        "only_id_projection": "only_id != 0 and current_id != only_id",
+        "model": {
+          "path": "models/injected_expiry.py",
+          "sha256": "bc10655a5af2a117d58dda6ac8861ad2a5177e7fa360ef089585013120ca4f67",
+          "assertions": [
+            {
+              "line": 24,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 26,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 28,
+              "expression": "assert expired"
+            }
+          ]
+        }
+      }
+    },
+    "fixed": {
+      "freight": {
+        "file": "src/marketplace/delivery.py",
+        "function": "prepare_order",
+        "source_sha256": "84af64998c226781dff7357cf273c489a208be59edac7083803859e5fd938dea",
+        "line": 44,
+        "source": "freight = item[\"freight_cents\"] if mode == \"邮寄\" and not item[\"free_shipping\"] else 0",
+        "projection": "freight_cents if is_postal and (not free_shipping) else 0",
+        "model": {
+          "path": "models/fixed_freight.py",
+          "sha256": "e3ad33840df411767d09e14547257f1663d7eaea7cae1e869d527a4940c96e8b",
+          "assertions": [
+            {
+              "line": 12,
+              "expression": "assert actual >= 0"
+            },
+            {
+              "line": 14,
+              "expression": "assert actual == freight_cents"
+            },
+            {
+              "line": 16,
+              "expression": "assert actual == 0"
+            }
+          ]
+        }
+      },
+      "expiry": {
+        "file": "src/marketplace/base.py",
+        "function": "Service._expire",
+        "source_sha256": "e464c201dc6cde29f712e070c428fcd5f91ed6124dffc847910876a12240908c",
+        "line": 86,
+        "source": "if current and current[\"state\"] == R.WAITING and current[\"deadline\"] <= now:\n            if only_id is not None and current[\"id\"] != only_id:\n                return False\n            self.change(conn, \"SYSTEM\", \"预约超时取消\", item, P.PUBLISHED, now, current, R.TIMEOUT)\n            assert_consistent(conn, item[\"id\"])\n            return True",
+        "projection": "has_current and state_code == 0 and (deadline <= now)",
+        "only_id_source": "only_id is not None and current['id'] != only_id",
+        "only_id_projection": "only_id != 0 and current_id != only_id",
+        "model": {
+          "path": "models/fixed_expiry.py",
+          "sha256": "813fcab93a6e471c75199f4ca866323a7c7a191c642171c262ffc03cd5217f27",
+          "assertions": [
+            {
+              "line": 24,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 26,
+              "expression": "assert not expired"
+            },
+            {
+              "line": 28,
+              "expression": "assert expired"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "reachability": {
+    "A_postal_paid": {
+      "goal": "is_postal and not free_shipping and freight_cents > 0",
+      "model": {
+        "path": "models/reach_A_postal_paid.py",
+        "sha256": "213fdc0686930b88b985e4c269d7d4a01b1ac39dcf025814c5150c2bda392f09",
+        "assertions": []
+      }
+    },
+    "A_postal_free": {
+      "goal": "is_postal and free_shipping",
+      "model": {
+        "path": "models/reach_A_postal_free.py",
+        "sha256": "118ef338fcb7e074272fa6ec3beb2ecc1dab8d42667ddc491851070b4b3a8ab9",
+        "assertions": []
+      }
+    },
+    "A_face_to_face": {
+      "goal": "not is_postal",
+      "model": {
+        "path": "models/reach_A_face_to_face.py",
+        "sha256": "0e677e1c7e46f2ab7ac53307d7c14c9cd62b631a166c8f1a41afbde943a3df9c",
+        "assertions": []
+      }
+    },
+    "A_zero_fee": {
+      "goal": "freight_cents == 0",
+      "model": {
+        "path": "models/reach_A_zero_fee.py",
+        "sha256": "b6523dcf209a537bc37dbf82c21c1d873ca0ee3174435f1180fc1fa3a10001ea",
+        "assertions": []
+      }
+    },
+    "B_before": {
+      "goal": "has_current and state_code == 0 and only_id == current_id and now < deadline",
+      "model": {
+        "path": "models/reach_B_before.py",
+        "sha256": "a679839bfe12da2287daee5e18c3e82bf9da2d28dc3813eeeb289938b61b8e71",
+        "assertions": []
+      }
+    },
+    "B_equal": {
+      "goal": "has_current and state_code == 0 and only_id == current_id and now == deadline",
+      "model": {
+        "path": "models/reach_B_equal.py",
+        "sha256": "dbfe75f15acd916c5e3de9df5fdfa9ce90928424ddd3fe57dc487a9ee366a48a",
+        "assertions": []
+      }
+    },
+    "B_after": {
+      "goal": "has_current and state_code == 0 and only_id == current_id and now > deadline",
+      "model": {
+        "path": "models/reach_B_after.py",
+        "sha256": "accd6f130dd65eae0720dde2eb8f2f0f2d534cd575837a76690fa7d1be085164",
+        "assertions": []
+      }
+    },
+    "B_other_state": {
+      "goal": "has_current and state_code != 0",
+      "model": {
+        "path": "models/reach_B_other_state.py",
+        "sha256": "75e6a43a1ece85237e827727dc8ca338b88eae4e81e3386e5f0aa5305b2608f2",
+        "assertions": []
+      }
+    },
+    "B_no_current": {
+      "goal": "not has_current",
+      "model": {
+        "path": "models/reach_B_no_current.py",
+        "sha256": "90b2abb9bda5dd63dd235b4cc548ba061e69b29aeae422d555bd61ec2b3cbc4f",
+        "assertions": []
+      }
+    },
+    "B_only_id_mismatch": {
+      "goal": "has_current and state_code == 0 and only_id != 0 and only_id != current_id",
+      "model": {
+        "path": "models/reach_B_only_id_mismatch.py",
+        "sha256": "d1891194a95e71199a75fa0afb598b592cb45a027bf7056486680881ca39ec85",
+        "assertions": []
+      }
+    }
+  },
+  "domains": {
+    "freight": {
+      "mode_code": {
+        "0": "面交",
+        "1": "邮寄"
+      },
+      "free_flag": [
+        0,
+        1
+      ],
+      "freight_cents": [
+        0,
+        99999999
+      ]
+    },
+    "expiry": {
+      "current_flag": [
+        0,
+        1
+      ],
+      "state_code": {
+        "0": "待确认",
+        "1..5": "其他五种预约状态"
+      },
+      "current_id": [
+        1,
+        1000000
+      ],
+      "only_id": [
+        0,
+        1000000
+      ],
+      "only_id_zero": "None sentinel",
+      "created_at": [
+        0,
+        4102358400000
+      ],
+      "deadline": "created_at + 86400000",
+      "now": [
+        0,
+        4102444800000
+      ]
+    }
+  },
+  "abstractions": [
+    "运费模型从验证通过的 prepare_order 计算点开始，地址读取与方式校验已完成；整数分保持原义。",
+    "expiry 只投影本次调用是否执行 change 并返回 True；SQLite、审计、通知和一致性断言由服务回放补充检查。",
+    "current_flag 表示当前有效预约存在；状态枚举按相等关系映射，only_id=0 仅表示原 None。",
+    "所有符号整数限制在上述非负范围，deadline 加法在64位内，不排除 now==deadline。"
+  ],
+  "boundary": "局部、有限整数域内的无循环路径验证；不是 GUI、并发或整个数据库系统的证明。"
+}

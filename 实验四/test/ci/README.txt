@@ -1,0 +1,2 @@
+当前截图、run.json及remote_artifacts同属运行47825028877，提交064c9f2d9154fd7edd18f283ee5947834dc11c07。
+旧截图和旧运行已归档history，未用于当前报告。

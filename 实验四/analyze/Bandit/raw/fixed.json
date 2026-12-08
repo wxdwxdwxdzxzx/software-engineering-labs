@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-07T09:58:03Z",
+  "generated_at": "2026-12-08T04:46:23Z",
   "metrics": {
     "_totals": {
       "CONFIDENCE.HIGH": 0,
@@ -11,7 +11,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 17,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 6665,
+      "loc": 6707,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -115,7 +115,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 265,
+      "loc": 270,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -141,7 +141,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 0,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 308,
+      "loc": 309,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -258,7 +258,7 @@
       "SEVERITY.LOW": 0,
       "SEVERITY.MEDIUM": 1,
       "SEVERITY.UNDEFINED": 0,
-      "loc": 428,
+      "loc": 429,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -311,6 +311,19 @@
       "SEVERITY.MEDIUM": 1,
       "SEVERITY.UNDEFINED": 0,
       "loc": 113,
+      "nosec": 0,
+      "skipped_tests": 0
+    },
+    "src/marketplace\\startup_lock.py": {
+      "CONFIDENCE.HIGH": 0,
+      "CONFIDENCE.LOW": 0,
+      "CONFIDENCE.MEDIUM": 0,
+      "CONFIDENCE.UNDEFINED": 0,
+      "SEVERITY.HIGH": 0,
+      "SEVERITY.LOW": 0,
+      "SEVERITY.MEDIUM": 0,
+      "SEVERITY.UNDEFINED": 0,
+      "loc": 35,
       "nosec": 0,
       "skipped_tests": 0
     },
@@ -469,7 +482,7 @@
       "test_name": "hardcoded_sql_expressions"
     },
     {
-      "code": "397                 for r in conn.execute(\n398                     \"SELECT x.*,p.title,p.version FROM restoration_requests x JOIN products p \"\n399                     f\"ON p.id=x.product_id {clause} ORDER BY x.id DESC\",\n400                     () if user[\"role\"] == \"admin\" else (user[\"id\"],),\n",
+      "code": "398                 for r in conn.execute(\n399                     \"SELECT x.*,p.title,p.version FROM restoration_requests x JOIN products p \"\n400                     f\"ON p.id=x.product_id {clause} ORDER BY x.id DESC\",\n401                     () if user[\"role\"] == \"admin\" else (user[\"id\"],),\n",
       "col_offset": 20,
       "end_col_offset": 43,
       "filename": "src/marketplace\\products.py",
@@ -480,10 +493,10 @@
       },
       "issue_severity": "MEDIUM",
       "issue_text": "Possible SQL injection vector through string-based query construction.",
-      "line_number": 398,
+      "line_number": 399,
       "line_range": [
-        398,
-        399
+        399,
+        400
       ],
       "more_info": "https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html",
       "test_id": "B608",

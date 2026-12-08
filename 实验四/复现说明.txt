@@ -22,7 +22,21 @@ Python >=3.12。在本文件所在目录执行：
   python analyze/run_analysis.py injected
   python analyze/run_analysis.py fixed
 Bandit 的告警退出码1和 Pylint 的位编码退出码均单独保存；脚本会拒绝解析或工具执行错误。
-LLM 是当前 Codex 模型的实际源码审查，与实现共享上下文，非独立盲评。
+LLM 当前为 pending，等待用户另行模型交流及逐项复核。独立提示词和源码在 analyze/LLM。
+此前与实现共享上下文的 agent 自审完整归档 analyze/previous_agent_review，不进入当前统计。
+
+真实局部形式化验证（安装 ESBMC 8.8 官方发布包，参数填写其可执行文件路径）：
+  python analyze/ESBMC/generate_models.py
+  python analyze/ESBMC/run_verification.py --esbmc <ESBMC_PATH>
+  python analyze/ESBMC/replay_counterexamples.py
+源码映射、输入域、可达性、验证结果和服务回放见 analyze/ESBMC/README.txt 及 runs。
+Windows 工具路径宜使用英文目录；运行器将等字节模型复制到临时英文目录。
+工具结果区分 verified、counterexample、reachable、error、timeout 和 unsupported。
+
+再生全部摘要：
+  python test/regenerate_summary.py
+统一复验快照、单功能覆盖率、逐项修复和故障回放：
+  python test/verify_all.py
 
 从原始快照重建植入版本：
   python analyze/rebuild_injected.py --output .local/rebuilt-injected
@@ -31,7 +45,8 @@ LLM 是当前 Codex 模型的实际源码审查，与实现共享上下文，非
 在 Linux + Python3.12 运行真实模糊实验：
   python -m pip install atheris==3.1.0
   chmod +x test/fuzz/fuzz_amount.py
-  python test/fuzz/run_experiment.py
+  python test/fuzz/run_experiment.py --output-label 新运行编号
+使用尚未用过的英文/数字运行编号，新增日志保存在 test/fuzz/runs/，不覆盖旧记录。
 脚本使用合法种子、覆盖插桩和有界预算。baseline 的原始故障输入由变异产生；injected 的
 空输入由引擎自动检查发现。前者为金额规格断言失败，后者为未捕获 NameError，均非原生信号崩溃。
 回放保存的原始输入不需要 Atheris：
@@ -47,3 +62,9 @@ GitHub Actions 的 Linux 原始测试产物另存 test/ci/remote_artifacts，与
 project 为修复后源码。未重新生成、也未随附实验三的旧 exe。源码界面运行：
   python project/run.py --db .local/demo.sqlite
 不要将该演示路径替换为正在使用的真实数据库后运行失败样例。
+
+Python 安装包构建：
+  python -m pip install build
+  python -m build project
+可编辑阶段报告为 实验报告_待补大模型交流.docx，PDF为同版导出。
+当前待完成的外部项为用户另行大模型交流，回填与复核提示词见 analyze/LLM。

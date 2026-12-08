@@ -1,0 +1,5 @@
+{"case": "draft_delete", "result": "deleted"}
+{"case": "offline_report", "report_result": "已核实", "state": "已下架", "blocked": 0}
+{"case": "offline_report_relist", "state": "已发布", "blocked": 0, "search_ids": [2]}
+{"case": "money_precision", "error": "金额最多保留两位小数"}
+{"case": "health", "result": "ok"}

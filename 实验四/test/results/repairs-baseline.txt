@@ -1,8 +1,8 @@
 ============================= test session starts =============================
 platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
 cachedir: .pytest_cache
-Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\analyze\fixtures\baseline
-rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
+Lab4 explicit target: E:\软件工程实验\_lab4_revision_20261208\analyze\fixtures\baseline
+rootdir: E:\软件工程实验\_lab4_revision_20261208
 configfile: pytest.ini
 plugins: platformdirs-4.14.9, cov-7.1.0
 collecting ... collected 4 items
@@ -16,7 +16,7 @@ test/integration/test_trade.py::test_I06_expiry_at_exact_deadline PASSED [100%]
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x000001732584D120>
+amount_observer = <function amount_observer.<locals>.observe at 0x000001CEB92AD120>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -50,7 +50,7 @@ amount_observer = <function amount_observer.<locals>.observe at 0x000001732584D1
 E       Failed: DID NOT RAISE BusinessError
 
 test\unit\test_amount.py:59: Failed
-- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\repairs-baseline.xml -
+- generated xml file: E:\软件工程实验\_lab4_revision_20261208\test\results\repairs-baseline.xml -
 =========================== short test summary info ===========================
 FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
-========================= 1 failed, 3 passed in 1.82s =========================
+========================= 1 failed, 3 passed in 2.32s =========================

@@ -1,0 +1,26 @@
+{"rounds": 30, "failed_rounds": 24, "restart_failure_count": 7, "examples": [{"round": 0, "results": ["ok", "ok", "ok", "OperationalError: database is locked"], "version_after": 5, "restart": "ok"}, {"round": 2, "results": ["ok", "ok", "ok", "OperationalError: database is locked"], "version_after": 5, "restart": "ok"}, {"round": 4, "results": ["ok", "ok", "OperationalError: database is locked", "ok"], "version_after": 5, "restart": "ok"}]}
+Traceback (most recent call last):
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\admin\\AppData\\Local\\Temp\\shiguang-startup-state-amlda15g\\case-10.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\软件工程实验\_lab4_revision_20261208\analyze\LLM\raw_user_materials\模型原始输出\evidence\probe_startup_state.py", line 6, in <module>
+    with tempfile.TemporaryDirectory(prefix='shiguang-startup-state-') as td:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 905, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\admin\\AppData\\Local\\Temp\\shiguang-startup-state-amlda15g\\case-10.sqlite'

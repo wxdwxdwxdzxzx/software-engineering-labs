@@ -28,7 +28,7 @@ def main():
     args=parser.parse_args()
     esbmc=args.esbmc.resolve()
     out=args.output.resolve()
-    out.mkdir(parents=True,exist_ok=True)
+    out.mkdir(parents=True,exist_ok=False)
     mapping=json.loads((HERE/'source_mapping.json').read_text(encoding='utf8'))
     version=subprocess.run([str(esbmc),'--version'],capture_output=True,text=True,encoding='utf8',errors='replace',check=False)
     (out/'version.txt').write_text(version.stdout+version.stderr,encoding='utf8')

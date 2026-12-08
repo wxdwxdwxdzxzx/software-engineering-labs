@@ -1,0 +1,8 @@
+{
+  "origin": "本轮人工审查复核，不属于用户提供的GPT-6.1四项输出",
+  "case": "region_length_mismatch",
+  "snapshot": "current project",
+  "region_length": 45,
+  "actual": "BusinessError",
+  "message": "所在区域长度应为0至40个字符"
+}

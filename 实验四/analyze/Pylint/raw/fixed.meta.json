@@ -4,15 +4,15 @@
     "-m",
     "pylint",
     "src/marketplace",
-    "--rcfile=E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\Pylint\\config\\pylintrc",
+    "--rcfile=E:\\软件工程实验\\_lab4_revision_20261208\\analyze\\Pylint\\config\\pylintrc",
     "--output-format=json",
     "--reports=no"
   ],
-  "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\project",
+  "cwd": "E:\\软件工程实验\\_lab4_revision_20261208\\project",
   "snapshot": "fixed",
   "python": "3.12.6 (tags/v3.12.6:a4a2d2b, Sep  6 2024, 20:11:23) [MSC v.1940 64 bit (AMD64)]",
   "version": "4.1.5",
   "exit_code": 30,
-  "reports": 618,
+  "reports": 627,
   "scan_path": "src/marketplace"
 }

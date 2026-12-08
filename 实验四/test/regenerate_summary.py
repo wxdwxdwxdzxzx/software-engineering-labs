@@ -40,27 +40,27 @@ def main():
             formula="FP/(TP+FP), selected confirmed reports, not population FPR")
     evaluation["ESBMC"]["scope"]="Only source-derived freight and expiry properties; no whole-program recall claim."
     status=read("analyze/LLM/status.json")
-    assert status["status"]=="pending"
-    assert read("analyze/LLM/true_positive.json")==read("analyze/LLM/false_positive.json")=={}
-    evaluation["LLM"]=dict(status="pending",selected=None,true_positive=None,false_positive=None,
-        false_report_share=None,reason="待用户另行交流回填；未纳入当前结论")
+    tp=read("analyze/LLM/true_positive.json");fp=read("analyze/LLM/false_positive.json")
+    n=len(tp)+len(fp)
+    evaluation["LLM"]=dict(status=status["status"],selected=n,true_positive=len(tp),
+        false_positive=len(fp),false_report_share=len(fp)/n if n else None,scopes=status["scopes"])
     for tool in ["Bandit","Pylint"]:
         evaluation[tool]["raw_counts"]={}
         for version in ["baseline","injected","fixed"]:
             raw=read(f"analyze/{tool}/raw/{version}.json")
             evaluation[tool]["raw_counts"][version]=len(raw["results"] if tool=="Bandit" else raw)
-    matrix={"defects":{},"scope_note":"ESBMC checks 2 selected roots; INJ-01 is outside its model scope. Pending LLM excluded."}
+    matrix={"defects":{},"scope_note":"ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM baseline evaluated; injected not evaluated."}
     for defect in ["INJ-01","INJ-02","INJ-03"]:
         matrix["defects"][defect]={
             "Bandit":{"status":"missed","raw_report":None},
             "Pylint":{"status":"detected" if defect=="INJ-01" else "missed",
                       "raw_report":"Pylint/raw/injected.json:E0602" if defect=="INJ-01" else None},
-            "LLM":{"status":"pending","raw_report":None},
+            "LLM":{"status":status["scopes"]["injected"],"raw_report":None},
             "ESBMC":{"status":"not_in_scope" if defect=="INJ-01" else "detected",
-                     "raw_report":None if defect=="INJ-01" else "ESBMC/runs/revision_20261207/results.json"}}
+                     "raw_report":None if defect=="INJ-01" else "ESBMC/runs/revision_20261208/results.json"}}
     write("analyze/evaluation.json",evaluation)
     write("analyze/detection_matrix.json",matrix)
-    formal=read("analyze/ESBMC/runs/revision_20261207/results.json")
+    formal=read("analyze/ESBMC/runs/revision_20261208/results.json")
     summary=dict(tests=tests,coverage=cov,analysis=evaluation,
         formal={r["name"]:r["status"] for r in formal["records"]},
         source="Latest JUnit XML, fixed-unit call observations, coverage JSON and raw analysis records.")

@@ -1,31 +1,31 @@
 {
   "tests": {
     "baseline": {
-      "total": 46,
-      "passed": 42,
-      "failed": 4,
+      "total": 59,
+      "passed": 50,
+      "failed": 9,
       "errors": 0,
       "skipped": 0,
       "unit": 37,
-      "integration": 9
+      "integration": 22
     },
     "injected": {
-      "total": 46,
-      "passed": 28,
-      "failed": 18,
+      "total": 59,
+      "passed": 35,
+      "failed": 24,
       "errors": 0,
       "skipped": 0,
       "unit": 37,
-      "integration": 9
+      "integration": 22
     },
     "fixed": {
-      "total": 46,
-      "passed": 46,
+      "total": 61,
+      "passed": 61,
       "failed": 0,
       "errors": 0,
       "skipped": 0,
       "unit": 37,
-      "integration": 9
+      "integration": 24
     },
     "fixed-unit": {
       "total": 37,
@@ -106,16 +106,19 @@
       "raw_counts": {
         "baseline": 617,
         "injected": 623,
-        "fixed": 618
+        "fixed": 627
       }
     },
     "LLM": {
-      "status": "pending",
-      "selected": null,
-      "true_positive": null,
-      "false_positive": null,
-      "false_report_share": null,
-      "reason": "待用户另行交流回填；未纳入当前结论"
+      "status": "baseline_completed_injected_not_evaluated",
+      "selected": 4,
+      "true_positive": 4,
+      "false_positive": 0,
+      "false_report_share": 0.0,
+      "scopes": {
+        "baseline": "completed",
+        "injected": "not_evaluated"
+      }
     }
   },
   "formal": {

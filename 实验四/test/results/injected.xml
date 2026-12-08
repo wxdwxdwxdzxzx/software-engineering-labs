@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="46" time="10.031" timestamp="2026-12-07T17:56:14.669198+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-01-integer]" time="0.002" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-02-one-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-03-two-decimals]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-04-minimum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-05-maximum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-06-spaces]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-07-scientific]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-08-zero-allowed]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-09-trailing-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-10-length128]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-11-integer-type]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-12-zero-trailing]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-13-exact-long]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-14-negative-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-15-zero-rejected]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-16-negative]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-17-over-limit]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-18-third-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-19-empty]" time="0.001"><failure message="NameError: name 'error' is not defined">value = '', allow_zero = False
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="24" skipped="0" tests="59" time="20.792" timestamp="2026-12-08T12:45:38.733255+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-01-integer]" time="0.002" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-02-one-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-03-two-decimals]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-04-minimum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-05-maximum]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-06-spaces]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-07-scientific]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-08-zero-allowed]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-09-trailing-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-10-length128]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-11-integer-type]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-12-zero-trailing]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-13-exact-long]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_accepted_amount[U-14-negative-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-15-zero-rejected]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-16-negative]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-17-over-limit]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-18-third-decimal]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-19-empty]" time="0.001"><failure message="NameError: name 'error' is not defined">value = '', allow_zero = False
 
     def cents(value: str, *, allow_zero: bool = False) -&gt; int:
         """Convert decimal input to integer cents, rejecting NaN and rounding."""
@@ -15,7 +15,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = '', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CC180&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478A5300&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -96,7 +96,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CD300&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478A5B20&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -178,7 +178,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'NaN', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CD580&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478A6200&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -260,7 +260,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'Infinity', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CD9E0&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478A6DE0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -341,7 +341,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = '1e999999999999999999999', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CD300&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478A71A0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -422,7 +422,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = None, allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CE520&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D80E0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -503,7 +503,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = True, allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CE8E0&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D85E0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -585,7 +585,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:97: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'sNaN', allow_zero = True
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CF380&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D8900&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -666,7 +666,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = [], allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D7CD9E0&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D80E0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -730,8 +730,8 @@ value = [], allow_zero = False
                                                 ^^^^^
 E           NameError: name 'error' is not defined
 
-analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D8240E0&gt;
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.002"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D8CC0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -765,7 +765,7 @@ amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x00000
 E       Failed: DID NOT RAISE BusinessError
 
 test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-33-BASE01-long-fraction]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.23000000000000000000000000001', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D824180&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D9120&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -798,7 +798,7 @@ amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x00000
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
 
-test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-34-overlong-leading-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-35-negative-allowed-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_U36_does_not_inherit_low_ambient_precision" time="0.001"><failure message="marketplace.domain.BusinessError: 金额须大于0且不超过999999.99元">amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D8244A0&gt;
+test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-34-overlong-leading-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-35-negative-allowed-zero]" time="0.001" /><testcase classname="test.unit.test_amount" name="test_U36_does_not_inherit_low_ambient_precision" time="0.001"><failure message="marketplace.domain.BusinessError: 金额须大于0且不超过999999.99元">amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D9940&gt;
 
     def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
         with localcontext() as context:
@@ -840,7 +840,7 @@ value = '999999.99', allow_zero = False
 &gt;           raise BusinessError("金额须大于0且不超过999999.99元" if minimum else "价格范围无效")
 E           marketplace.domain.BusinessError: 金额须大于0且不超过999999.99元
 
-analyze\fixtures\injected\src\marketplace\domain.py:111: BusinessError</failure></testcase><testcase classname="test.unit.test_amount" name="test_U37_long_fraction_rejected_with_low_ambient_precision" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000020F1D824AE0&gt;
+analyze\fixtures\injected\src\marketplace\domain.py:111: BusinessError</failure></testcase><testcase classname="test.unit.test_amount" name="test_U37_long_fraction_rejected_with_low_ambient_precision" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000001F3478D9B20&gt;
 
     def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
         with localcontext() as context:
@@ -849,7 +849,306 @@ analyze\fixtures\injected\src\marketplace\domain.py:111: BusinessError</failure>
                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E           Failed: DID NOT RAISE BusinessError
 
-test\unit\test_amount.py:73: Failed</failure></testcase><testcase classname="test.integration.test_trade" name="test_I01_seven_module_postal_trade" time="1.019"><failure message="assert (8820 == 8820 and 0 == 680)">env = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D7E42C0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'QLZDpuXPvWI2mTNrt4nXqaN_P67IV2XBn2Nh6OMxQCs'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\unit\test_amount.py:73: Failed</failure></testcase><testcase classname="test.integration.test_revision" name="test_N03_reopen_existing" time="1.021" /><testcase classname="test.integration.test_revision" name="test_N04_failed_migration_recovers" time="0.045" /><testcase classname="test.integration.test_revision" name="test_N05_legacy[agree]" time="0.414"><failure message="RuntimeError: fulfillment/reservation invariant violated">tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-37/test_N05_legacy_agree_0')
+action = 'agree'
+
+    @pytest.mark.parametrize("action",["agree","reject","timeout","complete"])
+    def test_N05_legacy(tmp_path,action):
+        m,clock,token,pid,rid=legacy(tmp_path,"待交易" if action=="complete" else "待确认")
+        if action=="timeout":
+            clock.advance(DAY_MS)
+            assert m.bookings.expire_reservation(rid)
+&gt;       else:m.bookings.act_reservation(token,rid,1,action)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\bookings.py:224: in act_reservation
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:148: in execute
+    assert_consistent(conn, product_id)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = &lt;sqlite3.Connection object at 0x000001F347912E30&gt;, product_id = 1
+
+    def assert_consistent(conn, product_id):
+        """Validate cross-table invariants before committing every product command."""
+        item = product(conn, product_id)
+        current = active_reservation(conn, product_id)
+        expected = {"已预约": "待确认", "待交易": "待交易"}.get(item["state"])
+        if (expected is None and current is not None) or (
+            expected is not None and (current is None or current["state"] != expected)
+        ):
+            raise RuntimeError("product/reservation invariant violated")
+        if current:
+            delivery = conn.execute(
+                "SELECT mode,phase FROM delivery_orders WHERE reservation_id=?", (current["id"],)
+            ).fetchone()
+            if delivery:
+                phases = (
+                    ("待卖家确认",)
+                    if current["state"] == "待确认"
+                    else (
+                        ("待发货", "已发货") if delivery["mode"] == "邮寄" else ("面交中", "待面交确认")
+                    )
+                )
+                if delivery["phase"] not in phases:
+&gt;                   raise RuntimeError("fulfillment/reservation invariant violated")
+E                   RuntimeError: fulfillment/reservation invariant violated
+
+analyze\fixtures\injected\src\marketplace\db.py:324: RuntimeError</failure></testcase><testcase classname="test.integration.test_revision" name="test_N05_legacy[reject]" time="0.411" /><testcase classname="test.integration.test_revision" name="test_N05_legacy[timeout]" time="0.379"><failure message="assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000001F347909820&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x000001F347909820&gt; = &lt;marketplace.app.Market object at 0x000001F347908290&gt;.bookings">tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-37/test_N05_legacy_timeout_0')
+action = 'timeout'
+
+    @pytest.mark.parametrize("action",["agree","reject","timeout","complete"])
+    def test_N05_legacy(tmp_path,action):
+        m,clock,token,pid,rid=legacy(tmp_path,"待交易" if action=="complete" else "待确认")
+        if action=="timeout":
+            clock.advance(DAY_MS)
+&gt;           assert m.bookings.expire_reservation(rid)
+E           assert False
+E            +  where False = expire_reservation(1)
+E            +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000001F347909820&gt;.expire_reservation
+E            +      where &lt;marketplace.bookings.Bookings object at 0x000001F347909820&gt; = &lt;marketplace.app.Market object at 0x000001F347908290&gt;.bookings
+
+test\integration\test_revision.py:109: AssertionError</failure></testcase><testcase classname="test.integration.test_revision" name="test_N05_legacy[complete]" time="0.639" /><testcase classname="test.integration.test_revision" name="test_N06_draft_delete[False-False]" time="0.952" /><testcase classname="test.integration.test_revision" name="test_N06_draft_delete[True-False]" time="0.987"><failure message="marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试">self = &lt;marketplace.db.Store object at 0x000001F3479099D0&gt;
+
+    @contextmanager
+    def transaction(self) -&gt; Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+&gt;               yield conn
+
+analyze\fixtures\injected\src\marketplace\db.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = &lt;sqlite3.Connection object at 0x000001F347913F10&gt;
+user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
+item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
+now = 1788192000000
+
+    def operation(conn, user, item, now):
+        if item["state"] != P.DRAFT or item["submitted"]:
+            raise BusinessError("仅从未提交审核的草稿可以彻底删除")
+        audit(
+            conn,
+            user["id"],
+            "删除草稿",
+            product_id,
+            f"product:{product_id}",
+            {"product": item["state"]},
+            {"deleted": True},
+            now,
+        )
+&gt;       conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+E       sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+analyze\fixtures\injected\src\marketplace\products.py:229: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+env = namespace(m=&lt;marketplace.app.Market object at 0x000001F347909B80&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'aq9lsev7v4Drl8DNCtcSVjNTKjVmQTe3I_RNxIoe1O4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+edited = True, pictured = False
+
+    @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
+    def test_N06_draft_delete(env,edited,pictured):
+        e=env
+        item=e.m.products.create_draft(e.t["seller"],photos=[photo()] if pictured else [])
+        if edited:item=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="edited")
+        with e.m.store.connect() as c:
+            notices=c.execute("SELECT count(*) FROM business_notices WHERE product_id=?",(item["id"],)).fetchone()[0]
+            logs=c.execute("SELECT count(*) FROM audit_logs WHERE product_id=?",(item["id"],)).fetchone()[0]
+&gt;       assert e.m.products.delete_draft(e.t["seller"],item["id"],item["version"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:232: in delete_draft
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:130: in execute
+    with self.store.transaction() as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;marketplace.db.Store object at 0x000001F3479099D0&gt;
+
+    @contextmanager
+    def transaction(self) -&gt; Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                yield conn
+                conn.commit()
+            except sqlite3.Error as exc:
+                conn.rollback()
+&gt;               raise BusinessError("数据库操作失败，本次修改未保存，请稍后重试") from exc
+E               marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试
+
+analyze\fixtures\injected\src\marketplace\db.py:264: BusinessError</failure></testcase><testcase classname="test.integration.test_revision" name="test_N06_draft_delete[True-True]" time="0.901"><failure message="marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试">self = &lt;marketplace.db.Store object at 0x000001F347909340&gt;
+
+    @contextmanager
+    def transaction(self) -&gt; Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+&gt;               yield conn
+
+analyze\fixtures\injected\src\marketplace\db.py:260: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+conn = &lt;sqlite3.Connection object at 0x000001F347912B60&gt;
+user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
+item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
+now = 1788192000000
+
+    def operation(conn, user, item, now):
+        if item["state"] != P.DRAFT or item["submitted"]:
+            raise BusinessError("仅从未提交审核的草稿可以彻底删除")
+        audit(
+            conn,
+            user["id"],
+            "删除草稿",
+            product_id,
+            f"product:{product_id}",
+            {"product": item["state"]},
+            {"deleted": True},
+            now,
+        )
+&gt;       conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+E       sqlite3.IntegrityError: FOREIGN KEY constraint failed
+
+analyze\fixtures\injected\src\marketplace\products.py:229: IntegrityError
+
+The above exception was the direct cause of the following exception:
+
+env = namespace(m=&lt;marketplace.app.Market object at 0x000001F347909130&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'wBfoccbkMlS3UIm-feNcNb-B1MiLXzU7vBCjzS5z_is'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+edited = True, pictured = True
+
+    @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
+    def test_N06_draft_delete(env,edited,pictured):
+        e=env
+        item=e.m.products.create_draft(e.t["seller"],photos=[photo()] if pictured else [])
+        if edited:item=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="edited")
+        with e.m.store.connect() as c:
+            notices=c.execute("SELECT count(*) FROM business_notices WHERE product_id=?",(item["id"],)).fetchone()[0]
+            logs=c.execute("SELECT count(*) FROM audit_logs WHERE product_id=?",(item["id"],)).fetchone()[0]
+&gt;       assert e.m.products.delete_draft(e.t["seller"],item["id"],item["version"])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:127: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:232: in delete_draft
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:130: in execute
+    with self.store.transaction() as conn:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in __exit__
+    self.gen.throw(value)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;marketplace.db.Store object at 0x000001F347909340&gt;
+
+    @contextmanager
+    def transaction(self) -&gt; Iterator[sqlite3.Connection]:
+        with self.connect() as conn:
+            try:
+                conn.execute("BEGIN IMMEDIATE")
+                yield conn
+                conn.commit()
+            except sqlite3.Error as exc:
+                conn.rollback()
+&gt;               raise BusinessError("数据库操作失败，本次修改未保存，请稍后重试") from exc
+E               marketplace.domain.BusinessError: 数据库操作失败，本次修改未保存，请稍后重试
+
+analyze\fixtures\injected\src\marketplace\db.py:264: BusinessError</failure></testcase><testcase classname="test.integration.test_revision" name="test_N07_forbidden_delete[submitted]" time="0.858" /><testcase classname="test.integration.test_revision" name="test_N07_forbidden_delete[outsider]" time="0.965" /><testcase classname="test.integration.test_revision" name="test_N08_place_region_edit[22]" time="0.970"><failure message="marketplace.domain.BusinessError: 所在区域长度应为0至40个字符">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F347A0EAB0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'GbslEchGstXWyqlVhOsyQvr0_KG0Fhs71NXT6c5xB7I'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+length = 22
+
+    @pytest.mark.parametrize("length",[22,40])
+    def test_N08_place_region_edit(env,length):
+        e=env
+        place=e.m.places.save(e.t["seller"],"","public point",city="甲"*length,district="乙"*length)
+        item=e.m.products.create_draft(e.t["seller"],meeting_place_id=place,handoff_method="仅面交")
+&gt;       edited=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="changed")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:211: in edit_product
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:154: in execute
+    raise error
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyze\fixtures\injected\src\marketplace\products.py:151: in operation
+    extra = self.extra_fields(
+analyze\fixtures\injected\src\marketplace\products.py:325: in extra_fields
+    clean_text(region, "所在区域", 40, 0),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲 乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙', label = '所在区域'
+maximum = 40, minimum = 0
+
+    def clean_text(value: str, label: str, maximum: int, minimum: int = 1) -&gt; str:
+        """Validate textual form input without silently truncating it."""
+        if not isinstance(value, str):
+            raise BusinessError(f"{label}必须是文本")
+        value = value.strip()
+        if not minimum &lt;= len(value) &lt;= maximum:
+&gt;           raise BusinessError(f"{label}长度应为{minimum}至{maximum}个字符")
+E           marketplace.domain.BusinessError: 所在区域长度应为0至40个字符
+
+analyze\fixtures\injected\src\marketplace\domain.py:75: BusinessError</failure></testcase><testcase classname="test.integration.test_revision" name="test_N08_place_region_edit[40]" time="0.856"><failure message="marketplace.domain.BusinessError: 所在区域长度应为0至40个字符">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F347A0F830&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'lyCd971HkcZL7BH8OuId9kGA8Knhzu-SMKNeXFB-FCM'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+length = 40
+
+    @pytest.mark.parametrize("length",[22,40])
+    def test_N08_place_region_edit(env,length):
+        e=env
+        place=e.m.places.save(e.t["seller"],"","public point",city="甲"*length,district="乙"*length)
+        item=e.m.products.create_draft(e.t["seller"],meeting_place_id=place,handoff_method="仅面交")
+&gt;       edited=e.m.products.edit_product(e.t["seller"],item["id"],item["version"],title="changed")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+test\integration\test_revision.py:150: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+analyze\fixtures\injected\src\marketplace\products.py:211: in edit_product
+    return self.execute(
+analyze\fixtures\injected\src\marketplace\base.py:154: in execute
+    raise error
+analyze\fixtures\injected\src\marketplace\base.py:146: in execute
+    result = operation(conn, user, item, now)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+analyze\fixtures\injected\src\marketplace\products.py:151: in operation
+    extra = self.extra_fields(
+analyze\fixtures\injected\src\marketplace\products.py:325: in extra_fields
+    clean_text(region, "所在区域", 40, 0),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+value = '甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲甲 乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙乙'
+label = '所在区域', maximum = 40, minimum = 0
+
+    def clean_text(value: str, label: str, maximum: int, minimum: int = 1) -&gt; str:
+        """Validate textual form input without silently truncating it."""
+        if not isinstance(value, str):
+            raise BusinessError(f"{label}必须是文本")
+        value = value.strip()
+        if not minimum &lt;= len(value) &lt;= maximum:
+&gt;           raise BusinessError(f"{label}长度应为{minimum}至{maximum}个字符")
+E           marketplace.domain.BusinessError: 所在区域长度应为0至40个字符
+
+analyze\fixtures\injected\src\marketplace\domain.py:75: BusinessError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I01_seven_module_postal_trade" time="1.091"><failure message="assert (8820 == 8820 and 0 == 680)">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F347A0D370&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'LYL8cCcLi1NDGJEf1qSoaZl5nR9MLmHKpvkmYjQp-D4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I01_seven_module_postal_trade(env):
         e = env
@@ -870,7 +1169,7 @@ test\unit\test_amount.py:73: Failed</failure></testcase><testcase classname="tes
         )
 E       assert (8820 == 8820 and 0 == 680)
 
-test\integration\test_trade.py:105: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I02_permissions_idempotency_stale_and_cancellation" time="0.995" /><testcase classname="test.integration.test_trade" name="test_I03_timeout_boundary_keeps_legitimate_cleanup" time="0.833"><failure message="Failed: DID NOT RAISE BusinessError">env = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D9206B0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'E5zkSGdeIJWTEyc26woeKRbWf8LL8jsv5mYUKW_kWDs'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:105: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I02_permissions_idempotency_stale_and_cancellation" time="1.063" /><testcase classname="test.integration.test_trade" name="test_I03_timeout_boundary_keeps_legitimate_cleanup" time="0.962"><failure message="Failed: DID NOT RAISE BusinessError">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F3479BF9E0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'wKfmdT-dn3qVxi5Nv9lXj6XApFm10XbAd0yLVuGKbz4'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I03_timeout_boundary_keeps_legitimate_cleanup(env):
         e = env
@@ -884,7 +1183,7 @@ test\integration\test_trade.py:105: AssertionError</failure></testcase><testcase
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
 
-test\integration\test_trade.py:200: Failed</failure></testcase><testcase classname="test.integration.test_trade" name="test_I04_failed_business_after_due_cleanup" time="0.889"><failure message="Failed: DID NOT RAISE BusinessError">env = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D8DB830&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': '-9j5rHfGhHjkGw9mM0sLOqGycFWRRDNv7SfSVboYlfA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:200: Failed</failure></testcase><testcase classname="test.integration.test_trade" name="test_I04_failed_business_after_due_cleanup" time="0.947"><failure message="Failed: DID NOT RAISE BusinessError">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F3479BE420&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'd4kltL1Hk5LKEYr5JdhWnDCvqChYj2ERdoUOX4jk7-s'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I04_failed_business_after_due_cleanup(env):
         e = env
@@ -896,7 +1195,7 @@ test\integration\test_trade.py:200: Failed</failure></testcase><testcase classna
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
 
-test\integration\test_trade.py:221: Failed</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.986"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D8DA030&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'E0qFijfDkAALxhg_jsq3L6S0AndctCqPJ1KVb2eHqRE'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:221: Failed</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="1.060"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F3479BD040&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'iHoWZho-PcLiS912wdCN_zc3hemwb3mj61EmFO5PGLE'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -907,7 +1206,7 @@ test\integration\test_trade.py:221: Failed</failure></testcase><testcase classna
 &gt;       assert detail["freight_cents"] == 680
 E       assert 0 == 680
 
-test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.867"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000020F1D921190&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x0000020F1D921190&gt; = &lt;marketplace.app.Market object at 0x0000020F1D9225A0&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D9225A0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'UcC6-PvS1Jocwx1_bli58Vb_KrdyjvLjFEJ8fY-RwNQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="1.022"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000001F3479BD3D0&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x000001F3479BD3D0&gt; = &lt;marketplace.app.Market object at 0x000001F3479BD7F0&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x000001F3479BD7F0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'kqqSWXqvy0GlIxe7GtLhk5JzYE0316luJy9YU56U05o'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -919,8 +1218,8 @@ test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase
 &gt;       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x0000020F1D921190&gt;.expire_reservation
-E        +      where &lt;marketplace.bookings.Bookings object at 0x0000020F1D921190&gt; = &lt;marketplace.app.Market object at 0x0000020F1D9225A0&gt;.bookings
-E        +        where &lt;marketplace.app.Market object at 0x0000020F1D9225A0&gt; = namespace(m=&lt;marketplace.app.Market object at 0x0000020F1D9225A0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0000020F1D922120&gt;, t={'seller': 'ICDFLN6mj3eSfLKn1Qi8IMz3iSQK8Cqwe2L3xt-f5f8', 'buyer': 'ABeoTFOA1vE07DcZXtCoqurvY_-iI_96-P_DnGCJqqc', 'outsider': 'yPdHDwAw-x_uoh8x0kfTYGnqZoIs-rKYM6Cc0gb6-vw', 'admin': 'UcC6-PvS1Jocwx1_bli58Vb_KrdyjvLjFEJ8fY-RwNQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000001F3479BD3D0&gt;.expire_reservation
+E        +      where &lt;marketplace.bookings.Bookings object at 0x000001F3479BD3D0&gt; = &lt;marketplace.app.Market object at 0x000001F3479BD7F0&gt;.bookings
+E        +        where &lt;marketplace.app.Market object at 0x000001F3479BD7F0&gt; = namespace(m=&lt;marketplace.app.Market object at 0x000001F3479BD7F0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x000001F3479BD8B0&gt;, t={'seller': 'g-Id1w-KgRrLBXBf70xCT3uIgyiQXlRRg2G6EQcszLw', 'buyer': 'dVKhfkiDxuYp4ImyDRtnUWCid_ZMwBWK9KFxJVb57Bw', 'outsider': 'UZtOVQ2THfeXQAg2K58Sf9jSSdcHJu0VtVx2fudaJyM', 'admin': 'kqqSWXqvy0GlIxe7GtLhk5JzYE0316luJy9YU56U05o'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
-test\integration\test_trade.py:247: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I07_audit_failure_rolls_back_shipping" time="0.919" /><testcase classname="test.integration.test_trade" name="test_I08_same_account_buys_sells_and_concurrent_unique" time="0.850" /><testcase classname="test.integration.test_trade" name="test_I09_issue_reject_withdraw_and_region_regression" time="0.856" /></testsuite></testsuites>
+test\integration\test_trade.py:247: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I07_audit_failure_rolls_back_shipping" time="1.029" /><testcase classname="test.integration.test_trade" name="test_I08_same_account_buys_sells_and_concurrent_unique" time="0.978" /><testcase classname="test.integration.test_trade" name="test_I09_issue_reject_withdraw_and_region_regression" time="1.093" /></testsuite></testsuites>

@@ -1,0 +1,107 @@
+name: Lab4 analysis and verification
+# 仓库根目录触发；各任务在实验四子目录执行。
+on:
+  push:
+    branches: [main, codex/lab4-formal-revision-20261207]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    name: Snapshot tests and individual repairs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install project and test dependencies
+        run: |
+          python -m pip install ./project
+          python -m pip install -r project/requirements-test.txt build
+      # 允许已知快照失败；脚本核对逐项JUnit，而非忽略失败。
+      - name: Verify snapshots, coverage and each repair
+        run: python test/verify_all.py
+      - name: Build wheel and sdist
+        run: python -m build project --outdir .local/dist
+      - name: Upload test evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-test-results
+          path: |
+            实验四/test/results/
+            实验四/test/coverage/
+  formal:
+    name: ESBMC source models and real-service replays
+    runs-on: windows-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install test dependencies
+        run: python -m pip install -r project/requirements-test.txt
+      # 固定官方发布包并核对下载哈希。
+      - name: Install ESBMC 8.8
+        shell: pwsh
+        run: |
+          $url = 'https://github.com/esbmc/esbmc/releases/download/v8.8/'
+          $url += 'esbmc-windows.zip'
+          Invoke-WebRequest $url -OutFile esbmc.zip
+          $hash = (Get-FileHash esbmc.zip -Algorithm SHA256).Hash.ToLower()
+          $expected = '7c68ed218ec90c1c8e8faa6427efa8ca18c7043638d04bf21bcd5833b17136bd'
+          if ($hash -ne $expected) { throw 'Hash mismatch' }
+          $destination = Join-Path $env:RUNNER_TEMP 'esbmc'
+          Expand-Archive esbmc.zip -DestinationPath $destination
+      - name: Generate source models and run solver
+        run: |
+          python analyze/ESBMC/generate_models.py
+          $esbmc = Join-Path $env:RUNNER_TEMP 'esbmc/release/bin/esbmc.exe'
+          python analyze/ESBMC/run_verification.py --esbmc $esbmc
+          python analyze/ESBMC/replay_counterexamples.py
+      - name: Upload formal evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-formal-results
+          path: 实验四/analyze/ESBMC/
+  fuzz:
+    name: Bounded Atheris discovery and regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: 实验四
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Python 3.12
+        uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Install Atheris
+        run: python -m pip install atheris==3.1.0
+      # 新运行目录独立保存，不覆盖历史发现与原始输入。
+      - name: Discover, classify, minimize and replay
+        run: python test/fuzz/run_experiment.py --output-label revision_20261207
+      - name: Upload fuzz evidence
+        if: always()
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: lab4-fuzz-results
+          path: 实验四/test/fuzz/runs/revision_20261207/

@@ -10,7 +10,7 @@
         "raw_report": "Pylint/raw/injected.json:E0602"
       },
       "LLM": {
-        "status": "pending",
+        "status": "not_evaluated",
         "raw_report": null
       },
       "ESBMC": {
@@ -28,12 +28,12 @@
         "raw_report": null
       },
       "LLM": {
-        "status": "pending",
+        "status": "not_evaluated",
         "raw_report": null
       },
       "ESBMC": {
         "status": "detected",
-        "raw_report": "ESBMC/runs/revision_20261207/results.json"
+        "raw_report": "ESBMC/runs/revision_20261208/results.json"
       }
     },
     "INJ-03": {
@@ -46,14 +46,14 @@
         "raw_report": null
       },
       "LLM": {
-        "status": "pending",
+        "status": "not_evaluated",
         "raw_report": null
       },
       "ESBMC": {
         "status": "detected",
-        "raw_report": "ESBMC/runs/revision_20261207/results.json"
+        "raw_report": "ESBMC/runs/revision_20261208/results.json"
       }
     }
   },
-  "scope_note": "ESBMC checks 2 selected roots; INJ-01 is outside its model scope. Pending LLM excluded."
+  "scope_note": "ESBMC checks 2 selected roots; INJ-01 is outside its model scope. LLM baseline evaluated; injected not evaluated."
 }

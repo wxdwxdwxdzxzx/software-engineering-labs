@@ -1,0 +1,4 @@
+input_sha256: 2687b468804c18ac1dfd4379cac3545d4cfba8ba0fb4feae92ba8bb156586c71
+target: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/analyze/fixtures/baseline/src/marketplace/domain.py
+input: b'12.34'
+Accepted exact cents: 1234

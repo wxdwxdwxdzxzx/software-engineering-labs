@@ -50,7 +50,7 @@ def main():
     assert args.output_label.replace("_", "").replace("-", "").isalnum()
     run_root = HERE / "runs" / args.output_label
     OUT = run_root / "results"
-    OUT.mkdir(parents=True, exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=False)
     crash_root = run_root / "crash"
     crash_root.mkdir(parents=True, exist_ok=True)
     metadata = dict(

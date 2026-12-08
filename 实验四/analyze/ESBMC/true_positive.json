@@ -3,8 +3,8 @@
     "target": "A",
     "finding": "Postal paid freight is saved as zero",
     "snapshot": "injected",
-    "solver": "runs/revision_20261207/injected_freight.stdout.txt",
-    "replay": "runs/revision_20261207/counterexample_replay.json",
+    "solver": "runs/revision_20261208/injected_freight.stderr.txt",
+    "replay": "runs/revision_20261208/counterexample_replay.json",
     "regression": "I05",
     "classification": "true_positive",
     "id": "E-TP-01",
@@ -20,8 +20,8 @@
     "source_sha256": "91d8752ea584e72afb78962d334024fe4b570fb744b26eb633ce35edd72b1d6c",
     "reason": "Source-derived property violation confirmed by isolated real-service replay.",
     "evidence": [
-      "runs/revision_20261207/injected_freight.stdout.txt",
-      "runs/revision_20261207/counterexample_replay.json",
+      "runs/revision_20261208/injected_freight.stderr.txt",
+      "runs/revision_20261208/counterexample_replay.json",
       "test/results/repairs-injected.xml"
     ],
     "fix_status": "fixed"
@@ -30,8 +30,8 @@
     "target": "B",
     "finding": "Waiting reservation remains active at its deadline",
     "snapshot": "injected",
-    "solver": "runs/revision_20261207/injected_expiry.stdout.txt",
-    "replay": "runs/revision_20261207/counterexample_replay.json",
+    "solver": "runs/revision_20261208/injected_expiry.stderr.txt",
+    "replay": "runs/revision_20261208/counterexample_replay.json",
     "regression": "I06",
     "classification": "true_positive",
     "id": "E-TP-02",
@@ -47,8 +47,8 @@
     "source_sha256": "9c75107191187584a363e6c42f6d4376125cac3633bdfbea86c51b0d5cfe520d",
     "reason": "Source-derived property violation confirmed by isolated real-service replay.",
     "evidence": [
-      "runs/revision_20261207/injected_expiry.stdout.txt",
-      "runs/revision_20261207/counterexample_replay.json",
+      "runs/revision_20261208/injected_expiry.stderr.txt",
+      "runs/revision_20261208/counterexample_replay.json",
       "test/results/repairs-injected.xml"
     ],
     "fix_status": "fixed"

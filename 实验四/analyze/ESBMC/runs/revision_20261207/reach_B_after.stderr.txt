@@ -2,19 +2,19 @@ Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
 Parsing reach_B_after.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.891s
-GOTO program processing time: 0.001s
+GOTO program creation time: 0.854s
+GOTO program processing time: 0.000s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (145 assignments)
+Symex completed in: 0.002s (145 assignments)
 Caching time: 0.000s (removed 0 assertions)
-Slicing time: 0.001s (removed 111 assignments)
+Slicing time: 0.000s (removed 111 assignments)
 Generated 1 VCC(s), 1 remaining after simplification (34 assignments)
 Slicing time: 0.000s (removed 0 assignments)
 Solving claim 'assertion !1 at file reach_B_after.py line 17 column 4' with solver Z3 v4.13.3
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.001s
+Runtime decision procedure: 0.002s
 
 [Counterexample]
 
@@ -58,13 +58,13 @@ Violated property:
   assertion !1
   !1
 
-BMC program time: 0.016s
+BMC program time: 0.014s
 
 ** Results:
 reach_B_after.py
   FAILED       [global.assertion.1]  line 17  assertion !1
 
 ** 1 of 1 properties failed
-Solver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property
 
 VERIFICATION FAILED

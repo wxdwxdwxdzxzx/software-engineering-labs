@@ -12,13 +12,14 @@
     "At": "self.root",
     "snapshot": "baseline",
     "source_sha256": "fa7785660e6f19ee1c44b6eb713fbe05dba607fb09c24d53a4c8e0d19c9ff198",
-    "reason": "DeliveryViews 作为 App 的基类使用，App.__init__ 在调用窗口方法前设置 self.root。单独分析混入类丢失组合上下文。",
+    "reason": "真实继承链为 Desktop(FeatureViews) → FeatureViews(DeliveryViews)。Desktop.__init__ 在调用视图方法前初始化 root，独立混入类推断缺少该上下文。",
     "evidence": [
-      "baseline/src/marketplace/ui.py: App 继承 DeliveryViews，并在 __init__ 设置 root。",
+      "fixtures/baseline/src/marketplace/ui.py: Desktop.__init__",
+      "fixtures/baseline/src/marketplace/ui_features.py: FeatureViews(DeliveryViews)",
       "raw/baseline.json: ui_delivery.py:24 E1101"
     ],
     "fix_status": "not_applicable",
-    "why_false_positive": "DeliveryViews 作为 App 的基类使用，App.__init__ 在调用窗口方法前设置 self.root。单独分析混入类丢失组合上下文。"
+    "why_false_positive": "真实继承链为 Desktop(FeatureViews) → FeatureViews(DeliveryViews)。Desktop.__init__ 在调用视图方法前初始化 root，独立混入类推断缺少该上下文。"
   },
   "P-FP-02": {
     "id": "P-FP-02",

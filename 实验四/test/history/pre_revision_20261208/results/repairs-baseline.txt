@@ -1,0 +1,56 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
+cachedir: .pytest_cache
+Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\analyze\fixtures\baseline
+rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 4 items
+
+test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding] FAILED [ 25%]
+test/unit/test_amount.py::test_rejected_amount[U-20-text] PASSED         [ 50%]
+test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing PASSED [ 75%]
+test/integration/test_trade.py::test_I06_expiry_at_exact_deadline PASSED [100%]
+
+================================== FAILURES ===================================
+_____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
+
+value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = <function amount_observer.<locals>.observe at 0x000001732584D120>
+
+    @pytest.mark.parametrize(
+        "value,allow_zero",
+        [
+            pytest.param("0", False, id="U-15-zero-rejected"),
+            pytest.param("-1", False, id="U-16-negative"),
+            pytest.param("1000000", False, id="U-17-over-limit"),
+            pytest.param("1.231", False, id="U-18-third-decimal"),
+            pytest.param("", False, id="U-19-empty"),
+            pytest.param("abc", False, id="U-20-text"),
+            pytest.param("NaN", False, id="U-21-nan"),
+            pytest.param("Infinity", False, id="U-22-infinity"),
+            pytest.param("1e999999999999999999999", False, id="U-23-exponent-overflow"),
+            pytest.param("1" * 129, False, id="U-24-length129"),
+            pytest.param(None, False, id="U-25-none"),
+            pytest.param(True, False, id="U-26-bool"),
+            pytest.param("0.001", False, id="U-27-below-minimum"),
+            pytest.param("0.001", True, id="U-28-fraction-cent"),
+            pytest.param("1e-999999", False, id="U-29-tiny"),
+            pytest.param("sNaN", True, id="U-30-snan"),
+            pytest.param([], False, id="U-31-list"),
+            pytest.param("1.00000000000000000000000000001", False, id="U-32-BASE01-context-rounding"),
+            pytest.param("1.23000000000000000000000000001", False, id="U-33-BASE01-long-fraction"),
+            pytest.param("0" * 128 + "1", False, id="U-34-overlong-leading-zero"),
+            pytest.param("-0.01", True, id="U-35-negative-allowed-zero"),
+        ],
+    )
+    def test_rejected_amount(value, allow_zero, amount_observer):
+>       with pytest.raises(BusinessError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE BusinessError
+
+test\unit\test_amount.py:59: Failed
+- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\repairs-baseline.xml -
+=========================== short test summary info ===========================
+FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
+========================= 1 failed, 3 passed in 1.82s =========================

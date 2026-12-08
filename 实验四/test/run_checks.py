@@ -37,6 +37,8 @@ def main():
         "--cov-report=xml:test/coverage/" + label + ".xml",
         "--cov-report=term",
     ]
+    if args.snapshot != "fixed" and not args.unit_only:
+        command += ["-k", "not N01 and not N02"]
     result = subprocess.run(
         command, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf8"
     )

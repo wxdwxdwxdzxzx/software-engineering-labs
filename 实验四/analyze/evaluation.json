@@ -31,15 +31,18 @@
     "raw_counts": {
       "baseline": 617,
       "injected": 623,
-      "fixed": 618
+      "fixed": 627
     }
   },
   "LLM": {
-    "status": "pending",
-    "selected": null,
-    "true_positive": null,
-    "false_positive": null,
-    "false_report_share": null,
-    "reason": "待用户另行交流回填；未纳入当前结论"
+    "status": "baseline_completed_injected_not_evaluated",
+    "selected": 4,
+    "true_positive": 4,
+    "false_positive": 0,
+    "false_report_share": 0.0,
+    "scopes": {
+      "baseline": "completed",
+      "injected": "not_evaluated"
+    }
   }
 }

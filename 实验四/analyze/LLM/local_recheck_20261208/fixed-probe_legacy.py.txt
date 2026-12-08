@@ -1,0 +1,28 @@
+{"before_upgrade_version": 4}
+{"result": {"id": 1, "product_id": 1, "buyer_id": 2, "state": "待交易", "created_at": 1788192000000, "deadline": 1788278400000, "finished_at": null, "proposed_time": "", "agreed_at": 1788192000000, "decision_reason": "", "snapshot_title": "", "snapshot_category": "", "snapshot_description": "", "snapshot_price_cents": 1000, "snapshot_seller_name": "", "snapshot_buyer_name": "", "snapshot_origin": "booking"}}
+{"after_upgrade_version": 5, "product_state": "待交易", "reservation_state": "待交易", "delivery": {"mode": "面交", "phase": "面交中", "legacy": 1}}
+Traceback (most recent call last):
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 633, in _rmtree_unsafe
+    os.unlink(fullname)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\admin\\AppData\\Local\\Temp\\shiguang-legacy-c_xic_rq\\synthetic-v4.sqlite.v4-backup-6928ccdfcdd9.sqlite'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "E:\软件工程实验\_lab4_revision_20261208\analyze\LLM\raw_user_materials\模型原始输出\evidence\probe_legacy.py", line 8, in <module>
+    with tempfile.TemporaryDirectory(prefix='shiguang-legacy-') as td:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 946, in __exit__
+    self.cleanup()
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 950, in cleanup
+    self._rmtree(self.name, ignore_errors=self._ignore_cleanup_errors)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 930, in _rmtree
+    _shutil.rmtree(name, onexc=onexc)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 781, in rmtree
+    return _rmtree_unsafe(path, onexc)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\shutil.py", line 635, in _rmtree_unsafe
+    onexc(os.unlink, fullname, err)
+  File "C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\tempfile.py", line 905, in onexc
+    _os.unlink(path)
+PermissionError: [WinError 32] 另一个程序正在使用此文件，进程无法访问。: 'C:\\Users\\admin\\AppData\\Local\\Temp\\shiguang-legacy-c_xic_rq\\synthetic-v4.sqlite.v4-backup-6928ccdfcdd9.sqlite'

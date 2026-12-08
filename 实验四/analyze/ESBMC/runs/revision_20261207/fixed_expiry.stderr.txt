@@ -2,7 +2,7 @@ Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
 Parsing fixed_expiry.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.931s
+GOTO program creation time: 0.882s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.002s (157 assignments)
@@ -14,7 +14,7 @@ Solving claim 'assertion !expired at file fixed_expiry.py line 24 column 4' with
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.002s
+Runtime decision procedure: 0.003s
 Slicing time: 0.000s (removed 0 assignments)
 Solving claim 'assertion !expired at file fixed_expiry.py line 26 column 4' with solver Z3 v4.13.3
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
@@ -26,8 +26,8 @@ Solving claim 'assertion expired at file fixed_expiry.py line 28 column 4' with 
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.003s
-BMC program time: 0.036s
+Runtime decision procedure: 0.002s
+BMC program time: 0.029s
 
 ** Results:
 fixed_expiry.py
@@ -36,6 +36,6 @@ fixed_expiry.py
   PASSED       [global.assertion.3]  line 28  assertion expired
 
 ** 0 of 3 properties failed, 3 passed
-Solver: Z3 v4.13.3 • Decision procedure total time: 0.006s • Avg: 0.002s/property
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.005s • Avg: 0.001s/property
 
 VERIFICATION SUCCESSFUL

@@ -1,0 +1,27 @@
+{
+  "run_id": 47822892993,
+  "head_sha": "7814a9ab653c942609225520a61108f40e066792",
+  "summary_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47822892993",
+  "steps_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47822892993/job/146641660791",
+  "capture": "Original browser screenshots plus rectangular margin crops; originals retained",
+  "files": [
+    "ci_summary_original.jpg",
+    "ci_summary.jpg",
+    "ci_steps_original.jpg",
+    "ci_steps.jpg"
+  ],
+  "crops": {
+    "summary": {
+      "x": 266,
+      "y": 280,
+      "width": 580,
+      "height": 440
+    },
+    "steps": {
+      "x": 266,
+      "y": 280,
+      "width": 580,
+      "height": 490
+    }
+  }
+}

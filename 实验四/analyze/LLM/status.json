@@ -1,13 +1,19 @@
 {
-  "status": "pending",
-  "reason": "未回填用户另行大模型交流",
-  "selected": null,
-  "true_positive": null,
-  "false_positive": null,
-  "statistics_assessed": false,
-  "snapshot_mapping": {
-    "snapshot_A": "baseline",
-    "snapshot_B": "injected"
+  "status": "baseline_completed_injected_not_evaluated",
+  "model": "GPT-6.1 (user supplied name)",
+  "raw_answer": "raw_answer.md",
+  "answer_confirmed_complete_by_user": true,
+  "interaction_date": null,
+  "original_prompt_status": "not provided as a separate original transcript; preparation prompt is not substituted",
+  "scopes": {
+    "baseline": "completed",
+    "injected": "not_evaluated"
   },
-  "prior_review": "../previous_agent_review; shared implementation context, excluded"
+  "selected": 4,
+  "true_positive": 4,
+  "false_positive": 0,
+  "outstanding": [
+    "snapshot_B actual model response",
+    "original sent prompt transcript"
+  ]
 }

@@ -1,0 +1,4 @@
+input_sha256: 487581efb83c19f7040364437b19bf7d702473ad0fe34b79ff055bad1f14caac
+target: /home/runner/work/software-engineering-labs/software-engineering-labs/实验四/project/src/marketplace/domain.py
+input: b'.99999999999999999999999999999'
+Expected business rejection: 金额最多保留两位小数

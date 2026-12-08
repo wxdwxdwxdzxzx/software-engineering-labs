@@ -1,0 +1,59 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- E:\软件工程实验\_lab4_env\Scripts\python.exe
+cachedir: .pytest_cache
+Lab4 explicit target: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\project
+rootdir: E:\软件工程实验\_lab4_formal_revision_20261207\实验四
+configfile: pytest.ini
+plugins: platformdirs-4.14.9, cov-7.1.0
+collecting ... collected 37 items
+
+test/unit/test_amount.py::test_accepted_amount[U-01-integer] PASSED      [  2%]
+test/unit/test_amount.py::test_accepted_amount[U-02-one-decimal] PASSED  [  5%]
+test/unit/test_amount.py::test_accepted_amount[U-03-two-decimals] PASSED [  8%]
+test/unit/test_amount.py::test_accepted_amount[U-04-minimum] PASSED      [ 10%]
+test/unit/test_amount.py::test_accepted_amount[U-05-maximum] PASSED      [ 13%]
+test/unit/test_amount.py::test_accepted_amount[U-06-spaces] PASSED       [ 16%]
+test/unit/test_amount.py::test_accepted_amount[U-07-scientific] PASSED   [ 18%]
+test/unit/test_amount.py::test_accepted_amount[U-08-zero-allowed] PASSED [ 21%]
+test/unit/test_amount.py::test_accepted_amount[U-09-trailing-zero] PASSED [ 24%]
+test/unit/test_amount.py::test_accepted_amount[U-10-length128] PASSED    [ 27%]
+test/unit/test_amount.py::test_accepted_amount[U-11-integer-type] PASSED [ 29%]
+test/unit/test_amount.py::test_accepted_amount[U-12-zero-trailing] PASSED [ 32%]
+test/unit/test_amount.py::test_accepted_amount[U-13-exact-long] PASSED   [ 35%]
+test/unit/test_amount.py::test_accepted_amount[U-14-negative-zero] PASSED [ 37%]
+test/unit/test_amount.py::test_rejected_amount[U-15-zero-rejected] PASSED [ 40%]
+test/unit/test_amount.py::test_rejected_amount[U-16-negative] PASSED     [ 43%]
+test/unit/test_amount.py::test_rejected_amount[U-17-over-limit] PASSED   [ 45%]
+test/unit/test_amount.py::test_rejected_amount[U-18-third-decimal] PASSED [ 48%]
+test/unit/test_amount.py::test_rejected_amount[U-19-empty] PASSED        [ 51%]
+test/unit/test_amount.py::test_rejected_amount[U-20-text] PASSED         [ 54%]
+test/unit/test_amount.py::test_rejected_amount[U-21-nan] PASSED          [ 56%]
+test/unit/test_amount.py::test_rejected_amount[U-22-infinity] PASSED     [ 59%]
+test/unit/test_amount.py::test_rejected_amount[U-23-exponent-overflow] PASSED [ 62%]
+test/unit/test_amount.py::test_rejected_amount[U-24-length129] PASSED    [ 64%]
+test/unit/test_amount.py::test_rejected_amount[U-25-none] PASSED         [ 67%]
+test/unit/test_amount.py::test_rejected_amount[U-26-bool] PASSED         [ 70%]
+test/unit/test_amount.py::test_rejected_amount[U-27-below-minimum] PASSED [ 72%]
+test/unit/test_amount.py::test_rejected_amount[U-28-fraction-cent] PASSED [ 75%]
+test/unit/test_amount.py::test_rejected_amount[U-29-tiny] PASSED         [ 78%]
+test/unit/test_amount.py::test_rejected_amount[U-30-snan] PASSED         [ 81%]
+test/unit/test_amount.py::test_rejected_amount[U-31-list] PASSED         [ 83%]
+test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding] PASSED [ 86%]
+test/unit/test_amount.py::test_rejected_amount[U-33-BASE01-long-fraction] PASSED [ 89%]
+test/unit/test_amount.py::test_rejected_amount[U-34-overlong-leading-zero] PASSED [ 91%]
+test/unit/test_amount.py::test_rejected_amount[U-35-negative-allowed-zero] PASSED [ 94%]
+test/unit/test_amount.py::test_U36_does_not_inherit_low_ambient_precision PASSED [ 97%]
+test/unit/test_amount.py::test_U37_long_fraction_rejected_with_low_ambient_precision PASSED [100%]
+
+- generated xml file: E:\软件工程实验\_lab4_formal_revision_20261207\实验四\test\results\fixed-unit.xml -
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.12.6-final-0 _______________
+
+Name                                Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------
+project\src\marketplace\domain.py      97     34     26      1    60%
+---------------------------------------------------------------------
+TOTAL                                  97     34     26      1    60%
+Coverage XML written to file test/coverage/fixed-unit.xml
+Coverage JSON written to file test/coverage/fixed-unit.json
+============================= 37 passed in 0.21s ==============================

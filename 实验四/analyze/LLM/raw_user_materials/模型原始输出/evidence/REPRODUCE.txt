@@ -1,0 +1,12 @@
+Evidence reproduction
+
+Unzip this archive into a new directory. Use the provided original project code/ directory as the argument:
+
+python run_all.py /absolute/path/to/code
+
+Requires Python >=3.12 and Pillow matching the project requirement; no real database is accepted as input. Each probe creates and deletes its own temporary databases. probe_legacy.py uses the real migration DDL to synthesize a v4 historical fixture before testing the current public business interface. Startup concurrency results depend on scheduling. probe.py also records the offline-report/relist behavior listed as specification-pending in the review; it is NOT one of the four defect records.
+
+Scripts record observed outcomes rather than using the implementation to compute expected business results. run_log.json includes the actual captured run, interpreter path, stdout/stderr and exit codes. Most probes catch exceptions for observation, so exit 0 does NOT imply product correctness. verify_guards.py contains explicit business assertions for selected excluded suspicions.
+
+S1 archive SHA-256: 8b3fbf49c8ecf049b2796a40d41fa0180e888862825639493b5db0a5ca8f0e34
+Project version: 0.4.0; database schema target: 5. Original source was not modified.

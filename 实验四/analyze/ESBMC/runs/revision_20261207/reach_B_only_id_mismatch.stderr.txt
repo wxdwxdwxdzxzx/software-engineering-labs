@@ -2,19 +2,19 @@ Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
 Parsing reach_B_only_id_mismatch.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.942s
+GOTO program creation time: 0.948s
 GOTO program processing time: 0.001s
 Starting Bounded Model Checking
-Symex completed in: 0.001s (145 assignments)
+Symex completed in: 0.002s (145 assignments)
 Caching time: 0.000s (removed 0 assertions)
-Slicing time: 0.001s (removed 112 assignments)
+Slicing time: 0.000s (removed 112 assignments)
 Generated 1 VCC(s), 1 remaining after simplification (33 assignments)
 Slicing time: 0.000s (removed 0 assignments)
 Solving claim 'assertion !1 at file reach_B_only_id_mismatch.py line 17 column 4' with solver Z3 v4.13.3
 Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
 Encoding to solver time: 0.000s
 Solving with solver Z3 v4.13.3
-Runtime decision procedure: 0.002s
+Runtime decision procedure: 0.003s
 
 [Counterexample]
 
@@ -54,13 +54,13 @@ Violated property:
   assertion !1
   !1
 
-BMC program time: 0.016s
+BMC program time: 0.014s
 
 ** Results:
 reach_B_only_id_mismatch.py
   FAILED       [global.assertion.1]  line 17  assertion !1
 
 ** 1 of 1 properties failed
-Solver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.003s • Avg: 0.003s/property
 
 VERIFICATION FAILED

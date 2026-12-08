@@ -1,174 +1,271 @@
 {
-  "id": 47514598887,
-  "name": "Lab4 Python tests",
+  "id": 47825028877,
+  "name": "Lab4 analysis and verification",
   "event": "push",
-  "head_sha": "1548c4a88180b4d5552bc1d1db0ad153058fa189",
-  "head_branch": "codex/lab4-analysis-20261205",
+  "head_sha": "064c9f2d9154fd7edd18f283ee5947834dc11c07",
+  "head_branch": "codex/lab4-formal-revision-20261207",
   "status": "completed",
   "conclusion": "success",
-  "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47514598887",
-  "created_at": "2026-12-05T11:27:57Z",
-  "updated_at": "2026-12-05T11:28:34Z",
+  "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47825028877",
+  "created_at": "2026-12-07T12:55:19Z",
+  "updated_at": "2026-12-07T12:56:28Z",
   "jobs": [
     {
-      "id": 145657223183,
-      "name": "Unit and seven-module integration tests",
+      "id": 146648993924,
+      "name": "ESBMC source models and real-service replays",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47514598887/job/145657223183",
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47825028877/job/146648993924",
       "steps": [
         {
           "name": "Set up job",
           "status": "completed",
           "conclusion": "success",
           "number": 1,
-          "started_at": "2026-12-05T11:28:00Z",
-          "completed_at": "2026-12-05T11:28:00Z"
+          "started_at": "2026-12-07T12:55:22Z",
+          "completed_at": "2026-12-07T12:55:23Z"
         },
         {
-          "name": "Checkout repository",
+          "name": "Checkout",
           "status": "completed",
           "conclusion": "success",
           "number": 2,
-          "started_at": "2026-12-05T11:28:00Z",
-          "completed_at": "2026-12-05T11:28:02Z"
+          "started_at": "2026-12-07T12:55:23Z",
+          "completed_at": "2026-12-07T12:55:29Z"
         },
         {
-          "name": "Set up Python 3.12",
+          "name": "Python 3.12",
           "status": "completed",
           "conclusion": "success",
           "number": 3,
-          "started_at": "2026-12-05T11:28:02Z",
-          "completed_at": "2026-12-05T11:28:02Z"
+          "started_at": "2026-12-07T12:55:29Z",
+          "completed_at": "2026-12-07T12:55:29Z"
+        },
+        {
+          "name": "Install test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-07T12:55:29Z",
+          "completed_at": "2026-12-07T12:55:43Z"
+        },
+        {
+          "name": "Install ESBMC 8.8",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-07T12:55:43Z",
+          "completed_at": "2026-12-07T12:55:45Z"
+        },
+        {
+          "name": "Generate source models and run solver",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-07T12:55:45Z",
+          "completed_at": "2026-12-07T12:56:23Z"
+        },
+        {
+          "name": "Upload formal evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-07T12:56:23Z",
+          "completed_at": "2026-12-07T12:56:24Z"
+        },
+        {
+          "name": "Post Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-07T12:56:24Z",
+          "completed_at": "2026-12-07T12:56:24Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T12:56:24Z",
+          "completed_at": "2026-12-07T12:56:26Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-07T12:56:26Z",
+          "completed_at": "2026-12-07T12:56:26Z"
+        }
+      ]
+    },
+    {
+      "id": 146648994362,
+      "name": "Snapshot tests and individual repairs",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47825028877/job/146648994362",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-07T12:55:22Z",
+          "completed_at": "2026-12-07T12:55:23Z"
+        },
+        {
+          "name": "Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-07T12:55:23Z",
+          "completed_at": "2026-12-07T12:55:25Z"
+        },
+        {
+          "name": "Python 3.12",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-07T12:55:25Z",
+          "completed_at": "2026-12-07T12:55:25Z"
         },
         {
           "name": "Install project and test dependencies",
           "status": "completed",
           "conclusion": "success",
           "number": 4,
-          "started_at": "2026-12-05T11:28:02Z",
-          "completed_at": "2026-12-05T11:28:08Z"
+          "started_at": "2026-12-07T12:55:25Z",
+          "completed_at": "2026-12-07T12:55:29Z"
         },
         {
-          "name": "Run all unit and integration tests",
+          "name": "Verify snapshots, coverage and each repair",
           "status": "completed",
           "conclusion": "success",
           "number": 5,
-          "started_at": "2026-12-05T11:28:08Z",
-          "completed_at": "2026-12-05T11:28:14Z"
+          "started_at": "2026-12-07T12:55:29Z",
+          "completed_at": "2026-12-07T12:55:44Z"
         },
         {
-          "name": "Upload JUnit and coverage",
+          "name": "Build wheel and sdist",
           "status": "completed",
           "conclusion": "success",
           "number": 6,
-          "started_at": "2026-12-05T11:28:14Z",
-          "completed_at": "2026-12-05T11:28:15Z"
+          "started_at": "2026-12-07T12:55:44Z",
+          "completed_at": "2026-12-07T12:55:45Z"
         },
         {
-          "name": "Post Set up Python 3.12",
+          "name": "Upload test evidence",
           "status": "completed",
           "conclusion": "success",
-          "number": 11,
-          "started_at": "2026-12-05T11:28:15Z",
-          "completed_at": "2026-12-05T11:28:15Z"
+          "number": 7,
+          "started_at": "2026-12-07T12:55:45Z",
+          "completed_at": "2026-12-07T12:55:47Z"
         },
         {
-          "name": "Post Checkout repository",
+          "name": "Post Python 3.12",
           "status": "completed",
           "conclusion": "success",
-          "number": 12,
-          "started_at": "2026-12-05T11:28:15Z",
-          "completed_at": "2026-12-05T11:28:15Z"
+          "number": 13,
+          "started_at": "2026-12-07T12:55:47Z",
+          "completed_at": "2026-12-07T12:55:47Z"
+        },
+        {
+          "name": "Post Checkout",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-07T12:55:47Z",
+          "completed_at": "2026-12-07T12:55:47Z"
         },
         {
           "name": "Complete job",
           "status": "completed",
           "conclusion": "success",
-          "number": 13,
-          "started_at": "2026-12-05T11:28:15Z",
-          "completed_at": "2026-12-05T11:28:15Z"
+          "number": 15,
+          "started_at": "2026-12-07T12:55:47Z",
+          "completed_at": "2026-12-07T12:55:47Z"
         }
       ]
     },
     {
-      "id": 145657223471,
-      "name": "Bounded Atheris experiment and regression",
+      "id": 146648994532,
+      "name": "Bounded Atheris discovery and regression",
       "status": "completed",
       "conclusion": "success",
-      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47514598887/job/145657223471",
+      "html_url": "https://github.com/wxdwxdwxdzxzx/software-engineering-labs/actions/runs/47825028877/job/146648994532",
       "steps": [
         {
           "name": "Set up job",
           "status": "completed",
           "conclusion": "success",
           "number": 1,
-          "started_at": "2026-12-05T11:28:00Z",
-          "completed_at": "2026-12-05T11:28:03Z"
+          "started_at": "2026-12-07T12:55:23Z",
+          "completed_at": "2026-12-07T12:55:25Z"
         },
         {
-          "name": "Checkout repository",
+          "name": "Checkout",
           "status": "completed",
           "conclusion": "success",
           "number": 2,
-          "started_at": "2026-12-05T11:28:03Z",
-          "completed_at": "2026-12-05T11:28:07Z"
+          "started_at": "2026-12-07T12:55:25Z",
+          "completed_at": "2026-12-07T12:55:31Z"
         },
         {
-          "name": "Set up Python 3.12",
+          "name": "Python 3.12",
           "status": "completed",
           "conclusion": "success",
           "number": 3,
-          "started_at": "2026-12-05T11:28:07Z",
-          "completed_at": "2026-12-05T11:28:07Z"
+          "started_at": "2026-12-07T12:55:31Z",
+          "completed_at": "2026-12-07T12:55:32Z"
         },
         {
           "name": "Install Atheris",
           "status": "completed",
           "conclusion": "success",
           "number": 4,
-          "started_at": "2026-12-05T11:28:07Z",
-          "completed_at": "2026-12-05T11:28:11Z"
+          "started_at": "2026-12-07T12:55:32Z",
+          "completed_at": "2026-12-07T12:55:37Z"
         },
         {
-          "name": "Run bounded discovery, replay and fixed regression",
+          "name": "Discover, classify, minimize and replay",
           "status": "completed",
           "conclusion": "success",
           "number": 5,
-          "started_at": "2026-12-05T11:28:11Z",
-          "completed_at": "2026-12-05T11:28:29Z"
+          "started_at": "2026-12-07T12:55:37Z",
+          "completed_at": "2026-12-07T12:55:54Z"
         },
         {
-          "name": "Upload original fuzz inputs and logs",
+          "name": "Upload fuzz evidence",
           "status": "completed",
           "conclusion": "success",
           "number": 6,
-          "started_at": "2026-12-05T11:28:29Z",
-          "completed_at": "2026-12-05T11:28:31Z"
+          "started_at": "2026-12-07T12:55:54Z",
+          "completed_at": "2026-12-07T12:55:56Z"
         },
         {
-          "name": "Post Set up Python 3.12",
+          "name": "Post Python 3.12",
           "status": "completed",
           "conclusion": "success",
           "number": 11,
-          "started_at": "2026-12-05T11:28:31Z",
-          "completed_at": "2026-12-05T11:28:31Z"
+          "started_at": "2026-12-07T12:55:56Z",
+          "completed_at": "2026-12-07T12:55:56Z"
         },
         {
-          "name": "Post Checkout repository",
+          "name": "Post Checkout",
           "status": "completed",
           "conclusion": "success",
           "number": 12,
-          "started_at": "2026-12-05T11:28:31Z",
-          "completed_at": "2026-12-05T11:28:31Z"
+          "started_at": "2026-12-07T12:55:56Z",
+          "completed_at": "2026-12-07T12:55:57Z"
         },
         {
           "name": "Complete job",
           "status": "completed",
           "conclusion": "success",
           "number": 13,
-          "started_at": "2026-12-05T11:28:31Z",
-          "completed_at": "2026-12-05T11:28:31Z"
+          "started_at": "2026-12-07T12:55:57Z",
+          "completed_at": "2026-12-07T12:55:57Z"
         }
       ]
     }

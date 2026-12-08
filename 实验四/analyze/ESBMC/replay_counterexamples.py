@@ -95,12 +95,15 @@ def main():
         json.dumps(dict(records=records), ensure_ascii=False, indent=2), encoding="utf8")
     tp = {
         "INJ-02": dict(target="A", finding="Postal paid freight is saved as zero", snapshot="injected",
-            solver="runs/revision_20261207/injected_freight.stdout.txt", replay="runs/revision_20261207/counterexample_replay.json",
+            solver="runs/revision_20261207/injected_freight.stderr.txt", replay="runs/revision_20261207/counterexample_replay.json",
             regression="I05", classification="true_positive"),
         "INJ-03": dict(target="B", finding="Waiting reservation remains active at its deadline", snapshot="injected",
-            solver="runs/revision_20261207/injected_expiry.stdout.txt", replay="runs/revision_20261207/counterexample_replay.json",
+            solver="runs/revision_20261207/injected_expiry.stderr.txt", replay="runs/revision_20261207/counterexample_replay.json",
             regression="I06", classification="true_positive"),
     }
+    for record in tp.values():
+        for key in ["solver","replay"]:
+            record[key] = record[key].replace("runs/revision_20261207", args.results.resolve().parent.relative_to(HERE).as_posix())
     mapping = json.loads((HERE/"source_mapping.json").read_text(encoding="utf8"))
     for number, (defect, record) in enumerate(tp.items(), 1):
         key = "freight" if record["target"] == "A" else "expiry"

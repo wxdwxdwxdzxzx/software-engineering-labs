@@ -21,9 +21,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -35,7 +36,7 @@
             "is_postal": 1,
             "free_shipping": 0
           },
-          "raw": "State 2 file reach_A_postal_paid.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_A_postal_paid.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_postal_paid.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891137 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000001)\n\nState 10 file reach_A_postal_paid.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 1\n\nState 11 file reach_A_postal_paid.py line 8 column 0 thread 0\n----------------------------------------------------\n  free_shipping = 0\n\nState 12 file reach_A_postal_paid.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_postal_paid.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.055s\n\n** Results:\nreach_A_postal_paid.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.015s • Avg: 0.015s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_A_postal_paid.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_A_postal_paid.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_postal_paid.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891137 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000001)\n\nState 10 file reach_A_postal_paid.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 1\n\nState 11 file reach_A_postal_paid.py line 8 column 0 thread 0\n----------------------------------------------------\n  free_shipping = 0\n\nState 12 file reach_A_postal_paid.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_postal_paid.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.015s\n\n** Results:\nreach_A_postal_paid.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_A_postal_paid.stdout.txt",
@@ -54,9 +55,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -68,7 +70,7 @@
             "is_postal": 1,
             "free_shipping": 1
           },
-          "raw": "State 2 file reach_A_postal_free.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_A_postal_free.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 6 file reach_A_postal_free.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)\n\nState 10 file reach_A_postal_free.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 1\n\nState 11 file reach_A_postal_free.py line 8 column 0 thread 0\n----------------------------------------------------\n  free_shipping = 1\n\nState 12 file reach_A_postal_free.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_postal_free.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.016s\n\n** Results:\nreach_A_postal_free.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_A_postal_free.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_A_postal_free.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 6 file reach_A_postal_free.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)\n\nState 10 file reach_A_postal_free.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 1\n\nState 11 file reach_A_postal_free.py line 8 column 0 thread 0\n----------------------------------------------------\n  free_shipping = 1\n\nState 12 file reach_A_postal_free.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_postal_free.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.013s\n\n** Results:\nreach_A_postal_free.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_A_postal_free.stdout.txt",
@@ -87,9 +89,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -100,7 +103,7 @@
             "freight_cents": 32891136,
             "is_postal": 0
           },
-          "raw": "State 2 file reach_A_face_to_face.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_A_face_to_face.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_face_to_face.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)\n\nState 10 file reach_A_face_to_face.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 0\n\nState 11 file reach_A_face_to_face.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_face_to_face.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.014s\n\n** Results:\nreach_A_face_to_face.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_A_face_to_face.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_A_face_to_face.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_face_to_face.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 32891136 (00000000 00000000 00000000 00000000 00000001 11110101 11100001 00000000)\n\nState 10 file reach_A_face_to_face.py line 7 column 0 thread 0\n----------------------------------------------------\n  is_postal = 0\n\nState 11 file reach_A_face_to_face.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_face_to_face.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.013s\n\n** Results:\nreach_A_face_to_face.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_A_face_to_face.stdout.txt",
@@ -119,9 +122,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -131,7 +135,7 @@
             "free_flag": 0,
             "freight_cents": 0
           },
-          "raw": "State 2 file reach_A_zero_fee.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_A_zero_fee.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_zero_fee.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 10 file reach_A_zero_fee.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_zero_fee.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.016s\n\n** Results:\nreach_A_zero_fee.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_A_zero_fee.py line 1 column 0 thread 0\n----------------------------------------------------\n  mode_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_A_zero_fee.py line 2 column 0 thread 0\n----------------------------------------------------\n  free_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_A_zero_fee.py line 3 column 0 thread 0\n----------------------------------------------------\n  freight_cents = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 10 file reach_A_zero_fee.py line 11 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_A_zero_fee.py line 11 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.011s\n\n** Results:\nreach_A_zero_fee.py\n  FAILED       [global.assertion.1]  line 11  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_A_zero_fee.stdout.txt",
@@ -150,9 +154,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -167,7 +172,7 @@
             "has_current": 1,
             "deadline": 1924231747587
           },
-          "raw": "State 2 file reach_B_before.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_before.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_before.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_before.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 10 file reach_B_before.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1924145347587 (00000000 00000000 00000001 10111111 11111111 11111111 11111100 00000011)\n\nState 12 file reach_B_before.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1907045423106 (00000000 00000000 00000001 10111100 00000100 11000011 11011000 00000010)\n\nState 19 file reach_B_before.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_before.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 1924231747587 (00000000 00000000 00000001 11000000 00000101 00100110 01011000 00000011)\n\nState 21 file reach_B_before.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_before.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.020s\n\n** Results:\nreach_B_before.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.004s • Avg: 0.004s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_B_before.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_before.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_before.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_before.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 10 file reach_B_before.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1924145347587 (00000000 00000000 00000001 10111111 11111111 11111111 11111100 00000011)\n\nState 12 file reach_B_before.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1907045423106 (00000000 00000000 00000001 10111100 00000100 11000011 11011000 00000010)\n\nState 19 file reach_B_before.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_before.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 1924231747587 (00000000 00000000 00000001 11000000 00000101 00100110 01011000 00000011)\n\nState 21 file reach_B_before.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_before.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.013s\n\n** Results:\nreach_B_before.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_B_before.stdout.txt",
@@ -186,9 +191,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -222,9 +228,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -239,7 +246,7 @@
             "has_current": 1,
             "deadline": 2199109654529
           },
-          "raw": "State 2 file reach_B_after.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_after.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_after.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_after.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 10 file reach_B_after.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 2199023254529 (00000000 00000000 00000001 11111111 11111111 11111111 11111100 00000001)\n\nState 12 file reach_B_after.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 3552708122629 (00000000 00000000 00000011 00111011 00101101 11100111 11011000 00000101)\n\nState 19 file reach_B_after.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_after.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 2199109654529 (00000000 00000000 00000010 00000000 00000101 00100110 01011000 00000001)\n\nState 21 file reach_B_after.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_after.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.016s\n\n** Results:\nreach_B_after.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_B_after.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_after.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_after.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_after.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 10 file reach_B_after.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 2199023254529 (00000000 00000000 00000001 11111111 11111111 11111111 11111100 00000001)\n\nState 12 file reach_B_after.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 3552708122629 (00000000 00000000 00000011 00111011 00101101 11100111 11011000 00000101)\n\nState 19 file reach_B_after.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_after.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 2199109654529 (00000000 00000000 00000010 00000000 00000101 00100110 01011000 00000001)\n\nState 21 file reach_B_after.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_after.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.014s\n\n** Results:\nreach_B_after.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_B_after.stdout.txt",
@@ -258,9 +265,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -274,7 +282,7 @@
             "now": 1903421544449,
             "has_current": 1
           },
-          "raw": "State 2 file reach_B_other_state.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_other_state.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 2 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000010)\n\nState 6 file reach_B_other_state.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_other_state.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_other_state.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335144449 (00000000 00000000 00000001 10111011 00100111 10011101 01111100 00000001)\n\nState 12 file reach_B_other_state.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_other_state.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_other_state.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_other_state.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.016s\n\n** Results:\nreach_B_other_state.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_B_other_state.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_other_state.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 2 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000010)\n\nState 6 file reach_B_other_state.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_other_state.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_other_state.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335144449 (00000000 00000000 00000001 10111011 00100111 10011101 01111100 00000001)\n\nState 12 file reach_B_other_state.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_other_state.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_other_state.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_other_state.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.013s\n\n** Results:\nreach_B_other_state.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_B_other_state.stdout.txt",
@@ -293,9 +301,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -309,7 +318,7 @@
             "now": 1903421544449,
             "has_current": 0
           },
-          "raw": "State 2 file reach_B_no_current.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_B_no_current.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_no_current.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_no_current.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_no_current.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335668737 (00000000 00000000 00000001 10111011 00100111 10100101 01111100 00000001)\n\nState 12 file reach_B_no_current.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_no_current.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 0\n\nState 20 file reach_B_no_current.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_no_current.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.015s\n\n** Results:\nreach_B_no_current.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.003s • Avg: 0.003s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_B_no_current.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 4 file reach_B_no_current.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_no_current.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file reach_B_no_current.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_no_current.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335668737 (00000000 00000000 00000001 10111011 00100111 10100101 01111100 00000001)\n\nState 12 file reach_B_no_current.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_no_current.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 0\n\nState 20 file reach_B_no_current.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_no_current.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.012s\n\n** Results:\nreach_B_no_current.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_B_no_current.stdout.txt",
@@ -328,9 +337,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "reachable",
       "counterexamples": [
@@ -344,7 +354,7 @@
             "now": 1903421544449,
             "has_current": 1
           },
-          "raw": "State 2 file reach_B_only_id_mismatch.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_only_id_mismatch.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_only_id_mismatch.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 483328 (00000000 00000000 00000000 00000000 00000000 00000111 01100000 00000000)\n\nState 8 file reach_B_only_id_mismatch.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_only_id_mismatch.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335144449 (00000000 00000000 00000001 10111011 00100111 10011101 01111100 00000001)\n\nState 12 file reach_B_only_id_mismatch.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_only_id_mismatch.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_only_id_mismatch.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_only_id_mismatch.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.016s\n\n** Results:\nreach_B_only_id_mismatch.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.002s • Avg: 0.002s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file reach_B_only_id_mismatch.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file reach_B_only_id_mismatch.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file reach_B_only_id_mismatch.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 483328 (00000000 00000000 00000000 00000000 00000000 00000111 01100000 00000000)\n\nState 8 file reach_B_only_id_mismatch.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 475713 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000001)\n\nState 10 file reach_B_only_id_mismatch.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1903335144449 (00000000 00000000 00000001 10111011 00100111 10011101 01111100 00000001)\n\nState 12 file reach_B_only_id_mismatch.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1903421544449 (00000000 00000000 00000001 10111011 00101100 11000011 11011000 00000001)\n\nState 19 file reach_B_only_id_mismatch.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file reach_B_only_id_mismatch.py line 17 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file reach_B_only_id_mismatch.py line 17 column 4\n  assertion !1\n  !1\n\nBMC program time: 0.014s\n\n** Results:\nreach_B_only_id_mismatch.py\n  FAILED       [global.assertion.1]  line 17  assertion !1\n\n** 1 of 1 properties failed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.003s • Avg: 0.003s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "reach_B_only_id_mismatch.stdout.txt",
@@ -363,9 +373,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 0,
       "status": "verified",
       "counterexamples": [],
@@ -385,9 +396,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 0,
       "status": "verified",
       "counterexamples": [],
@@ -407,9 +419,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "counterexample",
       "counterexamples": [
@@ -452,9 +465,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 1,
       "status": "counterexample",
       "counterexamples": [
@@ -470,7 +484,7 @@
             "deadline": 1923822639121,
             "eligible": 1
           },
-          "raw": "State 2 file injected_expiry.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file injected_expiry.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file injected_expiry.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file injected_expiry.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 10 file injected_expiry.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1923736239121 (00000000 00000000 00000001 10111111 11100111 10011101 01111100 00010001)\n\nState 12 file injected_expiry.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1923822639121 (00000000 00000000 00000001 10111111 11101100 11000011 11011000 00010001)\n\nState 19 file injected_expiry.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file injected_expiry.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 1923822639121 (00000000 00000000 00000001 10111111 11101100 11000011 11011000 00010001)\n\nState 21 file injected_expiry.py line 22 column 0 thread 0\n----------------------------------------------------\n  eligible = 1\n\nState 22 file injected_expiry.py line 28 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file injected_expiry.py line 28 column 4\n  assertion expired\n  expired\n\nBMC program time: 0.040s\n\n** Results:\ninjected_expiry.py\n  PASSED       [global.assertion.1]  line 24  assertion !expired\n  PASSED       [global.assertion.2]  line 26  assertion !expired\n  FAILED       [global.assertion.3]  line 28  assertion expired\n\n** 1 of 3 properties failed, 2 passed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.010s • Avg: 0.003s/property\n\nVERIFICATION FAILED"
+          "raw": "State 2 file injected_expiry.py line 1 column 0 thread 0\n----------------------------------------------------\n  current_flag = 1 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001)\n\nState 4 file injected_expiry.py line 2 column 0 thread 0\n----------------------------------------------------\n  state_code = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 6 file injected_expiry.py line 3 column 0 thread 0\n----------------------------------------------------\n  current_id = 475714 (00000000 00000000 00000000 00000000 00000000 00000111 01000010 01000010)\n\nState 8 file injected_expiry.py line 4 column 0 thread 0\n----------------------------------------------------\n  only_id = 0 (00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000)\n\nState 10 file injected_expiry.py line 5 column 0 thread 0\n----------------------------------------------------\n  created_at = 1923736239121 (00000000 00000000 00000001 10111111 11100111 10011101 01111100 00010001)\n\nState 12 file injected_expiry.py line 6 column 0 thread 0\n----------------------------------------------------\n  now = 1923822639121 (00000000 00000000 00000001 10111111 11101100 11000011 11011000 00010001)\n\nState 19 file injected_expiry.py line 13 column 0 thread 0\n----------------------------------------------------\n  has_current = 1\n\nState 20 file injected_expiry.py line 14 column 0 thread 0\n----------------------------------------------------\n  deadline = 1923822639121 (00000000 00000000 00000001 10111111 11101100 11000011 11011000 00010001)\n\nState 21 file injected_expiry.py line 22 column 0 thread 0\n----------------------------------------------------\n  eligible = 1\n\nState 22 file injected_expiry.py line 28 column 4 thread 0\n----------------------------------------------------\nViolated property:\n  file injected_expiry.py line 28 column 4\n  assertion expired\n  expired\n\nBMC program time: 0.034s\n\n** Results:\ninjected_expiry.py\n  PASSED       [global.assertion.1]  line 24  assertion !expired\n  PASSED       [global.assertion.2]  line 26  assertion !expired\n  FAILED       [global.assertion.3]  line 28  assertion expired\n\n** 1 of 3 properties failed, 2 passed\nSolver: Z3 v4.13.3 • Decision procedure total time: 0.010s • Avg: 0.003s/property\n\nVERIFICATION FAILED"
         }
       ],
       "stdout": "injected_expiry.stdout.txt",
@@ -489,9 +503,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 0,
       "status": "verified",
       "counterexamples": [],
@@ -511,9 +526,10 @@
         "1",
         "--multi-property",
         "--python",
-        "C:\\Users\\admin\\AppData\\Local\\Programs\\Python\\Python312\\python.exe"
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe"
       ],
-      "cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
+      "cwd": "C:\\Users\\admin\\AppData\\Local\\Temp\\lab4-esbmc-6pixwkpz",
+      "source_cwd": "E:\\软件工程实验\\_lab4_formal_revision_20261207\\实验四\\analyze\\ESBMC\\models",
       "exit_code": 0,
       "status": "verified",
       "counterexamples": [],

@@ -2,7 +2,7 @@ Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
 Parsing reach_A_zero_fee.py
 Converting
 Generating GOTO Program
-GOTO program creation time: 0.922s
+GOTO program creation time: 0.867s
 GOTO program processing time: 0.000s
 Starting Bounded Model Checking
 Symex completed in: 0.002s (123 assignments)
@@ -38,7 +38,7 @@ Violated property:
   assertion !1
   !1
 
-BMC program time: 0.016s
+BMC program time: 0.011s
 
 ** Results:
 reach_A_zero_fee.py

@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="3.351" timestamp="2026-12-08T12:46:33.092097+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x00000257754CD1C0&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="4" time="1.886" timestamp="2026-12-08T12:48:59.545803+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000002277FC3D260&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -49,7 +49,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:95: InvalidOperation
 During handling of the above exception, another exception occurred:
 
 value = 'abc', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000025775550360&gt;
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x000002277FC9C4A0&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -113,7 +113,7 @@ value = 'abc', allow_zero = False
                                                 ^^^^^
 E           NameError: name 'error' is not defined
 
-analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="1.572"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x000002577552BDD0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'oElGIlsSNDSm8o5q_Y93eoqarPkO7v0K29tJHFee6Ao'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.875"><failure message="assert 0 == 680">env = namespace(m=&lt;marketplace.app.Market object at 0x000002277FCA3860&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': '5N8ZtlrWXkgRDM5faMFpVhX_-630XGRsqrm9W3-i8yA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I05_freight_snapshot_matches_listing(env):
         e = env
@@ -124,7 +124,7 @@ analyze\fixtures\injected\src\marketplace\domain.py:108: NameError</failure></te
 &gt;       assert detail["freight_cents"] == 680
 E       assert 0 == 680
 
-test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="1.636"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x00000257755DE7E0&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x00000257755DE7E0&gt; = &lt;marketplace.app.Market object at 0x00000257755DE840&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x00000257755DE840&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': '5viGWl_KFP8BNWJPfggthkTsPHWfxk2AflaLhFtMn14'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.894"><failure message="AssertionError: assert False&#10; +  where False = expire_reservation(1)&#10; +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000002277FD631D0&gt;.expire_reservation&#10; +      where &lt;marketplace.bookings.Bookings object at 0x000002277FD631D0&gt; = &lt;marketplace.app.Market object at 0x000002277FD625A0&gt;.bookings&#10;[+1 more line; full report in element text]">env = namespace(m=&lt;marketplace.app.Market object at 0x000002277FD625A0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x0..., 'admin': 'zZtcBJtmPaLYCIl-JT0JK9SKMRA5t4rPBLlgsScRvxQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 
     def test_I06_expiry_at_exact_deadline(env):
         e = env
@@ -136,8 +136,8 @@ test\integration\test_trade.py:235: AssertionError</failure></testcase><testcase
 &gt;       assert e.m.bookings.expire_reservation(rid)
 E       AssertionError: assert False
 E        +  where False = expire_reservation(1)
-E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x00000257755DE7E0&gt;.expire_reservation
-E        +      where &lt;marketplace.bookings.Bookings object at 0x00000257755DE7E0&gt; = &lt;marketplace.app.Market object at 0x00000257755DE840&gt;.bookings
-E        +        where &lt;marketplace.app.Market object at 0x00000257755DE840&gt; = namespace(m=&lt;marketplace.app.Market object at 0x00000257755DE840&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x00000257755DE870&gt;, t={'seller': '9qtebiEuZaf8XNHStUCo_I4c3gUqmdkqeCSqNSkcvPI', 'buyer': 'KWrW4BJNxOUEiym5OjqNBJ8YflzHCUu6oQN-gaj4aio', 'outsider': 'aWNUNvwnTprbIUNGPhXAgrMUNe5j6duBbzxQ4Di9T9g', 'admin': '5viGWl_KFP8BNWJPfggthkTsPHWfxk2AflaLhFtMn14'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
+E        +    where expire_reservation = &lt;marketplace.bookings.Bookings object at 0x000002277FD631D0&gt;.expire_reservation
+E        +      where &lt;marketplace.bookings.Bookings object at 0x000002277FD631D0&gt; = &lt;marketplace.app.Market object at 0x000002277FD625A0&gt;.bookings
+E        +        where &lt;marketplace.app.Market object at 0x000002277FD625A0&gt; = namespace(m=&lt;marketplace.app.Market object at 0x000002277FD625A0&gt;, clock=&lt;marketplace.domain.ManualClock object at 0x000002277FD62690&gt;, t={'seller': 'mvUZKa7QfJkwU8v7yqHUP4L7PvgGQKhdtKzuHUzdPbM', 'buyer': 'cuOBtSNieHE3JuvAhWIqrqsiU2FLKC7-MMb5aEC1r_A', 'outsider': 'NZmSrr_wFULnqJPsJKcb4vb6wKc3nBEf5SPZQh0HUZk', 'admin': 'zZtcBJtmPaLYCIl-JT0JK9SKMRA5t4rPBLlgsScRvxQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他').m
 
 test\integration\test_trade.py:247: AssertionError</failure></testcase></testsuite></testsuites>

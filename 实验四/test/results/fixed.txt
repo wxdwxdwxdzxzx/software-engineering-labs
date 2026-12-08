@@ -110,4 +110,4 @@ project\src\marketplace\ui_widgets.py       147    147     30      0     0%
 TOTAL                                      3583   2370    970    140    33%
 Coverage XML written to file test/coverage/fixed.xml
 Coverage JSON written to file test/coverage/fixed.json
-============================= 61 passed in 20.41s =============================
+============================= 61 passed in 19.46s =============================

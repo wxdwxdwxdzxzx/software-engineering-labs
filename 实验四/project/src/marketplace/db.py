@@ -4,7 +4,7 @@ import json
 import sqlite3
 import uuid
 from collections.abc import Iterator
-from contextlib import contextmanager
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 from .domain import BusinessError
@@ -131,7 +131,7 @@ class Store:
         path = self.path.with_name(
             self.path.name + f".v{version}-backup-{uuid.uuid4().hex[:12]}.sqlite"
         )
-        with sqlite3.connect(path) as backup:
+        with closing(sqlite3.connect(path)) as backup:
             conn.backup(backup)
         self.migration_backup = path
 

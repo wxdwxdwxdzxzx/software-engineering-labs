@@ -6,7 +6,7 @@
   "src/marketplace/base.py": "2c05c2994df7b7dc225960a59fc111be7afcbd453f7cb1dc3427f91493a6096e",
   "src/marketplace/bookings.py": "6228c1590031de41d1885f33534515c0058d7f55ed73e94cbe5bbca6dd73bb74",
   "src/marketplace/contracts.py": "5a1d408eed019ff8993d1d613132220cf12649d85eec0a5bea426c45546083c9",
-  "src/marketplace/db.py": "f85bf1ade326d64222b63745d707b94b403d309c191d2ef6218ead5825c20203",
+  "src/marketplace/db.py": "cc67d506c0735064b458920148a113d96c1dc488c4c19b71d9b311fde3417cd4",
   "src/marketplace/delivery.py": "1d1dd1e6e1c388f628812baa095b1e55b81b3ae3d7a055b45734ab540afc0926",
   "src/marketplace/domain.py": "ecffb49e44497cad0b9978b20fd5db6917d74575af065126e27d91739d39700e",
   "src/marketplace/handoff.py": "edcc2f8970301f3c1ca477771156a4c991a58be5e7b66444d1242c8bdc38ddae",

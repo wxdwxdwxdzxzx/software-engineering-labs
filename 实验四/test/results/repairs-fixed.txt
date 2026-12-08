@@ -13,4 +13,4 @@ test/integration/test_trade.py::test_I05_freight_snapshot_matches_listing PASSED
 test/integration/test_trade.py::test_I06_expiry_at_exact_deadline PASSED [100%]
 
 - generated xml file: E:\软件工程实验\_lab4_revision_20261208\test\results\repairs-fixed.xml -
-============================== 4 passed in 3.27s ==============================
+============================== 4 passed in 1.93s ==============================

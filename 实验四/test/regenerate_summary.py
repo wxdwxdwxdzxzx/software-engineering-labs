@@ -1,5 +1,6 @@
 """Derive current summaries from JUnit, measured calls, coverage and tool records."""
 import json
+import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
@@ -62,6 +63,7 @@ def main():
     write("analyze/detection_matrix.json",matrix)
     formal=read("analyze/ESBMC/runs/revision_20261208/results.json")
     summary=dict(tests=tests,coverage=cov,analysis=evaluation,
+        formal_provenance="checked_in_local_reference_not_parallel_job_output" if os.environ.get("GITHUB_ACTIONS") else "local_revision_20261208",
         formal={r["name"]:r["status"] for r in formal["records"]},
         source="Latest JUnit XML, fixed-unit call observations, coverage JSON and raw analysis records.")
     write("test/results/summary.json",summary)

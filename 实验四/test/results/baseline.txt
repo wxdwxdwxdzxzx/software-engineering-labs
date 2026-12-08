@@ -71,7 +71,7 @@ test/integration/test_trade.py::test_I09_issue_reject_withdraw_and_region_regres
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x0000022F62905E40>
+amount_observer = <function amount_observer.<locals>.observe at 0x000002679D809B20>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -108,7 +108,7 @@ test\unit\test_amount.py:59: Failed
 _______________ test_rejected_amount[U-33-BASE01-long-fraction] _______________
 
 value = '1.23000000000000000000000000001', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x0000022F62906D40>
+amount_observer = <function amount_observer.<locals>.observe at 0x000002679D80A980>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -144,7 +144,7 @@ E       Failed: DID NOT RAISE BusinessError
 test\unit\test_amount.py:59: Failed
 _______________ test_U36_does_not_inherit_low_ambient_precision _______________
 
-amount_observer = <function amount_observer.<locals>.observe at 0x0000022F629071A0>
+amount_observer = <function amount_observer.<locals>.observe at 0x000002679D80ADE0>
 
     def test_U36_does_not_inherit_low_ambient_precision(amount_observer):
         with localcontext() as context:
@@ -189,7 +189,7 @@ E           marketplace.domain.BusinessError: 金额须大于0且不超过999999
 analyze\fixtures\baseline\src\marketplace\domain.py:111: BusinessError
 _________ test_U37_long_fraction_rejected_with_low_ambient_precision __________
 
-amount_observer = <function amount_observer.<locals>.observe at 0x0000022F62907100>
+amount_observer = <function amount_observer.<locals>.observe at 0x000002679D80AD40>
 
     def test_U37_long_fraction_rejected_with_low_ambient_precision(amount_observer):
         with localcontext() as context:
@@ -201,7 +201,7 @@ E           Failed: DID NOT RAISE BusinessError
 test\unit\test_amount.py:73: Failed
 ___________________________ test_N05_legacy[agree] ____________________________
 
-tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-36/test_N05_legacy_agree_0')
+tmp_path = WindowsPath('C:/Users/admin/AppData/Local/Temp/pytest-of-admin/pytest-41/test_N05_legacy_agree_0')
 action = 'agree'
 
     @pytest.mark.parametrize("action",["agree","reject","timeout","complete"])
@@ -221,7 +221,7 @@ analyze\fixtures\baseline\src\marketplace\base.py:148: in execute
     assert_consistent(conn, product_id)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-conn = <sqlite3.Connection object at 0x0000022F62946D40>, product_id = 1
+conn = <sqlite3.Connection object at 0x000002679D89AA70>, product_id = 1
 
     def assert_consistent(conn, product_id):
         """Validate cross-table invariants before committing every product command."""
@@ -251,7 +251,7 @@ E                   RuntimeError: fulfillment/reservation invariant violated
 analyze\fixtures\baseline\src\marketplace\db.py:324: RuntimeError
 ______________________ test_N06_draft_delete[True-False] ______________________
 
-self = <marketplace.db.Store object at 0x0000022F628D3F50>
+self = <marketplace.db.Store object at 0x000002679D7CE8D0>
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -267,7 +267,7 @@ analyze\fixtures\baseline\src\marketplace\base.py:146: in execute
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-conn = <sqlite3.Connection object at 0x0000022F629475B0>
+conn = <sqlite3.Connection object at 0x000002679D89B2E0>
 user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
 item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
 now = 1788192000000
@@ -292,7 +292,7 @@ analyze\fixtures\baseline\src\marketplace\products.py:229: IntegrityError
 
 The above exception was the direct cause of the following exception:
 
-env = namespace(m=<marketplace.app.Market object at 0x0000022F628D34D0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'WR4juzkf-qvLx2uMswWjVclrRdIsoDCDk8lcg-XQTrU'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000002679D7CE8A0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'VJvYHDShi1hN43EF52F4toFe8NTTr4amVfgcbx8eUgQ'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 edited = True, pictured = False
 
     @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
@@ -317,7 +317,7 @@ C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in
     self.gen.throw(value)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <marketplace.db.Store object at 0x0000022F628D3F50>
+self = <marketplace.db.Store object at 0x000002679D7CE8D0>
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -334,7 +334,7 @@ E               marketplace.domain.BusinessError: 数据库操作失败，本次
 analyze\fixtures\baseline\src\marketplace\db.py:264: BusinessError
 ______________________ test_N06_draft_delete[True-True] _______________________
 
-self = <marketplace.db.Store object at 0x0000022F6295D250>
+self = <marketplace.db.Store object at 0x000002679D84ADE0>
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -350,7 +350,7 @@ analyze\fixtures\baseline\src\marketplace\base.py:146: in execute
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-conn = <sqlite3.Connection object at 0x0000022F629DE3E0>
+conn = <sqlite3.Connection object at 0x000002679D8F6110>
 user = {'id': 2, 'username': 'lab_seller', 'role': 'user', 'status': '正常', ...}
 item = {'id': 1, 'seller_id': 2, 'title': 'edited', 'category': '', ...}
 now = 1788192000000
@@ -375,7 +375,7 @@ analyze\fixtures\baseline\src\marketplace\products.py:229: IntegrityError
 
 The above exception was the direct cause of the following exception:
 
-env = namespace(m=<marketplace.app.Market object at 0x0000022F6295D760>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'GG6wPy3_FuSQqBYC2C8OZU3UeBJ9DfirX8RBO7MClXo'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000002679D84AF30>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'GOkWa8YObTVVtz7LlHSQUdbWpBiE6JJUowsnj7Pefi8'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 edited = True, pictured = True
 
     @pytest.mark.parametrize("edited,pictured",[(False,False),(True,False),(True,True)])
@@ -400,7 +400,7 @@ C:\Users\admin\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158: in
     self.gen.throw(value)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
 
-self = <marketplace.db.Store object at 0x0000022F6295D250>
+self = <marketplace.db.Store object at 0x000002679D84ADE0>
 
     @contextmanager
     def transaction(self) -> Iterator[sqlite3.Connection]:
@@ -417,7 +417,7 @@ E               marketplace.domain.BusinessError: 数据库操作失败，本次
 analyze\fixtures\baseline\src\marketplace\db.py:264: BusinessError
 _______________________ test_N08_place_region_edit[22] ________________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000022F62AF1CA0>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'hWAd21qb1E3oNzXoU0ZWdHiLOKADIzB-OKeSsM1AI34'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000002679D9A6150>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'LzUrhQk-Z7mK7NLDyVKWRIKx0gCRpqPQr2EAF2iOWyA'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 length = 22
 
     @pytest.mark.parametrize("length",[22,40])
@@ -459,7 +459,7 @@ E           marketplace.domain.BusinessError: 所在区域长度应为0至40个�
 analyze\fixtures\baseline\src\marketplace\domain.py:75: BusinessError
 _______________________ test_N08_place_region_edit[40] ________________________
 
-env = namespace(m=<marketplace.app.Market object at 0x0000022F62AF2570>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'rKHhRCEmbTidVXWw948Laphsay0dxGQWvSj-e_mtmL8'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
+env = namespace(m=<marketplace.app.Market object at 0x000002679D9A6570>, clock=<marketplace.domain.ManualClock object at 0x0..., 'admin': 'ei818-gndlKnpGitMb0e4PE1CoMFD3_yKshl2eMQzB0'}, ids={'seller': 2, 'buyer': 3, 'outsider': 4}, category='其他')
 length = 40
 
     @pytest.mark.parametrize("length",[22,40])
@@ -549,4 +549,4 @@ FAILED test/integration/test_revision.py::test_N06_draft_delete[True-False]
 FAILED test/integration/test_revision.py::test_N06_draft_delete[True-True] - ...
 FAILED test/integration/test_revision.py::test_N08_place_region_edit[22] - ma...
 FAILED test/integration/test_revision.py::test_N08_place_region_edit[40] - ma...
-================= 9 failed, 50 passed, 2 deselected in 19.71s =================
+================= 9 failed, 50 passed, 2 deselected in 19.40s =================

@@ -16,7 +16,7 @@ test/integration/test_trade.py::test_I06_expiry_at_exact_deadline PASSED [100%]
 _____________ test_rejected_amount[U-32-BASE01-context-rounding] ______________
 
 value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = <function amount_observer.<locals>.observe at 0x000001CEB92AD120>
+amount_observer = <function amount_observer.<locals>.observe at 0x0000023A113BD120>
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -53,4 +53,4 @@ test\unit\test_amount.py:59: Failed
 - generated xml file: E:\软件工程实验\_lab4_revision_20261208\test\results\repairs-baseline.xml -
 =========================== short test summary info ===========================
 FAILED test/unit/test_amount.py::test_rejected_amount[U-32-BASE01-context-rounding]
-========================= 1 failed, 3 passed in 2.32s =========================
+========================= 1 failed, 3 passed in 2.02s =========================

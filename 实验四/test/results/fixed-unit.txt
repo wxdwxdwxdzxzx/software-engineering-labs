@@ -56,4 +56,4 @@ project\src\marketplace\domain.py      97     34     26      1    60%
 TOTAL                                  97     34     26      1    60%
 Coverage XML written to file test/coverage/fixed-unit.xml
 Coverage JSON written to file test/coverage/fixed-unit.json
-============================= 37 passed in 0.23s ==============================
+============================= 37 passed in 0.22s ==============================

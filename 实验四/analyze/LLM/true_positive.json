@@ -30,7 +30,8 @@
     "evidence": [
       "raw_user_materials/本轮复核/llm_baseline_recheck.json",
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml"
+      "../../test/results/fixed.xml",
+      "local_recheck_20261208/results.json"
     ]
   },
   "F02": {
@@ -61,7 +62,8 @@
     "evidence": [
       "raw_user_materials/本轮复核/llm_baseline_recheck.json",
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml"
+      "../../test/results/fixed.xml",
+      "local_recheck_20261208/results.json"
     ]
   },
   "F03": {
@@ -93,7 +95,8 @@
     "evidence": [
       "raw_user_materials/本轮复核/llm_baseline_recheck.json",
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml"
+      "../../test/results/fixed.xml",
+      "local_recheck_20261208/results.json"
     ]
   },
   "F04": {
@@ -126,7 +129,8 @@
     "evidence": [
       "raw_user_materials/本轮复核/llm_baseline_recheck.json",
       "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml"
+      "../../test/results/fixed.xml",
+      "local_recheck_20261208/results.json"
     ]
   }
 }

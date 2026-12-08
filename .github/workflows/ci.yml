@@ -73,9 +73,9 @@ jobs:
           python analyze/ESBMC/generate_models.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $esbmc = Join-Path $env:RUNNER_TEMP 'esbmc/release/bin/esbmc.exe'
-          python analyze/ESBMC/run_verification.py --esbmc $esbmc --output analyze/ESBMC/runs/revision_20261208
+          python analyze/ESBMC/run_verification.py --esbmc $esbmc --output analyze/ESBMC/runs/ci_20261208
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          python analyze/ESBMC/replay_counterexamples.py --results analyze/ESBMC/runs/revision_20261208/results.json
+          python analyze/ESBMC/replay_counterexamples.py --results analyze/ESBMC/runs/ci_20261208/results.json
       - name: Upload formal evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2

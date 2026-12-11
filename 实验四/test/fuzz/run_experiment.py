@@ -44,6 +44,10 @@ def execute(label, command, timeout=100):
 
 def main():
     global OUT
+    # libFuzzer minimization restarts argv[0] directly; ZIP extraction may drop the executable bit.
+    if os.name == 'posix':
+        harness = HERE / 'fuzz_amount.py'
+        harness.chmod(harness.stat().st_mode | 0o111)
     parser = argparse.ArgumentParser()
     parser.add_argument("--output-label", required=True)
     args = parser.parse_args()

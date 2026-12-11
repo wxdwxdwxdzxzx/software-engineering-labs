@@ -1,5 +1,0 @@
-{"case": "draft_delete", "error": "数据库操作失败，本次修改未保存，请稍后重试", "cause": "IntegrityError('FOREIGN KEY constraint failed')", "still_present": true}
-{"case": "offline_report", "report_result": "已核实", "state": "已下架", "blocked": 0}
-{"case": "offline_report_relist", "state": "已发布", "blocked": 0, "search_ids": [2]}
-{"case": "money_precision", "input": "12.34000000000000000000000000001", "stored_cents": 1234}
-{"case": "health", "result": "ok"}

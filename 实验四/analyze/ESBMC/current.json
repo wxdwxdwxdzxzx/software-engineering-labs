@@ -1,0 +1,10 @@
+{
+  "selected": "local_reference",
+  "runs": {
+    "local_reference": {
+      "results": "analyze/ESBMC/runs/local_20261211/results.json",
+      "kind": "local_reference",
+      "date": "2026-12-11"
+    }
+  }
+}

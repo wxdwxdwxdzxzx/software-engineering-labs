@@ -1,0 +1,14 @@
+--- a/src/marketplace/bookings.py
++++ b/src/marketplace/bookings.py
+@@ -218,6 +218,11 @@
+                     "UPDATE reservations SET decision_reason=? WHERE id=?",
+                     (reason or label, reservation_id),
+                 )
++            if action == "agree":
++                conn.execute(
++                    "UPDATE delivery_orders SET phase='面交中' WHERE reservation_id=? AND legacy=1",
++                    (reservation_id,),
++                )
+             self.change(conn, user["id"], label, item, new_p, now, current, new_r)
+             return reservation(conn, reservation_id)
+ 

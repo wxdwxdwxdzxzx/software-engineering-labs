@@ -1,7 +1,0 @@
-{
-  "user_confirmation": "用户在本聊天确认code_review.md就是完整回答",
-  "original_prompt": "尚未单独提供，不以准备材料替代",
-  "baseline_model": "GPT-6.1 (user supplied)",
-  "injected_model": "not_evaluated",
-  "portable_probe": "Original startup probe changes only sqlite inspection connection closing; 30 rounds x4 zero startup or restart failures."
-}

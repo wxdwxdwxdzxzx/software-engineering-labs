@@ -2,7 +2,7 @@ name: Lab4 analysis and verification
 # 仓库根目录触发；各任务在实验四子目录执行。
 on:
   push:
-    branches: [main, codex/lab4-final-20261208]
+    branches: [main, codex/lab4-slim-20261211]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -73,8 +73,9 @@ jobs:
           python analyze/ESBMC/generate_models.py
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $esbmc = Join-Path $env:RUNNER_TEMP 'esbmc/release/bin/esbmc.exe'
-          $out = 'analyze/ESBMC/runs/ci_final_20261208'
-          python analyze/ESBMC/run_verification.py --esbmc $esbmc --output $out
+          $out = 'analyze/ESBMC/runs/ci_20261211'
+          $esbmcArgs = @('--esbmc', $esbmc, '--release-archive', 'esbmc.zip', '--output', $out)
+          python analyze/ESBMC/run_verification.py @esbmcArgs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $results = "$out/results.json"
           python analyze/ESBMC/replay_counterexamples.py --results $results
@@ -83,7 +84,7 @@ jobs:
         uses: actions/upload-artifact@v7.0.2
         with:
           name: lab4-formal-results
-          path: 实验四/analyze/ESBMC/
+          path: 实验四/analyze/ESBMC/runs/ci_20261211/
   fuzz:
     name: Bounded Atheris discovery and regression
     runs-on: ubuntu-latest
@@ -102,10 +103,10 @@ jobs:
         run: python -m pip install atheris==3.1.0
       # 新运行目录独立保存，不覆盖历史发现与原始输入。
       - name: Discover, classify, minimize and replay
-        run: python test/fuzz/run_experiment.py --output-label final_20261208
+        run: python test/fuzz/run_experiment.py --output-label ci_20261211
       - name: Upload fuzz evidence
         if: always()
         uses: actions/upload-artifact@v7.0.2
         with:
           name: lab4-fuzz-results
-          path: 实验四/test/fuzz/runs/final_20261208/
+          path: 实验四/test/fuzz/runs/ci_20261211/

@@ -23,10 +23,10 @@
         "report_id": "CURRENT-B-INJ-01",
         "selected_for_review": true,
         "classification": "TP",
-        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-01",
+        "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-01",
         "review_evidence": [
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+          "analyze/LLM/injected/evidence/repairs.json",
+          "analyze/LLM/injected/evidence/repairs-injected.xml"
         ]
       },
       "ESBMC": {
@@ -57,15 +57,15 @@
         "report_id": "CURRENT-B-INJ-02",
         "selected_for_review": true,
         "classification": "TP",
-        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-02",
+        "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-02",
         "review_evidence": [
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+          "analyze/LLM/injected/evidence/repairs.json",
+          "analyze/LLM/injected/evidence/repairs-injected.xml"
         ]
       },
       "ESBMC": {
         "status": "detected",
-        "raw_report": "ESBMC/runs/revision_20261208/results.json"
+        "raw_report": "ESBMC/runs/local_20261211/results.json"
       }
     },
     "INJ-03": {
@@ -91,15 +91,15 @@
         "report_id": "CURRENT-B-INJ-03",
         "selected_for_review": true,
         "classification": "TP",
-        "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-03",
+        "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-03",
         "review_evidence": [
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
-          "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml"
+          "analyze/LLM/injected/evidence/repairs.json",
+          "analyze/LLM/injected/evidence/repairs-injected.xml"
         ]
       },
       "ESBMC": {
         "status": "detected",
-        "raw_report": "ESBMC/runs/revision_20261208/results.json"
+        "raw_report": "ESBMC/runs/local_20261211/results.json"
       }
     }
   },

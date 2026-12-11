@@ -130,7 +130,7 @@
             "injected_snapshot_analyzed": false
           },
           "analysis_status": "completed",
-          "raw_answer": "analyze/LLM/rounds/gpt61_baseline/raw_answer.md",
+          "raw_answer": "analyze/LLM/baseline/raw_answer.md",
           "all_reviewed": {
             "true_positive": 4,
             "false_positive": 0,
@@ -156,7 +156,7 @@
             "blind_test": false
           },
           "analysis_status": "completed",
-          "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+          "raw_answer": "analyze/LLM/injected/raw_answer.md",
           "all_reviewed": {
             "true_positive": 3,
             "false_positive": 0,
@@ -186,23 +186,23 @@
             "mode": "known_mutations_directed_review",
             "blind_test": false
           },
-          "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+          "raw_answer": "analyze/LLM/injected/raw_answer.md",
           "reports": [
             {
               "id": "CURRENT-B-INJ-01",
-              "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-01",
+              "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-01",
               "selected_for_review": true,
               "classification": "TP"
             },
             {
               "id": "CURRENT-B-INJ-02",
-              "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-02",
+              "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-02",
               "selected_for_review": true,
               "classification": "TP"
             },
             {
               "id": "CURRENT-B-INJ-03",
-              "raw_report": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#INJ-03",
+              "raw_report": "analyze/LLM/injected/raw_answer.md#INJ-03",
               "selected_for_review": true,
               "classification": "TP"
             }
@@ -211,7 +211,13 @@
       }
     }
   },
-  "formal_provenance": "local_revision_20261208",
+  "formal_provenance": {
+    "index": "analyze/ESBMC/current.json",
+    "selected": "local_reference",
+    "results": "analyze/ESBMC/runs/local_20261211/results.json",
+    "kind": "local_reference",
+    "date": "2026-12-11"
+  },
   "formal": {
     "reach_A_postal_paid": "reachable",
     "reach_A_postal_free": "reachable",

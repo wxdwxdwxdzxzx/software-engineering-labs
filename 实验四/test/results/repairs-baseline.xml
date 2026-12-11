@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="1.725" timestamp="2026-12-08T20:56:19.516834+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
-amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000023C1DC7CFE0&gt;
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="4" time="1.542" timestamp="2026-12-11T19:34:46.715210+08:00" hostname="LAPTOP-2NRQUAGD"><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-32-BASE01-context-rounding]" time="0.001"><failure message="Failed: DID NOT RAISE BusinessError">value = '1.00000000000000000000000000001', allow_zero = False
+amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x0000022111FAAB60&gt;
 
     @pytest.mark.parametrize(
         "value,allow_zero",
@@ -32,4 +32,4 @@ amount_observer = &lt;function amount_observer.&lt;locals&gt;.observe at 0x00000
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 E       Failed: DID NOT RAISE BusinessError
 
-test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-20-text]" time="0.000" /><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.742" /><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.902" /></testsuite></testsuites>
+test\unit\test_amount.py:59: Failed</failure></testcase><testcase classname="test.unit.test_amount" name="test_rejected_amount[U-20-text]" time="0.000" /><testcase classname="test.integration.test_trade" name="test_I05_freight_snapshot_matches_listing" time="0.734" /><testcase classname="test.integration.test_trade" name="test_I06_expiry_at_exact_deadline" time="0.725" /></testsuite></testsuites>

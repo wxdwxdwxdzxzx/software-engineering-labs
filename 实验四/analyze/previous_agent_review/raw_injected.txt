@@ -1,9 +1,0 @@
-当前 Codex 模型的源码审查回答（已知实验改动，共享上下文，非独立盲评）
-
-INJ-01：domain.cents 捕获 DecimalException 等异常后，从未定义的 error 链接异常。对 abc，原本预期 BusinessError，却会出现 NameError。修复为使用 except 绑定的 exc；同一非数字输入及实际模糊输入应成为回归材料。
-
-INJ-02：delivery.prepare_order 的包邮条件反转，非包邮邮寄订单将运费计为零。商品 88.20、运费 6.80 的订单应保存 680 分运费、9500 分总额，错误版本则保存 0 和 8820。这是可达业务路径中的金额快照错误，静态名字解析未必能够发现。应在共用订单准备函数恢复 not free_shipping。
-
-INJ-03：base.Service._expire 将 deadline <= now 改成 deadline < now，恰好到期时仍不取消。推进测试时钟至 DAY_MS-1 应保留，再推进1毫秒应超时取消；若只测超过到期时刻会漏掉该边界。恢复等号，并检查商品已发布、预约超时取消、交付超时取消及 SYSTEM 日志。
-
-baseline 的长金额精度问题在 injected 中仍然存在。本回答只把它作为同一 BASE-01 跟踪，不重复计数。以上三项是课程隔离快照中的主动植入缺陷，不属于实验三原有问题。

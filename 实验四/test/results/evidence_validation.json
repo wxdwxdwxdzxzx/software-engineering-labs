@@ -1,0 +1,7 @@
+{
+  "status": "passed",
+  "parsed_json_files": 66,
+  "source_snapshots": "hash_matched",
+  "original_model_files": "hash_matched",
+  "current_evidence_references": "resolved"
+}

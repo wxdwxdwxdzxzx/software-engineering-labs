@@ -21,6 +21,6 @@ def main():
         assert r.returncode==(0 if snapshot=="fixed" else 1),(snapshot,r.returncode)
         validate(snapshot)
     subprocess.run([sys.executable,"test/run_checks.py","--snapshot","fixed","--unit-only"],cwd=ROOT,check=True)
-    for path in ["test/verify_repairs.py","test/validate_repair_mapping.py","test/validate_metadata.py","test/fuzz/replay_saved.py","test/regenerate_summary.py"]:
+    for path in ["test/verify_repairs.py","test/validate_repair_mapping.py","test/validate_metadata.py","test/fuzz/replay_saved.py","test/regenerate_summary.py","test/validate_evidence.py"]:
         subprocess.run([sys.executable,path],cwd=ROOT,check=True)
 if __name__=="__main__":main()

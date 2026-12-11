@@ -1,0 +1,112 @@
+{
+  "original_files": {
+    "analyze/LLM/baseline/raw_answer.md": {
+      "original_path": "analyze/LLM/rounds/gpt61_baseline/raw_answer.md",
+      "sha256": "8a69c46fde976d2a832c94020e53efd11fb8e6df6c9510a5159c3ed2516014a7"
+    },
+    "analyze/LLM/baseline/prompt.txt": {
+      "original_path": "analyze/LLM/rounds/gpt61_baseline/prompt.txt",
+      "sha256": "28befb4f36410bd552adf2ad9c3ea4490d807a37daca1b6298ba1cfa948b3ec6"
+    },
+    "analyze/LLM/baseline/evidence/probe.py": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe.py",
+      "sha256": "448d343ca2f9b67d75cf9d960a01378d08c4a1b7531b3088e8cd00f95e4b3b3f"
+    },
+    "analyze/LLM/baseline/evidence/probe_legacy.py": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe_legacy.py",
+      "sha256": "b510fa009a1d07de4b04e1b63f0af5876fd7f1bd650a5e299d5f01bd397712ee"
+    },
+    "analyze/LLM/baseline/evidence/probe_startup_state.py": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe_startup_state.py",
+      "sha256": "bc40dc95ff73d3c574b1f89977ce5f4dabe942e235bf01410789d325a91797b0"
+    },
+    "analyze/LLM/baseline/evidence/verify_guards.py": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/verify_guards.py",
+      "sha256": "81d0a47fa7e78d4bf259390072ba16a9f2ecccb02dbfe1f68a8839d5eaf2689f"
+    },
+    "analyze/LLM/baseline/evidence/run_all.py": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/run_all.py",
+      "sha256": "8644606436f164fc03b7b96debf0b92669c8e5bd87c78a656041e481f4ec4c49"
+    },
+    "analyze/LLM/baseline/evidence/run_log.json": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/run_log.json",
+      "sha256": "0e89954318eabc970c3df4ea2b35ca55cdc9f86b9ca60f1daebb9d28adc0e754"
+    },
+    "analyze/LLM/baseline/evidence/source_manifest.json": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/source_manifest.json",
+      "sha256": "9a42144db4878139e5eafdb530fee932e77cfbf242a542a75de74fb3fded4dc0"
+    },
+    "analyze/LLM/baseline/evidence/REPRODUCE.txt": {
+      "original_path": "analyze/LLM/raw_user_materials/模型原始输出/evidence/REPRODUCE.txt",
+      "sha256": "f0a5e703733e85a44e4fd3828dbce818cd3539dda336c09e5514ace0654d3264"
+    },
+    "analyze/LLM/injected/raw_answer.md": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
+      "sha256": "f7d9c71772b4b280b1ba4556abff49c8c2adc6d84304b315bf497031277f1074"
+    },
+    "analyze/LLM/injected/original_records.json": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_补充结构化记录.json",
+      "sha256": "8d0365c4d3a2c260fab15aa6aa570d4fc0563168f6d582567aecba8fdbd0f87d"
+    },
+    "analyze/LLM/injected/evidence/repairs-baseline.xml": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-baseline.xml",
+      "sha256": "664d230a6445d40ad08babadf968887d6c0cbf1f2867b4abba8b4aa64c39f6cd"
+    },
+    "analyze/LLM/injected/evidence/repairs-injected.xml": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml",
+      "sha256": "721ee3843163131217c7111a4aad09cf69c5a8614ea742ec4a465dae6be9e663"
+    },
+    "analyze/LLM/injected/evidence/repairs-fixed.xml": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-fixed.xml",
+      "sha256": "e08b125bfdfad14dff4b0fe2cd0d0b3d2e6630a7c5e76e1a29336fb3a081a20a"
+    },
+    "analyze/LLM/injected/evidence/repairs.json": {
+      "original_path": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json",
+      "sha256": "1837c8b373ad757ef76de0d9471452ae5c6d51689bb5fcadd137b514486b9230"
+    }
+  },
+  "legacy_path_mapping": {
+    "analyze/LLM/rounds/gpt61_baseline/raw_answer.md": "analyze/LLM/baseline/raw_answer.md",
+    "analyze/LLM/rounds/gpt61_baseline/prompt.txt": "analyze/LLM/baseline/prompt.txt",
+    "analyze/LLM/rounds/gpt61_baseline/true_positive.json": "analyze/LLM/baseline/true_positive.json",
+    "analyze/LLM/rounds/gpt61_baseline/false_positive.json": "analyze/LLM/baseline/false_positive.json",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe.py": "analyze/LLM/baseline/evidence/probe.py",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe_legacy.py": "analyze/LLM/baseline/evidence/probe_legacy.py",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/probe_startup_state.py": "analyze/LLM/baseline/evidence/probe_startup_state.py",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/verify_guards.py": "analyze/LLM/baseline/evidence/verify_guards.py",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/run_all.py": "analyze/LLM/baseline/evidence/run_all.py",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/run_log.json": "analyze/LLM/baseline/evidence/run_log.json",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/source_manifest.json": "analyze/LLM/baseline/evidence/source_manifest.json",
+    "analyze/LLM/raw_user_materials/模型原始输出/evidence/REPRODUCE.txt": "analyze/LLM/baseline/evidence/REPRODUCE.txt",
+    "analyze/LLM/rounds/current_assistant_injected_review/true_positive.json": "analyze/LLM/injected/true_positive.json",
+    "analyze/LLM/rounds/current_assistant_injected_review/false_positive.json": "analyze/LLM/injected/false_positive.json",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md": "analyze/LLM/injected/raw_answer.md",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_补充结构化记录.json": "analyze/LLM/injected/original_records.json",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-baseline.xml": "analyze/LLM/injected/evidence/repairs-baseline.xml",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-injected.xml": "analyze/LLM/injected/evidence/repairs-injected.xml",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs-fixed.xml": "analyze/LLM/injected/evidence/repairs-fixed.xml",
+    "analyze/LLM/rounds/current_assistant_injected_review/original_materials/回归结果/repairs.json": "analyze/LLM/injected/evidence/repairs.json",
+    "analyze/LLM/raw_user_materials/本轮复核/llm_baseline_recheck.json": "test/results/baseline.xml",
+    "analyze/LLM/raw_user_materials/本轮复核/llm_fixed_recheck.json": "test/results/fixed.xml",
+    "analyze/LLM/local_recheck_20261208/results.json": "analyze/LLM/baseline/evidence/run_log.json",
+    "raw_user_materials/本轮复核/llm_baseline_recheck.json": "../../test/results/baseline.xml",
+    "raw_user_materials/本轮复核/llm_fixed_recheck.json": "../../test/results/fixed.xml",
+    "local_recheck_20261208/results.json": "baseline/evidence/run_log.json",
+    "analyze/LLM/rounds/gpt61_baseline/": "analyze/LLM/baseline/"
+  },
+  "note": "Original answers, prompts and evidence logs retain their original bytes. Old paths in original prose map here. Metadata references use current paths. Original prompt is a recovered supplied prompt; original review input scope is documented by the raw answer.",
+  "input_snapshots": {
+    "S1": "analyze/fixtures/baseline",
+    "snapshot_B": "analyze/fixtures/injected",
+    "fixed": "project"
+  },
+  "baseline_input_note": "The original answer documents having read the experiment-3 package. Its source code is preserved as baseline; original package hash and file hashes remain in fixtures/baseline_manifest.json. It does not establish that the raw review read injected code.",
+  "prompt_provenance": {
+    "source_chat": "修订实验四要求",
+    "chat_id": "6b177c90-9148-83ee-9ad7-dee7b9289ee6",
+    "turn_id": "27fef9d6-b423-4653-b13b-7dc5d9035894",
+    "method": "Exact substring of user message retrieved through read_thread; original pasted Markdown escapes retained.",
+    "original_analysis_date": null,
+    "source_zip_sha256": "01048c327488fa23bdb1545d037acfc4f63f020bc54fc0cd0e691a96fafe8184"
+  }
+}

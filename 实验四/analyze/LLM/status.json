@@ -17,10 +17,10 @@
         "injected_snapshot_analyzed": false
       },
       "analysis_status": "completed",
-      "raw_answer": "analyze/LLM/rounds/gpt61_baseline/raw_answer.md",
-      "original_prompt": "analyze/LLM/rounds/gpt61_baseline/prompt.txt",
-      "true_positive": "analyze/LLM/rounds/gpt61_baseline/true_positive.json",
-      "false_positive": "analyze/LLM/rounds/gpt61_baseline/false_positive.json",
+      "raw_answer": "analyze/LLM/baseline/raw_answer.md",
+      "original_prompt": "analyze/LLM/baseline/prompt.txt",
+      "true_positive": "analyze/LLM/baseline/true_positive.json",
+      "false_positive": "analyze/LLM/baseline/false_positive.json",
       "selected_reports": [
         "F01",
         "F03"
@@ -37,10 +37,10 @@
         "blind_test": false
       },
       "analysis_status": "completed",
-      "raw_answer": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md",
-      "original_request_location": "analyze/LLM/rounds/current_assistant_injected_review/original_materials/植入版_本次补充大模型分析与复核.md#记录身份和输入条件",
-      "true_positive": "analyze/LLM/rounds/current_assistant_injected_review/true_positive.json",
-      "false_positive": "analyze/LLM/rounds/current_assistant_injected_review/false_positive.json",
+      "raw_answer": "analyze/LLM/injected/raw_answer.md",
+      "original_request_location": "analyze/LLM/injected/raw_answer.md#记录身份和输入条件",
+      "true_positive": "analyze/LLM/injected/true_positive.json",
+      "false_positive": "analyze/LLM/injected/false_positive.json",
       "selected_reports": [
         "CURRENT-B-INJ-01",
         "CURRENT-B-INJ-02",

@@ -1,0 +1,132 @@
+{
+  "F01": {
+    "id": "F01",
+    "snapshot": "baseline",
+    "File": "src/marketplace/db.py",
+    "function": "Store.__init__ / Store._upgrade_v2",
+    "Line": [
+      74,
+      86,
+      89,
+      90,
+      185,
+      202
+    ],
+    "At": "SCHEMA: PRAGMA user_version=1; __init__: if version == 0: conn.executescript(SCHEMA)",
+    "name": "首次并发初始化可将已升级数据库的版本号退回，导致后续启动失败",
+    "CWE": "CWE-362",
+    "trigger": "同一空数据库同时构造多个Market；两个实例在首次建表前均读到user_version=0，较晚实例在其他实例完成迁移后执行SCHEMA。",
+    "expected": "初始化串行化；所有实例最终使用完整v5结构，版本标记保持5，后续重启成功。",
+    "observed_or_inferred": "实测出现duplicate column name: review_reason；失败后user_version=1，随后单实例Market(path)仍报相同异常。",
+    "reason": "版本读取与执行初始SCHEMA不在同一互斥初始化事务；SCHEMA无条件写user_version=1。升级函数内部重查版本无法辨别已存在的v5结构被错误标记为v1。",
+    "validation_status": "已复现：4线程独立Market和连接、临时空库；竞态依赖调度；见probe_startup_state.py及run_log.json。",
+    "fix_suggestion": "串行化整个首次建库/迁移流程，锁内重读版本；已有结构不得被初始化脚本重置版本。验证并发冷启动和失败后重启。",
+    "tool": "GPT-6.1",
+    "rule_id": "F01",
+    "origin": "baseline",
+    "defect_id": "LLM-F01",
+    "classification": "true_positive",
+    "fix_status": "fixed",
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
+  },
+  "F02": {
+    "id": "F02",
+    "snapshot": "baseline",
+    "File": "src/marketplace/bookings.py",
+    "function": "Bookings.act_reservation 的legacy agree分支",
+    "Line": [
+      168,
+      207,
+      221
+    ],
+    "At": "if delivery and not delivery[\"legacy\"]: ...; legacy agree最终只调用self.change(...)，未把delivery_orders.phase改成面交中。",
+    "name": "升级前待确认预约在升级后无法同意",
+    "CWE": null,
+    "trigger": "v4数据库有未到期的待确认预约；经当前Market升级至v5后，由卖家以最新商品版本调用act_reservation(...,\"agree\")。",
+    "expected": "保留旧面交规则；同意后商品/预约进入待交易、交付阶段进入面交中。",
+    "observed_or_inferred": "在合成v4夹具上实测抛出RuntimeError: fulfillment/reservation invariant violated；事务回滚后仍为已预约/待确认/待卖家确认。",
+    "reason": "migration5.py:58-60建立legacy=1关联且phase=待卖家确认；旧业务路径只改商品/预约。base.change调用的sync_terminal只处理终态，db.assert_consistent:319-324因阶段不符中止。",
+    "validation_status": "已复现：按项目真实v1-v4迁移DDL构造历史数据夹具，再调用Market和真实Bookings接口；未取得真实旧库或独立v4源码。",
+    "fix_suggestion": "在legacy同意分支的同一事务内同步phase=面交中；保留legacy卖家完成例外。验证旧待确认同意、拒绝、超时及旧待交易完成。",
+    "tool": "GPT-6.1",
+    "rule_id": "F02",
+    "origin": "baseline",
+    "defect_id": "LLM-F02",
+    "classification": "true_positive",
+    "fix_status": "fixed",
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
+  },
+  "F03": {
+    "id": "F03",
+    "snapshot": "baseline",
+    "File": "src/marketplace/products.py",
+    "function": "Products.edit_product / Products.delete_draft",
+    "Line": [
+      200,
+      215,
+      217,
+      229
+    ],
+    "At": "DELETE FROM products WHERE id=?；编辑草稿经Service.change写入仍引用products.id的business_notices。",
+    "name": "从未提交的草稿编辑后无法删除",
+    "CWE": null,
+    "trigger": "正常卖家create_draft→edit_product保存一次→使用新版本delete_draft；从未submit。",
+    "expected": "符合草稿且submitted=0条件，可删除商品及图片，并按既定策略保留或解绑通知/日志。",
+    "observed_or_inferred": "实测收到BusinessError: 数据库操作失败，本次修改未保存，请稍后重试；其cause为IntegrityError(FOREIGN KEY constraint failed)，草稿仍存在。",
+    "reason": "base.py:75-82每次编辑生成通知；migration4.py:68-71的business_notices.product_id外键没有ON DELETE策略；删除路径没有解绑，草稿删除触发器的允许条件不能覆盖外键限制。",
+    "validation_status": "已复现：真实Products接口、临时新库；见probe.py。BusinessError是数据库约束冲突被包装后的结果，不是按业务规则应拒绝删除。",
+    "fix_suggestion": "明确通知历史保留策略；删除合法草稿前同事务将关联通知product_id设NULL，或迁移为ON DELETE SET NULL。保留审计日志。验证编辑、改图后删除及已提交商品仍不可删除。",
+    "tool": "GPT-6.1",
+    "rule_id": "F03",
+    "origin": "baseline",
+    "defect_id": "LLM-F03",
+    "classification": "true_positive",
+    "fix_status": "fixed",
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
+  },
+  "F04": {
+    "id": "F04",
+    "snapshot": "baseline",
+    "File": "src/marketplace/domain.py",
+    "function": "cents",
+    "Line": [
+      95,
+      101,
+      103,
+      104,
+      106
+    ],
+    "At": "scaled = amount * 100; if scaled != scaled.to_integral_value(): ...",
+    "name": "金额在乘法舍入后才校验精度，接受非整分输入",
+    "CWE": "CWE-20",
+    "trigger": "通过create_draft的price提交字符串12.34000000000000000000000000001（小于128字符）。",
+    "expected": "该值不是0.01元的整数倍，应以BusinessError拒绝，不保存商品。",
+    "observed_or_inferred": "实测create_draft成功，price_cents=1234。",
+    "reason": "Decimal构造精确保留输入，但默认28位有效数字上下文先在amount*100中舍入；后续整分判断只检查已经舍入的值。adjusted()检查数量级，不能识别一般金额的超长小数尾数。",
+    "validation_status": "已复现：真实Products.create_draft→Products.fields→domain.cents；Python 3.12.16，默认Decimal上下文；见probe.py。",
+    "fix_suggestion": "在精确输入上检查非零的小数位是否超出分位，或用足够精度的局部Decimal上下文且捕获Inexact，再转整数。验证长尾非零小数被拒绝、12.3400允许、NaN及超限金额被拒绝。",
+    "tool": "GPT-6.1",
+    "rule_id": "F04",
+    "origin": "baseline",
+    "defect_id": "BASE-01",
+    "classification": "true_positive",
+    "fix_status": "fixed",
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
+  }
+}

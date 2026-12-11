@@ -1,0 +1,31 @@
+--- a/src/marketplace/db.py
++++ b/src/marketplace/db.py
+@@ -4,7 +4,7 @@
+ import sqlite3
+ import uuid
+ from collections.abc import Iterator
+-from contextlib import contextmanager
++from contextlib import closing, contextmanager
+ from pathlib import Path
+ 
+ from .domain import BusinessError
+@@ -81,7 +81,9 @@
+     def __init__(self, path: str | Path):
+         self.path = Path(path).resolve()
+         self.path.parent.mkdir(parents=True, exist_ok=True)
+-        with self.connect() as conn:
++        from .startup_lock import initialization_lock
++
++        with initialization_lock(self.path), self.connect() as conn:
+             conn.execute("PRAGMA journal_mode=WAL")
+             version = conn.execute("PRAGMA user_version").fetchone()[0]
+             if version not in (0, 1, 2, 3, 4, 5):
+@@ -129,7 +131,7 @@
+         path = self.path.with_name(
+             self.path.name + f".v{version}-backup-{uuid.uuid4().hex[:12]}.sqlite"
+         )
+-        with sqlite3.connect(path) as backup:
++        with closing(sqlite3.connect(path)) as backup:
+             conn.backup(backup)
+         self.migration_backup = path
+ 

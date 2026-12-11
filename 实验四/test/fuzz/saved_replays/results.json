@@ -1,0 +1,124 @@
+{
+  "records": [
+    {
+      "snapshot": "baseline",
+      "input": "crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a",
+      "sha256": "9e199dda622647732a5eaf1acb32971c202131ec9ab02ab8d2bf0c7ce779f37c",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\analyze\\fixtures\\baseline",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\baseline\\crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a"
+      ],
+      "exit_code": 1,
+      "outcome": "specification_assertion",
+      "log": "baseline-0-baseline.txt"
+    },
+    {
+      "snapshot": "fixed",
+      "input": "crash/baseline/crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a",
+      "sha256": "9e199dda622647732a5eaf1acb32971c202131ec9ab02ab8d2bf0c7ce779f37c",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\project",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\baseline\\crash-ef66627f4c0eb240b5bebcf19c25eedb56b80c1a"
+      ],
+      "exit_code": 0,
+      "outcome": "expected_business_rejection",
+      "log": "baseline-0-fixed.txt"
+    },
+    {
+      "snapshot": "baseline",
+      "input": "crash/baseline/minimized.bin",
+      "sha256": "487581efb83c19f7040364437b19bf7d702473ad0fe34b79ff055bad1f14caac",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\analyze\\fixtures\\baseline",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\baseline\\minimized.bin"
+      ],
+      "exit_code": 1,
+      "outcome": "specification_assertion",
+      "log": "baseline-1-baseline.txt"
+    },
+    {
+      "snapshot": "fixed",
+      "input": "crash/baseline/minimized.bin",
+      "sha256": "487581efb83c19f7040364437b19bf7d702473ad0fe34b79ff055bad1f14caac",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\project",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\baseline\\minimized.bin"
+      ],
+      "exit_code": 0,
+      "outcome": "expected_business_rejection",
+      "log": "baseline-1-fixed.txt"
+    },
+    {
+      "snapshot": "injected",
+      "input": "crash/injected/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\analyze\\fixtures\\injected",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\injected\\crash-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      ],
+      "exit_code": 1,
+      "outcome": "uncaught_NameError",
+      "log": "injected-0-injected.txt"
+    },
+    {
+      "snapshot": "fixed",
+      "input": "crash/injected/crash-da39a3ee5e6b4b0d3255bfef95601890afd80709",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\project",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\injected\\crash-da39a3ee5e6b4b0d3255bfef95601890afd80709"
+      ],
+      "exit_code": 0,
+      "outcome": "expected_business_rejection",
+      "log": "injected-0-fixed.txt"
+    },
+    {
+      "snapshot": "injected",
+      "input": "crash/injected/minimized.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\analyze\\fixtures\\injected",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\injected\\minimized.bin"
+      ],
+      "exit_code": 1,
+      "outcome": "uncaught_NameError",
+      "log": "injected-1-injected.txt"
+    },
+    {
+      "snapshot": "fixed",
+      "input": "crash/injected/minimized.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\reproduce.py",
+        "--target",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\project",
+        "E:\\软件工程实验\\_lab4_slim_20261211\\submission\\实验4_241220020_王旭东\\test\\fuzz\\crash\\injected\\minimized.bin"
+      ],
+      "exit_code": 0,
+      "outcome": "expected_business_rejection",
+      "log": "injected-1-fixed.txt"
+    }
+  ]
+}

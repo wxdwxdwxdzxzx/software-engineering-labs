@@ -1,0 +1,19 @@
+--- a/src/marketplace/products.py
++++ b/src/marketplace/products.py
+@@ -226,6 +226,7 @@
+                 {"deleted": True},
+                 now,
+             )
++            conn.execute("UPDATE business_notices SET product_id=NULL WHERE product_id=?", (product_id,))
+             conn.execute("DELETE FROM products WHERE id=?", (product_id,))
+             return True
+ 
+@@ -322,7 +323,7 @@
+         return (
+             condition,
+             clean_text(brand, "品牌或型号", 80, 0),
+-            clean_text(region, "所在区域", 40, 0),
++            clean_text(region, "所在区域", 85, 0),
+             method,
+         )
+ 

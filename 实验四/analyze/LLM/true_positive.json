@@ -28,10 +28,9 @@
     "classification": "true_positive",
     "fix_status": "fixed",
     "evidence": [
-      "raw_user_materials/本轮复核/llm_baseline_recheck.json",
-      "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml",
-      "local_recheck_20261208/results.json"
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
     ],
     "round": "gpt61_baseline",
     "report_id": "F01",
@@ -64,10 +63,9 @@
     "classification": "true_positive",
     "fix_status": "fixed",
     "evidence": [
-      "raw_user_materials/本轮复核/llm_baseline_recheck.json",
-      "raw_user_materials/本轮复核/llm_fixed_recheck.json",
-      "../../test/results/fixed.xml",
-      "local_recheck_20261208/results.json"
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
     ],
     "round": "gpt61_baseline",
     "report_id": "F03",
@@ -111,7 +109,12 @@
     },
     "round": "current_assistant_injected_review",
     "report_id": "CURRENT-B-INJ-01",
-    "selected_for_review": true
+    "selected_for_review": true,
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
   },
   "current_assistant_injected_review:CURRENT-B-INJ-02": {
     "id": "CURRENT-B-INJ-02",
@@ -151,7 +154,12 @@
     },
     "round": "current_assistant_injected_review",
     "report_id": "CURRENT-B-INJ-02",
-    "selected_for_review": true
+    "selected_for_review": true,
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
   },
   "current_assistant_injected_review:CURRENT-B-INJ-03": {
     "id": "CURRENT-B-INJ-03",
@@ -191,6 +199,11 @@
     },
     "round": "current_assistant_injected_review",
     "report_id": "CURRENT-B-INJ-03",
-    "selected_for_review": true
+    "selected_for_review": true,
+    "evidence": [
+      "test/results/baseline.xml",
+      "test/results/fixed.xml",
+      "analyze/LLM/baseline/evidence/run_log.json"
+    ]
   }
 }

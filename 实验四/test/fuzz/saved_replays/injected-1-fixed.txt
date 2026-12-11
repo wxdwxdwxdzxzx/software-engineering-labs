@@ -1,0 +1,4 @@
+input_sha256: e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+target: E:\软件工程实验\_lab4_slim_20261211\submission\实验4_241220020_王旭东\project\src\marketplace\domain.py
+input: b''
+Expected business rejection: 请输入合法金额

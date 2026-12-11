@@ -1,59 +1,40 @@
-实验四正式版（2026-12-08）
+实验四复现说明
 
-一、入口与依赖
-使用 Python 3.12，在解压根目录执行：
+环境与安装
+Python 3.12，运行依赖见 project/pyproject.toml，测试使用 pytest、coverage。GUI 另需 Tk；测试不打开 GUI，数据库均位于临时目录，时间由 ManualClock 控制。在解压后的“实验4_241220020_王旭东”目录执行：
 python -m pip install ./project
 python -m pip install -r project/requirements-test.txt build
+python -m build project --outdir .local/dist
+
+测试与缺陷对照
 python test/verify_all.py
-python -m build project
+该入口核对完整 JUnit 用例身份、失败集合、指定修复前后结果、八个根因映射、金额输入预期/实际、覆盖率、保存输入回放及证据引用，再生成摘要。fixed 为61条（金额37条，集成与附加回归24条）；baseline/injected 不执行 N01/N02，并共同运行59条，预期分别9/24条失败。外层入口成功表示对照符合预期，不表示缺陷版通过测试。
+单独执行：python test/run_checks.py --snapshot fixed
+金额单元：python test/run_checks.py --snapshot fixed --unit-only
+缺陷对照：python test/run_checks.py --snapshot baseline（退出1为记录的缺陷失败，需结合JUnit核对）；injected同理。
+并发回归 N01/N02 只在修复版执行。原始调度相关错误见 analyze/LLM/baseline/evidence/run_log.json 与原始 probe_startup_state.py，不要求每次重现相同失败率。N03/N04覆盖重开与迁移失败恢复，N05/N06/N08覆盖旧预约、草稿和地区。
+三处植入记录及差异见 analyze/fixtures；analyze/rebuild_injected.py --output .local/injected 可在新目录重建并核对哈希。独立源补丁见 analyze/patches。
 
-静态分析复现（脚本接受一个位置参数）：
+静态与模型分析
 python -m pip install -r project/requirements-analysis.txt
-python analyze/run_analysis.py baseline
-python analyze/run_analysis.py injected
-python analyze/run_analysis.py fixed
-本次仅补充运行方式，未重跑未受影响的扫描，已有Bandit/Pylint原始输出保持原身份。该脚本写入对应工具raw目录；若自行重跑，应先归档原输出。
+python analyze/run_analysis.py
+Bandit/Pylint保留三版原始输出、配置及选定TP/FP。LLM/baseline为GPT-6.1原始四项候选，其中F01/F03入详细样本；LLM/injected为已知植入清单下的三项补充复核。两类输入条件与来源分别保存在status.json，不合成同模型检出率。source_map.json对应原文旧路径与当前文件；原始回答、提问和故障日志保留原字节，原文中的绝对工作路径是当时的运行信息。模型实际读取范围以原始回答为准。
 
-主验证器运行三个快照及修复版金额单元测试。预期身份和完整失败集合见 test/expected_cases.json，身份由模块/类与完整参数化名称组成，重复、缺失、收集错误、skip、xfail 均拒绝。当前修复版61条通过（37单元、24集成）；原始及植入各59条，分别50/9及35/24。两个调度相关冷启动用例仅在修复版运行，其余59条身份相同。
-test/verify_repairs.py 单独选取 BASE-01 与三个植入根因；test/validate_repair_mapping.py 将八个独立根因映射到完整修复版 JUnit，F04是BASE-01别名，不重复计数。详细结果见 test/results/repair_mapping.json。
-N02 子进程完成导入后写独立 ready 标记，父进程30秒内等待四个标记齐备，再建立 gate；子进程等 gate 最多45秒，放行后通信总时限60秒。finally 对所有进程 terminate、必要时 kill、wait 并关闭管道，独立数据库连接保持不变。
-
-二、大模型原始材料与逐缺陷记录
-S1=baseline=snapshot_A。GPT-6.1原始轮的完整提问、回答和4项TP/0项FP复核分别保留于 analyze/LLM/rounds/gpt61_baseline，prompt及原始回答字节保持不变，日期没有可靠记录仍为空。根目录raw_answer.md仍是这份历史回答，不代表补充轮。F04与BASE-01同根因，地区问题来自补充审查。
-补充轮来自“本次会话代码助手（精确模型标识未提供）”，日期2026-12-08，分析前已知植入清单，是定向审查与复核，不是GPT-6.1的植入版盲测。原始请求和助手细化任务已记录在未改写的补充分析原文中。其ZIP、逐文件哈希、三处源码哈希及位置、原始JUnit与结构化observations均已核对。
-原始补充材料完整保存在 analyze/LLM/rounds/current_assistant_injected_review/original_materials，import_provenance.json记录输入身份。已有四项原始轮复核继续有效；补充轮三项TP/0项FP分别对应INJ-01、INJ-02、INJ-03。
-大模型类别当前重点详细样本共5项：原始轮F01、F03，补充轮三项。active true_positive.json与selection.json一一对应；F02、F04作为已确认但未选入重点的历史报告完整保留。完整复核分母分别为4、3，重点分母分别为2、3；不合并为单模型误报比例或盲测检出率。
-status.json按rounds记录两轮来源与输入条件，原GPT-6.1没有分析植入版这一事实不变。defect_reviews.json逐项保存报告、选样、TP/FP、原文锚点和真实复核证据；三个植入缺陷均关联补充轮，而非用completed代替检出状态。两轮已实际完成并归档，不再有植入分析待补项。
-python test/validate_metadata.py
-该检查同时验证实际材料引用及合成边界样例，合成报告不是真实模型发现，不计入61条业务测试。它检查未评估、漏报、未选样、未知证据及两轮分母等不同状态。
-python test/regenerate_summary.py
-从JUnit、实测调用、coverage、逐轮TP/FP、选样和逐缺陷输入再生矩阵与摘要，不修改原始回答及复核记录；两轮统一数量仅用于资料整理，汇总false_report_share为空，各轮比例单列。
-python analyze/prepare_independent_llm.py --round 新英文标签
-该准备脚本仅供以后另行分析，生成新目录并禁止覆盖；现有已完成轮次不需要再次运行，不作为课程收尾前提。
-
-三、形式化与模糊证据
+形式化
+ESBMC 8.8.0，官方 Windows 发布包 URL 与 SHA256 见 analyze/ESBMC/tool_download.json。下载并解压到可用目录后，在 PowerShell 中执行以下命令，将路径替换为自己的文件：
 python analyze/ESBMC/generate_models.py
-python analyze/ESBMC/run_verification.py --esbmc <ESBMC8.8可执行文件> --output analyze/ESBMC/runs/新英文标签
-python analyze/ESBMC/replay_counterexamples.py --results analyze/ESBMC/runs/新英文标签/results.json
-保留源码AST映射、输入约束、两类业务性质、10个可达性见证及9次服务回放。原始版/修复版通过、植入版反例的本地参考位于 runs/revision_20261208。本次业务源码未变，不重新执行全部本地求解；新CI的形式化任务结果在其独立产物目录中。
+python analyze/ESBMC/run_verification.py --esbmc C:/tools/esbmc/release/bin/esbmc.exe --release-archive C:/tools/esbmc-windows.zip --output analyze/ESBMC/runs/new_local
+python analyze/ESBMC/replay_counterexamples.py --results analyze/ESBMC/runs/new_local/results.json
+输出目录必须不存在。版本与模型均在ASCII临时目录执行；版本退出码非0、输出不符或发布包哈希错误立即失败。6份性质模型与10份可达性模型检查运费/到期局部条件，9次服务回放检查实际状态与健康状态。source_mapping.json记录源码投影、独立规格、输入域及文件哈希。
+current.json显式指定摘要使用哪次求解，分别保存本地参考和CI身份。新求解后需更新该索引，再运行 python test/regenerate_summary.py。未更新索引时不会把新结果冒充当前结果；--formal-index可指定另一份同结构索引。
+
+模糊测试
 python test/fuzz/replay_saved.py
-具体30字节最小输入为 .99999999999999999999999999999。
-python test/fuzz/reproduce.py --target analyze/fixtures/baseline test/fuzz/crash/baseline/minimized.bin
-python test/fuzz/reproduce.py --target project test/fuzz/crash/baseline/minimized.bin
-本次实际回放：原始版因接受非整分金额触发规格AssertionError并退出1，修复版正常BusinessError业务拒绝并退出0。输出见 test/final_acceptance/baseline-minimum-replay.txt 与 fixed-minimum-replay.txt。
-Linux安装 atheris==3.1.0 后：
-python test/fuzz/run_experiment.py --output-label 新英文标签
-保存输入回放检查具体异常类型/规格，不把任意非零退出当成复现成功；新运行拒绝覆盖历史日志。原始故障字节与历史33/30字节最小化记录保持不变。
+保存的原始和最小化输入位于test/fuzz/crash；原始发现与最小化输出位于results，来源及当前CI回归入口见test/fuzz/index.json。最小输入在原始版触发规格AssertionError，在修复版得到正常BusinessError；植入版空输入触发NameError。八次回放核对异常类型及实际目标文件，不以任意非零退出码替代目标故障。
+Linux/Python3.12环境安装 atheris==3.1.0 后，可执行：
+python test/fuzz/run_experiment.py --output-label new_run
+每个缺陷版发现预算45秒、max_len=128，修复版预算最多100000次或30秒。实际执行量以新日志为准；输出标签须未使用。该流程保留故障、最小化及修复前后回放。
 
-四、初始化锁技术说明
-同数据库路径加 .init.lock 形成稳定锁文件，Windows使用 msvcrt 字节区间锁，POSIX使用flock。加锁前不写锁字节，锁覆盖连接初始化、版本读取、建表和全部迁移，迁移内部事务仍独立提交。失败回滚当前迁移，重开从已提交版本继续；备份连接显式关闭。锁文件保留以维持锁身份，进程结束由系统释放锁。本实验只使用临时数据库。
-
-五、当前与历史证据
-test/history下分别保留46条、严格修订前以及正式接入前的61/59条原始输出，历史日志不批量改写。current_run.json对应更新后的统计脚本实际CI；当前formal/fuzz原始产物与测试产物分目录保存，test任务summary的formal明确为检入的本地参考。
-报告图1、图2及 business_* 文件保留原业务验证CI 48012311683、提交a37d9c6的真实截图，来源见 business_screenshots.json；它们不冒充新脚本的验证截图。旧current_*原图、JSON和旧CI身份均在history/pre_final_20261208保留。
-完整YAML在 .github/workflows/ci.yml、test/ci/ci.yml 和报告附录中一致，新CI使用同版本的Actions与依赖，不替换工具版本。当前与历史入口的具体身份见test/ci/evidence_index.json。
-
-六、可编辑报告
-实验报告.docx 与同名PDF同版；报告源文件位于 report_source，使用 report_build.py、report_content.md 与 font_layout_fix.py 生成。在本包根目录用含python-docx的Python执行 python report_source/report_build.py，可在report_output重建DOCX。导出PDF需使用支持宋体、黑体、Times New Roman、Consolas的Office/LibreOffice。中文正文宋体12磅，标题黑体且Heading1/2明确加粗，西文Times New Roman，代码Consolas9.5磅。报告不使用表格。
-
-课程要求材料已经接入并验证；需求待明确的业务议题保留在原始审查中，不冒充已确认缺陷。不代交课程平台。
+CI与目录
+工作流真实部署于仓库根目录.github/workflows/ci.yml，仓库下“实验四”保存本实验代码；本包保留同一份工作流。推送至配置的分支、向main提出PR和手动触发均运行测试、形式化和fuzz任务。当前身份、步骤、图像和产物索引见test/ci/run.json、index.json。测试任务中的摘要使用提交内显式本地参考，独立形式化任务产生该次CI结果；交付摘要再按current.json选择当前结果。
+project为修复版，analyze/fixtures为原始/植入版；analyze中保留当前分析输入和课程证据，test中保留测试、覆盖率与故障材料。正式ZIP只包含PDF和复现成果；可编辑报告与工作档案另行保存。

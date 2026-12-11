@@ -1,0 +1,139 @@
+{
+  "status": "passed",
+  "scope": "additional_audit_not_in_61_cases",
+  "date": "2026-12-09",
+  "records": {
+    "baseline": {
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\analyze\\region_review.py",
+        "--child",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\analyze\\fixtures\\baseline"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "region_length": 45,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 45,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 81,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 81,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 85,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 85,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 86,
+          "place_saved": false,
+          "rejected_at": "Places.save",
+          "exception": "BusinessError",
+          "message": "城市及区县长度应为1至85个字符"
+        }
+      ]
+    },
+    "injected": {
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\analyze\\region_review.py",
+        "--child",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\analyze\\fixtures\\injected"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "region_length": 45,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 45,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 81,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 81,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 85,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 85,
+          "title_edit": "rejected",
+          "exception": "BusinessError",
+          "message": "所在区域长度应为0至40个字符"
+        },
+        {
+          "region_length": 86,
+          "place_saved": false,
+          "rejected_at": "Places.save",
+          "exception": "BusinessError",
+          "message": "城市及区县长度应为1至85个字符"
+        }
+      ]
+    },
+    "fixed": {
+      "command": [
+        "E:\\软件工程实验\\_lab4_env\\Scripts\\python.exe",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\analyze\\region_review.py",
+        "--child",
+        "E:\\软件工程实验\\_lab4_editorial_20261209\\project"
+      ],
+      "exit_code": 0,
+      "cases": [
+        {
+          "region_length": 45,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 45,
+          "title_edit": "passed",
+          "edited_region_length": 45
+        },
+        {
+          "region_length": 81,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 81,
+          "title_edit": "passed",
+          "edited_region_length": 81
+        },
+        {
+          "region_length": 85,
+          "place_saved": true,
+          "product_created": true,
+          "stored_region_length": 85,
+          "title_edit": "passed",
+          "edited_region_length": 85
+        },
+        {
+          "region_length": 86,
+          "place_saved": false,
+          "rejected_at": "Places.save",
+          "exception": "BusinessError",
+          "message": "城市及区县长度应为1至85个字符"
+        }
+      ]
+    }
+  }
+}

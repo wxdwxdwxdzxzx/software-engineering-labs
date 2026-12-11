@@ -74,7 +74,7 @@ def worker(snapshot, solver):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=HERE/"runs/revision_20261207/results.json")
+    parser.add_argument("--results", type=Path, required=True)
     parser.add_argument("--worker", choices=["baseline", "injected", "fixed"])
     args = parser.parse_args()
     solver = json.loads(args.results.read_text(encoding="utf8"))

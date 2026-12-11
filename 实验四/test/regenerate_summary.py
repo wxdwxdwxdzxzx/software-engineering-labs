@@ -1,5 +1,6 @@
 """Derive current summaries from JUnit, measured calls, coverage and tool records."""
 import json
+import argparse
 import os
 from pathlib import Path
 import xml.etree.ElementTree as ET
@@ -25,6 +26,15 @@ def coverage(summary):
         branches=dict(covered=c,total=d,percent=100*c/d if d else None),
         combined=dict(covered=a+c,total=b+d,percent=100*(a+c)/(b+d)))
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--formal-index',default='analyze/ESBMC/current.json')
+    args=parser.parse_args()
+    formal_index=read(args.formal_index)
+    selected=formal_index['selected']
+    formal_record=formal_index['runs'][selected]
+    formal_path=formal_record['results']
+    formal=read(formal_path)
+    assert formal['version_exit_code']==0 and formal['version'].startswith('ESBMC version 8.8'),formal['version']
     tests={label:junit(label) for label in ["baseline","injected","fixed","fixed-unit"]}
     unit=read("test/coverage/fixed-unit.json")
     domain=next(v for k,v in unit["files"].items() if k.replace("\\","/").endswith("/domain.py"))
@@ -61,12 +71,11 @@ def main():
                       "raw_report":"Pylint/raw/injected.json:E0602" if defect=="INJ-01" else None},
             "LLM":llm_detection[defect],
             "ESBMC":{"status":"not_in_scope" if defect=="INJ-01" else "detected",
-                     "raw_report":None if defect=="INJ-01" else "ESBMC/runs/revision_20261208/results.json"}}
+                     "raw_report":None if defect=="INJ-01" else formal_path.removeprefix('analyze/')}}
     write("analyze/evaluation.json",evaluation)
     write("analyze/detection_matrix.json",matrix)
-    formal=read("analyze/ESBMC/runs/revision_20261208/results.json")
     summary=dict(tests=tests,coverage=cov,analysis=evaluation,
-        formal_provenance="checked_in_local_reference_not_parallel_job_output" if os.environ.get("GITHUB_ACTIONS") else "local_revision_20261208",
+        formal_provenance=dict(index=args.formal_index,selected=selected,**formal_record),
         formal={r["name"]:r["status"] for r in formal["records"]},
         source="Latest JUnit XML, fixed-unit call observations, coverage JSON and raw analysis records.")
     write("test/results/summary.json",summary)

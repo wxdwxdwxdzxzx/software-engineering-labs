@@ -8,7 +8,7 @@ import sys
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 def main():
-    out=HERE/"runs/revision_20261207/saved_replays"
+    out=HERE/"saved_replays"
     out.mkdir(parents=True,exist_ok=True)
     records=[]
     for snapshot in ["baseline","injected"]:

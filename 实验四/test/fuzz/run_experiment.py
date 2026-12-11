@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
-OUT = HERE / "runs/revision_20261207/results"
+OUT = None
 
 
 def confirm_target_failure(entry, version):
@@ -45,7 +45,7 @@ def execute(label, command, timeout=100):
 def main():
     global OUT
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output-label", default="revision_20261207")
+    parser.add_argument("--output-label", required=True)
     args = parser.parse_args()
     assert args.output_label.replace("_", "").replace("-", "").isalnum()
     run_root = HERE / "runs" / args.output_label
